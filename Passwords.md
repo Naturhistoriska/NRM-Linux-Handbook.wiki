@@ -1,9 +1,9 @@
-- Version: Fri 19 Oct 2018 02:01:59 PM CEST
+- Last modified: Tue Dec 04, 2018  03:08PM
 - Sign: JN
 - Tested on: Xubuntu 18.10
 - Solved: **No**
 
-As a user on the NRM Windows domain, your NRMUSERNAME is connected with a 
+As a user on the NRM Windows domain, your `NRMUSERNAME` is associated with a 
 password. NRM IT have rules and recommendations on how passwords should be
 handled and designed ([Naturhistoriska riksmuseet – IT-säkerhetspolicy]()).
 
@@ -23,7 +23,9 @@ expire, please change.". This message does not reach Linux users working at NRM,
 what NRM IT have claimed. The result is that one day (180 after the previous...), you can
 suddenly not log in, not check your e-mail, etc. Previously, a Linux user had then to find
 a MS Windows computer that was inside the NRM firewall, and then change the password
-(when logging in). Luckily, there is now an easy way, for all, not only Linux users, to
+(when logging in).
+
+Luckily, there is now an easy way, for all, not only Linux users, to
 change the password: Use NRM web mail! There is even a warning notice displayed when it's
 time to change (displayed when you try to login).
 

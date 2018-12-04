@@ -1,4 +1,4 @@
-- Version: ons 17 okt 2018 10:02:21
+- Last modified: Tue Dec 04, 2018  03:23PM
 - Sign: JN
 - Tested on: Xubuntu 18.10
 - Solved: Yes
@@ -18,9 +18,9 @@ Your (or your project's) data will be available under `/dnadata/projects/NRMUSER
 
 One way of transferring larger amounts of data to this server is to use "`rsync` 
 over `ssh`". A convenience script for this task can be found here:
-[https://github.com/nylander/backup2nrm](https://github.com/nylander/backup2nrm)
+[https://github.com/Naturhistoriska/backup2nrm](https://github.com/Naturhistoriska/backup2nrm)
 
-**Reminder:** The disk area on nrmdna.nrm.se is for primary, non-reproducible data
+**Reminder:** The disk area on `nrmdna.nrm.se` is for primary, non-reproducible data
 (such as fastq files), and not computed data (such as sam/bam/vcf) or any other 
 data that could be re-generated from the primary data.
 

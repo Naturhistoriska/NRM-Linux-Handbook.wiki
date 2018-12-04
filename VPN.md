@@ -1,9 +1,9 @@
-- Version: ons okt 17, 2018  10:07
+- Last modified: Tue Dec 04, 2018  03:25PM
 - Sign: JN
 - Tested on: Xubuntu
 - Solved: No
 
-According to the support pages on NRM-IT (access Thu 18 Oct 2018 09:21:11 AM CEST),
+According to the support pages on NRM-IT (access Thu 18 Oct 2018),
 *"There is now a VPN-solution for NRM. To get access to this service, send and email
 to support@nrm.se"*
 

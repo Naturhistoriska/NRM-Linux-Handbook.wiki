@@ -1,4 +1,4 @@
-- Version: Tue 23 Oct 2018 09:57:59 AM CEST
+- Last modified: Tue Dec 04, 2018  02:53PM
 - Sign: JN
 - Tested on: Xubuntu 18.10
 - Solved: **No**
@@ -17,3 +17,4 @@ so I didn't took the time to try them out.
 There are also instructions on how to use [Davmail](http://davmail.sourceforge.net) for communicating
 with MS Outlook Calendar, but I have not yet tried them: [http://davmail.sourceforge.net/thunderbirdcalendarsetup.html](http://davmail.sourceforge.net/thunderbirdcalendarsetup.html)
 
+**Description on a working solution is most welcome.**

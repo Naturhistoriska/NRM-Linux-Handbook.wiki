@@ -1,18 +1,18 @@
-- Version: ons 17 okt 2018 10:02:21
+- Last modified: Tue Dec 04, 2018  02:56PM
 - Sign: JN
 - Tested on: Xubuntu 18.10
 - Solved: Yes 
 
 The e-mail system on NRM assumes that all personel are using MS Outlook (hence using MS Exchange protocols
-to handle e-mail and calendars). Furthermore, the IMAP protocol was (is) forbidden by NRM-IT due to "security
+to handle e-mail and calendars). Furthermore, the IMAP protocol was (is?) forbidden by NRM-IT due to "security
 reasons".
 
 It is still possible to use other e-mail clients, and IMAP, but some steps are necessary to get going.
 
 One alternative to configuring your local e-mail client is to always use Webmail in a web browser.
 The URL to the NRM webmail is [https://mail.nrm.se/owa](https://mail.nrm.se/owa).
-Note that you specifically need to ask for the secure http protocol due to an incomplete configuration
-of the web server at NRM-IT.
+Note that you specifically need to ask for the secure http protocol (`https://`) due to an incomplete 
+configuration of the web server at NRM-IT.
 
 #### Setup IMAP with Thunderbird
 

@@ -1,4 +1,4 @@
-- Version: ons 17 okt 2018 10:02:21
+- Last modified: Tue Dec 04, 2018  03:21PM
 - Sign: JN
 - Tested on: Xubuntu 18.10
 - Solved: Yes 
@@ -7,9 +7,9 @@ We wish to access computers at NRM from the outside world.
 Normally, access between computers are made using the secure shell protocol (SSH).
 Traditionally, access with the secure shell to NRM computers have been forbidden by
 the NRM IT department. In 2015, however, there was a break through: one server was 
-set up by the IT department which accepted incoming SSH traffic!
-This server (`cc.nrm.se`) can then be used as a proxy for reaching the computers
-you need behind the NRM firewall.
+set up which accepted incoming SSH traffic!
+This server (`nrmsshgateway.nrm.se`, alias `cc.nrm.se`) can then be used as
+a proxy for reaching the computers you need behind the NRM firewall.
 
 #### Setup
 
@@ -38,30 +38,30 @@ wish to access. In addition, we might want to access other services,
 such as `nrmsmb01`, which is the name of the computer hosting
 shared Microsoft Windows files. 
 
-The crucial link is to have access to `cc.nrm.se` (aka `nrmsshgateway.nrm.se`,
+The crucial link is to have access to `cc.nrm.se`,
 the computer at NRM allowing access with SSH.
 
 #### You need an Account on `cc.nrm.se`
 
-1. To access to `nrmsshgateway.nrm.se` (alias `cc.nrm.se`) you need to
-send your `id_rsa.pub` to the IT-department and tell them to set up
-an account. A good tip is to tell them that you wish a specific user name
-for the machine, which will ease the communication between computers.
+1. To access `cc.nrm.se` you need to send your `id_rsa.pub` to the
+IT-department and tell them to set up an account. A good tip is to tell
+them that you wish a specific user name for the machine, which will 
+ease the communication between computers.
 
 2. Furthermore, you also have to provide the host names, and IP numbers
-of the machines you need to access!
+of the machines you need to access at NRM!
 
-The IT-department will then manually add them to `/etc/hosts`, like this:
+The IT-department will add them manually to `/etc/hosts` on `cc.nrm.se`, like this:
 
     IPNUMBEROFCOMPUTER COMPUTERNMAME.nrm.se ALIAS
 
 **Notes:**
 
 - An alternative solution would have been to set up two DNS-services, one for
-outside calls, and one from inside calls (more info [here](http://www.zytrax.com/books/dns/ch6/),
+outside calls, and one from inside calls (more info [here](http://www.zytrax.com/books/dns/ch6/)),
 and then make sure the host names were correctly specified in the NRM DNS-servers.
 Now, if your IP changes for your computer, you need to tell IT to
-manually change it on `cc.nrm.se`!
+manually change it on `cc.nrm.se`.
  
 - Furthermore, your DNS resolution will not necessarily work if you, for example,
 switch from wired ethernet cable to wifi! (JN: solved?)

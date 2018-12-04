@@ -1,4 +1,4 @@
-- Version: ons 17 okt 2018 10:02:21
+- Last modified: Tue Dec 04, 2018  03:00PM
 - Sign: JN
 - Tested on: Xubuntu 18.10
 - Solved: **No**
@@ -21,3 +21,4 @@ the software started to sync the local and remote ownCloud folders. Hence downlo
 (potentially huge) file again to your local hd. I could not get it to work, and my questions to
 NRM-IT have remained unanswered.
 
+**Description on a working solution is most welcome.**
