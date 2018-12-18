@@ -1,7 +1,7 @@
-- Last modified: Tue Dec 18, 2018  09:57AM
+- Last modified: Tue Dec 18, 2018  10:16AM
 - Sign: JN
 - Tested on: Xubuntu 18.04
-- Solved: No
+- Solved: **No**
 
 NRM-IT can grant access to [Eduroam](https://www.eduroam.org/) by issuing a [SWAMID](https://www.sunet.se/swamid/) (Swedish Academy Identity Federation).
 According to the rules set by NRM, only employees with a work-related need, *and* who often travels in duty, are allowed to apply for a SWAMID

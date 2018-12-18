@@ -1,7 +1,7 @@
-- Last modified: Tue Dec 18, 2018  10:12AM
+- Last modified: Tue Dec 18, 2018  10:17AM
 - Sign: JN
 - Tested on: Xubuntu 18.04
-- Solved: Yes/No
+- Solved: Yes/**No**
 
 ## Wifi for NRM employees
 
