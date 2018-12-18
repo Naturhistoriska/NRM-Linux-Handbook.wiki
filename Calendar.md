@@ -1,6 +1,6 @@
 - Last modified: Tue Dec 04, 2018  02:53PM
 - Sign: JN
-- Tested on: Xubuntu 18.10
+- Tested on: Xubuntu 18.04
 - Solved: **No**
 
 Much of the NRM planning and activities (most notably: meeting invites) are handled through

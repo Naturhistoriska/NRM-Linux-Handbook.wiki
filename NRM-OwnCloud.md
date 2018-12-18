@@ -1,6 +1,6 @@
 - Last modified: Tue Dec 04, 2018  03:00PM
 - Sign: JN
-- Tested on: Xubuntu 18.10
+- Tested on: Xubuntu 18.04
 - Solved: **No**
 
 NRM have a "cloud solution" for sharing files - [https://nrmowncloud.nrm.se/owncloud](https://nrmowncloud.nrm.se/owncloud).

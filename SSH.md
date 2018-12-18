@@ -1,6 +1,6 @@
 - Last modified: Tue Dec 04, 2018  03:21PM
 - Sign: JN
-- Tested on: Xubuntu 18.10
+- Tested on: Xubuntu 18.04
 - Solved: Yes 
 
 We wish to access computers at NRM from the outside world.

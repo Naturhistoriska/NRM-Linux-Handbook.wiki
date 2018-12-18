@@ -1,6 +1,6 @@
 - Last modified: Tue Dec 04, 2018  03:05PM
 - Sign: JN
-- Tested on: Xubuntu 18.10
+- Tested on: Xubuntu 18.04
 - Solved: **No**
 
 For sending parcels "the normal way" (not DHL, Schenker, etc), you need to print a special

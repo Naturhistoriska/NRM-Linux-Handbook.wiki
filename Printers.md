@@ -1,6 +1,6 @@
 - Last modified: Tue Dec 04, 2018  03:09PM
 - Sign: JN
-- Tested on: Xubuntu 18.10
+- Tested on: Xubuntu 18.04
 - Solved: Yes
 
 There are several alternative ways of adding printers to a Linux computer.

@@ -1,6 +1,6 @@
 - Last modified: Tue Dec 04, 2018  03:14PM
 - Sign: JN
-- Tested on: Xubuntu 18.10
+- Tested on: Xubuntu 18.04
 - Solved: Yes
 
 Windows partitions are available using the samba protocol on

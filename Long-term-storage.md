@@ -1,6 +1,6 @@
 - Last modified: Tue Dec 04, 2018  03:23PM
 - Sign: JN
-- Tested on: Xubuntu 18.10
+- Tested on: Xubuntu 18.04
 - Solved: Yes
 
 If your project need long-term storage space for larger amounts of data (for example,

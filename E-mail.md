@@ -1,6 +1,6 @@
 - Last modified: Tue Dec 04, 2018  02:56PM
 - Sign: JN
-- Tested on: Xubuntu 18.10
+- Tested on: Xubuntu 18.04
 - Solved: Yes 
 
 The e-mail system on NRM assumes that all personel are using MS Outlook (hence using MS Exchange protocols

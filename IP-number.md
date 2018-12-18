@@ -1,6 +1,6 @@
 - Last modified: Tue Dec 04, 2018  02:57PM
 - Sign: JN
-- Tested on: Xubuntu 18.10
+- Tested on: Xubuntu 18.04
 - Solved: Yes
 
 When plugging in an ethernet cable to your machine, you should be able

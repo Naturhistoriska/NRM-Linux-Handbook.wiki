@@ -1,6 +1,6 @@
 - Last modified: Tue Dec 04, 2018  03:08PM
 - Sign: JN
-- Tested on: Xubuntu 18.10
+- Tested on: Xubuntu 18.04
 - Solved: **No**
 
 As a user on the NRM Windows domain, your `NRMUSERNAME` is associated with a 
