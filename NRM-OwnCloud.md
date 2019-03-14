@@ -1,24 +1,61 @@
-- Last modified: Tue Dec 04, 2018  03:00PM
+- Last modified: Thu Mar 14, 2019  01:14PM
 - Sign: JN
 - Tested on: Xubuntu 18.04
-- Solved: **No**
+- Solved: Yes
 
-NRM have a "cloud solution" for sharing files - [https://nrmowncloud.nrm.se/owncloud](https://nrmowncloud.nrm.se/owncloud).
+NRM have a "cloud" solution for sharing files -
+[https://owncloud.nrm.se/](https://owncloud.nrm.se/).
 
-You can easily login and work with the service using a web browser (tested using Chrome).
-One limitation when using the web interface is the maximum file size allowed to upload.
-This limit is set by the web server, and can *potentially be changed by NRM-IT*.
+You can easily login and work with the service using a web browser (tested using Chrome, Firefox).
+One limitation when using the web interface is the maximum file size allowed to upload.  This limit
+is set by the web server, and can *potentially be changed by NRM-IT*.
 
-There is also a [ownCloud Client](https://doc.owncloud.org/desktop/2.1/#) for Linux.
-This client should not pose any limits for file sizes.
+There is also an [ownCloud Client](https://doc.owncloud.org/desktop/) for Linux.  This client
+should not pose any limits for file sizes.
 
-I (JN) tried this client back in 2016(?) and could not get it to work as wanted.
-I wanted to upload a file to ownCloud, and then delete it from my local hard drive.
-The ownCloud Client, however, is set up by dedicating a local folder as your ownCloud folder,
-and the files you want to share are then to be located there. What happened when you uploaded
-a file, deleted it on local hd, closed the client, was that next time you started the client,
-the software started to sync the local and remote ownCloud folders. Hence downloading the 
-(potentially huge) file again to your local hd. I could not get it to work, and my questions to
-NRM-IT have remained unanswered.
+I (JN) tried earlier versions of this client back in 2016(?) but could not get it to work as
+wanted. The current version (as of March 2019) is untested by me (JN).
 
-**Description on a working solution is most welcome.**
+## Mount your OwnCloud partition from command line
+
+You may communicate with your Owncloud partition by means of WebDav. This will give you read and
+write access to your files, but for handling link sharing etc, I recommend the using the web
+interface. Below is a description on what I did to access the drive (requires `sudo` privileges).
+
+#### 1. Install davfs2
+
+    $ sudo apt install davfs2
+
+#### 2. Add your user to group davfs2
+
+    $ sudo usermod -a -G davfs2 "$USER"
+    $ su - $USER # or log out, log in
+
+#### 3. Reconfigure davfs2 mount permissions
+    
+    $ sudo dpkg-reconfigure davfs2
+    # and select Yes
+
+#### 4. Create local mount point
+
+    $ mkdir -p ~/Owncloud
+
+#### 5. Mount (see Notes below)
+
+    $ sudo mount -t davfs -o noexec,rw,uid=$USER,gid=$USER \
+        https://owncloud.nrm.se/remote.php/webdav/ \
+        /home/$USER/Owncloud
+
+#### 6. Unmount
+
+    $ sudo umount /home/$USER/Owncloud
+
+
+### Notes
+
+When mounting the way described above, you will be prompted for your NRMUSER, and your NRM
+password. You may circumvent the need for manually having to type this, as well as automatically
+mount the Owncloud partition, by editing your `/etc/fstab` as well as saving your credentials in a
+`~/.davfs2/secrets` file.  More documentation can be found on
+[https://doc.owncloud.com/server/user_manual/index.html](https://doc.owncloud.com/server/user_manual/index.html),
+and on, e.g., [https://wiki.powerfolder.com/display/PF/Mount+WebDav+on+Linux](https://wiki.powerfolder.com/display/PF/Mount+WebDav+on+Linux).
