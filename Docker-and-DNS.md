@@ -1,4 +1,4 @@
-- Last modified: Tue Jan 22, 2019  09:37AM
+- Last modified: fre apr 12, 2019  11:12
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: Yes
@@ -33,6 +33,9 @@ by, e.g., `$ nmcli dev status`.)
 There are potentially other ways of making sure docker sees the NRM DNS addresses
 (see [https://stackoverflow.com/questions/20430371/my-docker-container-has-no-internet](https://stackoverflow.com/questions/20430371/my-docker-container-has-no-internet)),
 but I haven't settled with a long-term, stable, solution.
+
+For detailed information on this issue, see the Docker documentation on [https://docs.docker.com/v17.09/engine/installation/linux/linux-postinstall/#ip-forwarding-problems](https://docs.docker.com/v17.09/engine/installation/linux/linux-postinstall/#ip-forwarding-problems)
+
 
 **Description on a working solution is most welcome.**
 
