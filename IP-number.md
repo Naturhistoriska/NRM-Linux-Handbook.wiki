@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: tor okt 17, 2019  12:06
+- Last modified: tor okt 17, 2019  01:04
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: Yes
@@ -30,6 +30,8 @@ e.g., `dhclient` (as root). Example:
 4. Re-negotiate the dynamic IP assignment: `sudo dhclient enx12a34b56789c`.  On
    succesful negotiation, you should see some output saying `File exists`.
 
+
+### Finding your MAC address
 
 <a name="myfootnote1">1</a>: The [MAC
 address](https://en.wikipedia.org/wiki/MAC_address) for your network device(s)
