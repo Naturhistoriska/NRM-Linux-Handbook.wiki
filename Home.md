@@ -26,7 +26,7 @@ Linux-users at NRM &ndash; alive!**
 
 ### First recommendation
 
-When arriving to NRM, please send your MAC address to
+When arriving to NRM, please send your [MAC address](IP-number) to
 NRM-IT (<support@nrm.se>) and tell them that you have a Linux OS.
 There is a possibility that NRM-IT will take special actions, such as
 putting your user/computer(s) in a "Linux-domain/group" (or similar) in
