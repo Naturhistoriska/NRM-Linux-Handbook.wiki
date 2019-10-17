@@ -1,4 +1,6 @@
-- Last modified: Thu Mar 14, 2019  01:14PM
+![Linux](img/linux-working.png)
+
+- Last modified: tor okt 17, 2019  12:09
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: Yes
@@ -6,21 +8,24 @@
 NRM have a "cloud" solution for sharing files -
 [https://owncloud.nrm.se/](https://owncloud.nrm.se/).
 
-You can easily login and work with the service using a web browser (tested using Chrome, Firefox).
-One limitation when using the web interface is the maximum file size allowed to upload.  This limit
-is set by the web server, and can *potentially be changed by NRM-IT*.
+You can easily login and work with the service using a web browser (tested
+using Chrome, Firefox).  One limitation when using the web interface is the
+maximum file size allowed to upload.  This limit is set by the web server, and
+can *potentially be changed by NRM-IT*.
 
-There is also an [ownCloud Client](https://doc.owncloud.org/desktop/) for Linux.  This client
-should not pose any limits for file sizes.
+There is also an [ownCloud Client](https://doc.owncloud.org/desktop/) for
+Linux.  This client should not pose any limits for file sizes.
 
-I (JN) tried earlier versions of this client back in 2016(?) but could not get it to work as
-wanted. The current version (as of March 2019) is untested by me (JN).
+I (JN) tried earlier versions of this client back in 2016(?) but could not get
+it to work as wanted. The current version (as of March 2019) is untested by me
+(JN).
 
 ## Mount your OwnCloud partition from command line
 
-You may communicate with your Owncloud partition by means of WebDav. This will give you read and
-write access to your files, but for handling link sharing etc, I recommend the using the web
-interface. Below is a description on what I did to access the drive (requires `sudo` privileges).
+You may communicate with your Owncloud partition by means of WebDav. This will
+give you read and write access to your files, but for handling link sharing
+etc, I recommend the using the web interface. Below is a description on what I
+did to access the drive (requires `sudo` privileges).
 
 #### 1. Install davfs2
 
@@ -53,9 +58,11 @@ interface. Below is a description on what I did to access the drive (requires `s
 
 ### Notes
 
-When mounting the way described above, you will be prompted for your NRMUSER, and your NRM
-password. You may circumvent the need for manually having to type this, as well as automatically
-mount the Owncloud partition, by editing your `/etc/fstab` as well as saving your credentials in a
-`~/.davfs2/secrets` file.  More documentation can be found on
+When mounting the way described above, you will be prompted for your NRMUSER,
+and your NRM password. You may circumvent the need for manually having to type
+this, as well as automatically mount the Owncloud partition, by editing your
+`/etc/fstab` as well as saving your credentials in a `~/.davfs2/secrets` file.
+More documentation can be found on
 [https://doc.owncloud.com/server/user_manual/index.html](https://doc.owncloud.com/server/user_manual/index.html),
-and on, e.g., [https://wiki.powerfolder.com/display/PF/Mount+WebDav+on+Linux](https://wiki.powerfolder.com/display/PF/Mount+WebDav+on+Linux).
+and on, e.g.,
+[https://wiki.powerfolder.com/display/PF/Mount+WebDav+on+Linux](https://wiki.powerfolder.com/display/PF/Mount+WebDav+on+Linux).

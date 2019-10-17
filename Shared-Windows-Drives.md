@@ -1,4 +1,6 @@
-- Last modified: tis okt 01, 2019  04:58
+![Linux](img/linux-working.png)
+
+- Last modified: tor okt 17, 2019  12:14
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: Yes
@@ -15,7 +17,7 @@ Shared Windows partitions are available for non-Windows users via the
 `NRMUSERNAME`, and group `NRM`. The file path `nrm-files/NRM` would be the
 equivalent to **X:**.
 
-The private partition on the Windows server is accessible on 
+The private partition on the Windows server is accessible on
 [smb://nrmsmb01/Users/NRMUSERNAME](smb://nrmsmb01/Users/NRMUSERNAME).
 
 

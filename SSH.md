@@ -1,15 +1,19 @@
-- Last modified: Tue Dec 04, 2018  03:21PM
+![Linux](img/linux-working.png)
+
+- Last modified: tor okt 17, 2019  12:16
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: Yes 
 
-We wish to access computers at NRM from the outside world.
-Normally, access between computers are made using the secure shell protocol (SSH).
-Traditionally, access with the secure shell to NRM computers have been forbidden by
-the NRM IT department. In 2015, however, there was a break through: one server was 
-set up which accepted incoming SSH traffic!
-This server (`nrmsshgateway.nrm.se`, alias `cc.nrm.se`) can then be used as
-a proxy for reaching the computers you need behind the NRM firewall.
+#### Background
+
+We wish to access computers at NRM from the outside world.  Normally, access
+between computers are made using the secure shell protocol (SSH).
+Traditionally, access with the secure shell to NRM computers have been
+forbidden by the NRM IT department. In 2015, however, there was a break
+through: one server was set up which accepted incoming SSH traffic!  This
+server (`nrmsshgateway.nrm.se`, alias `cc.nrm.se`) can then be used as a proxy
+for reaching the computers you need behind the NRM firewall.
 
 #### Setup
 
@@ -30,41 +34,43 @@ a proxy for reaching the computers you need behind the NRM firewall.
                                             |
                                             +--- [nrmsmb01]
 
-I will assume that I'm logged in on my local computer (`dell`), and
-that I have internet access and SSH-access (typically port 22).
+I will assume that I'm logged in on my local computer (`dell`), and that I have
+internet access and SSH-access (typically port 22).
 
-The names `dina-db`, `galaxy` etc, are host names of computers we
-wish to access. In addition, we might want to access other services,
-such as `nrmsmb01`, which is the name of the computer hosting
-shared Microsoft Windows files. 
+The names `dina-db`, `galaxy` etc, are host names of computers we wish to
+access. In addition, we might want to access other services, such as
+`nrmsmb01`, which is the name of the computer hosting shared Microsoft Windows
+files. 
 
-The crucial link is to have access to `cc.nrm.se`,
-the computer at NRM allowing access with SSH.
+The crucial link is to have access to `cc.nrm.se`, the computer at NRM allowing
+access with SSH.
 
 #### You need an Account on `cc.nrm.se`
 
 1. To access `cc.nrm.se` you need to send your `id_rsa.pub` to the
-IT-department and tell them to set up an account. A good tip is to tell
-them that you wish a specific user name for the machine, which will 
-ease the communication between computers.
+   IT-department and tell them to set up an account. A good tip is to tell them
+   that you wish a specific user name for the machine, which will ease the
+   communication between computers.
 
-2. Furthermore, you also have to provide the host names, and IP numbers
-of the machines you need to access at NRM!
+2. Furthermore, you also have to provide the host names, and IP numbers of the
+   machines you need to access at NRM!
 
-The IT-department will add them manually to `/etc/hosts` on `cc.nrm.se`, like this:
+The IT-department will add them manually to `/etc/hosts` on `cc.nrm.se`, like
+this:
 
     IPNUMBEROFCOMPUTER COMPUTERNMAME.nrm.se ALIAS
 
 **Notes:**
 
 - An alternative solution would have been to set up two DNS-services, one for
-outside calls, and one from inside calls (more info [here](http://www.zytrax.com/books/dns/ch6/)),
-and then make sure the host names were correctly specified in the NRM DNS-servers.
-Now, if your IP changes for your computer, you need to tell IT to
-manually change it on `cc.nrm.se`.
+  outside calls, and one from inside calls (more info
+  [here](http://www.zytrax.com/books/dns/ch6/)), and then make sure the host
+  names were correctly specified in the NRM DNS-servers.  Now, if your IP
+  changes for your computer, you need to tell IT to manually change it on
+  `cc.nrm.se`.
  
-- Furthermore, your DNS resolution will not necessarily work if you, for example,
-switch from wired ethernet cable to wifi! (JN: solved?)
+- Furthermore, your DNS resolution will not necessarily work if you, for
+  example, switch from wired ethernet cable to wifi! (JN: solved?)
 
 #### SSH to a computer behind the NRM firewall, through `cc.nrm.se`
 
