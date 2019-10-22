@@ -1,6 +1,6 @@
 ![Linux](img/linux-hack-available.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: tor okt 17, 2019  12:07
+- Last modified: tis okt 22, 2019  02:29
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: Yes
@@ -29,11 +29,12 @@ DNS servers (`8.8.8.8`), which access appear to be blocked by the NRM firewall.
 One **workaround** is to specify an IP to a NRM DNS server when running docker.
 For example:
 
-    $ docker run --dns 172.16.0.9 -it debian:sid /bin/bash
+    $ docker run --dns 172.16.0.5 -it debian:sid /bin/bash
 
-The correct DNS address(es) can be found by running `$ nmcli device show eth0 |
-grep IP4.DNS`.  You might have to change `eth0` to the name of your active
-network device (which can be found by, e.g., `$ nmcli dev status`.)
+The DNS address(es) currently in use can be found by running, e.g.,
+`systemd-resolve --status`, or `nmcli device show eth0 |
+grep IP4.DNS` (you might have to change `eth0` to the name of your active
+network device -- which can be found by, e.g., `nmcli dev status`.)
 
 There are potentially other ways of making sure docker sees the NRM DNS
 addresses (see
