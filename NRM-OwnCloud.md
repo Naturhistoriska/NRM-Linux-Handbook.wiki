@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: tor okt 17, 2019  12:09
+- Last modified: tor okt 31, 2019  01:02
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: Yes
@@ -9,9 +9,9 @@ NRM have a "cloud" solution for sharing files -
 [https://owncloud.nrm.se/](https://owncloud.nrm.se/).
 
 You can easily login and work with the service using a web browser (tested
-using Chrome, Firefox).  One limitation when using the web interface is the
-maximum file size allowed to upload.  This limit is set by the web server, and
-can *potentially be changed by NRM-IT*.
+using Chrome, Chromium, Firefox). One limitation when using the web interface
+is the maximum file size allowed to upload.  This limit (unknown at the time of
+writing) is set by the web server, and can *potentially be changed by NRM-IT*.
 
 There is also an [ownCloud Client](https://doc.owncloud.org/desktop/) for
 Linux.  This client should not pose any limits for file sizes.
@@ -19,6 +19,22 @@ Linux.  This client should not pose any limits for file sizes.
 I (JN) tried earlier versions of this client back in 2016(?) but could not get
 it to work as wanted. The current version (as of March 2019) is untested by me
 (JN).
+
+## Download tip
+
+If you managed to upload a file to your user space on owncloud.nrm.se, 
+and managed to create a link for sharing, this is one method to easily
+download the desired file to a computer:
+
+Assume the file name is `shared.tgz`, and the public link provided by
+NRM-OwnCLoud is `https://owncloud.nrm.se/index.php/s/HaPin095YZvDIIg`, then to
+download, add the string `download` in the end to get direct access to the
+file. You need, however, make sure you manually name the file to its' original
+name:
+
+    curl -o shared.tgz "https://owncloud.nrm.se/index.php/s/HaPin095YZvDIIg/download"
+    wget -O shared.tgz "https://owncloud.nrm.se/index.php/s/HaPin095YZvDIIg/download"
+
 
 ## Mount your OwnCloud partition from command line
 
@@ -54,7 +70,6 @@ did to access the drive (requires `sudo` privileges).
 #### 6. Unmount
 
     $ sudo umount /home/$USER/Owncloud
-
 
 ### Notes
 
