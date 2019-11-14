@@ -1,9 +1,20 @@
-![Linux](img/linux-working.png)
+![Linux unknown](img/linux-unknown.png) ![help wanted](img/help-wanted.png)
 
-- Last modified: tor okt 17, 2019  12:08
+- Last modified: tor nov 14, 2019  01:52
 - Sign: JN
 - Tested on: Xubuntu 18.04
-- Solved: Yes
+- Solved: ?
+
+
+**Note tor 14 nov 2019**
+A new server, `nrmdna01.nrm.se`, is now supposed to be available for storage.
+Until we receive more information from NRM-IT, the information below should be
+considered obsolete. What you still can do is to send an email to
+<support@nrm.se> saying you *"need a user and storage space on
+`nrmdna01.nrm.se`"*.
+
+
+
 
 If your project need long-term storage space for larger amounts of data (for
 example, sequence data), NRM-IT offers storage space on a server,
@@ -39,4 +50,16 @@ here:
 **Reminder:** The disk area on `nrmdna.nrm.se` is for primary, non-reproducible
 data (such as fastq files), and not computed data (such as sam/bam/vcf) or any
 other data that could be re-generated from the primary data. Common sense.
+
+**Note to NRM-IT:** If traffic from [UPPMAX compute
+resources](https://uppmax.uu.se/resources/) is to be allowed through the NRM
+firewall, you need to allow connections from (as a minimum):
+
+    89.44.250.82 rackham1.uppmax.uu.se
+    89.44.250.83 rackham2.uppmax.uu.se
+    89.44.250.84 rackham3.uppmax.uu.se
+    89.44.250.85 rackham4.uppmax.uu.se
+    89.44.250.86 rackham5.uppmax.uu.se
+    89.44.250.115 nat1.uppmax.uu.se
+    89.44.250.117 nat.uppmax.uu.se
 
