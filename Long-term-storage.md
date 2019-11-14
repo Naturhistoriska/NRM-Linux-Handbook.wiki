@@ -1,12 +1,13 @@
 ![Linux unknown](img/linux-unknown.png) ![help wanted](img/help-wanted.png)
 
-- Last modified: tor nov 14, 2019  01:52
+- Last modified: tor nov 14, 2019  01:56
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: ?
 
 
-**Note tor 14 nov 2019**
+**Note tor 14 nov 2019:**
+
 A new server, `nrmdna01.nrm.se`, is now supposed to be available for storage.
 Until we receive more information from NRM-IT, the information below should be
 considered obsolete. What you still can do is to send an email to
@@ -14,7 +15,7 @@ considered obsolete. What you still can do is to send an email to
 `nrmdna01.nrm.se`"*.
 
 
-
+**Old info below:**
 
 If your project need long-term storage space for larger amounts of data (for
 example, sequence data), NRM-IT offers storage space on a server,
