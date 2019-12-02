@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: mån dec 02, 2019  10:52
+- Last modified: mån dec 02, 2019  10:58
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: Yes 
@@ -15,7 +15,7 @@ provide your login name as `NRMUSER@nrm.se` (and use your NRM password).
 
 The system is provided by [Statens servicecenter](https://www.statenssc.se/)
 and all issues related to the system should be directed directly to the
-provider[^1].
+provider[<sup>1</sup>](#1).
 
 
 #### Access to Primula from outside NRM
@@ -28,7 +28,7 @@ solution](VPN) (currently untested). One working solution is, however, to use
 the NRM firewall, and forward the display to your local machine.
 
 
-[^1]: Contact [Statens servicecenter](https://www.statenssc.se/) about Primula
+<a class="anchor" id="1"></a> Contact [Statens servicecenter](https://www.statenssc.se/) about Primula
   issues by creating an issue ("Skapa ärende") on their website "Portalen"
   ([https://portalen.statenssc.se](https://portalen.statenssc.se)). Use your
   `NRMUSER@nrm.se` and NRM password to login. The pages seems to be all in
