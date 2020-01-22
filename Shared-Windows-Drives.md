@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: tor okt 17, 2019  12:14
+- Last modified: ons jan 22, 2020  11:33
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: Yes
@@ -44,7 +44,8 @@ name with a quote (`"`).
 
 You may mount a smb volume on your local computer by using `cifs` (Common
 Internet File System utilities).  Note that you need root (`sudo`) permissions
-for the mounting syntax used:
+for the mounting syntax used. Note also that the examples given below will
+only work from within the NRM-IT firewall.
 
     $ sudo apt install cifs-utils
     $ test -e ~/X || mkdir --mode 700 ~/X

@@ -1,6 +1,6 @@
 ![Linux unknown](img/linux-unknown.png) ![help wanted](img/help-wanted.png)
 
-- Last modified: tor nov 14, 2019  01:56
+- Last modified: ons jan 22, 2020  12:43
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: ?
@@ -34,7 +34,7 @@ Your (or your project's) data will be available under
 `/dnadata/projects/NRMUSERNAME`.
 
 You may also mount the partition locally using the same procedure as given in
-[[Shared-Windows-Drives]].  For example (given that you have `cifs` installed,
+[[Shared-Windows-Drives]]. For example (given that you have `cifs` installed,
 see [[Shared-Windows-Drives]]):
 
     $ test -e ~/NRMDNA || mkdir --mode 700 ~/NRMDNA
@@ -42,6 +42,18 @@ see [[Shared-Windows-Drives]]):
         -o username=NRMUSERNAME,domain=NRM,noexec,nodfs,noperm
     $ ls ~/NRMDNA
     $ sudo umount ~/NRMDNA
+
+The example above for mounting using cifs only works from inside the NRM-IT
+firewall.  For remote work, one might try to mount the partition on nrmdna
+using `sshfs`. Note that in the example below, we use an ssh-alias `nrmdna` to
+`nrmdna.nrm.se` (see [[SSH]]), since the DNS-name `nrmdna.nrm.se` is not
+visible outside the NRM-IT firewall.
+
+    $ sudo apt install sshfs
+    $ test -e ~/NRMDNA || mkdir --mode 700 ~/NRMDNA
+    $ sshfs 'NRMUSERNAME@nrm.se'@nrmdna:/dnadata/projects/NRMUSERNAME ~/NRMDNA
+    $ ls ~/NRMDNA
+    $ fusermount -u ~/NRMDNA
 
 One way of transferring larger amounts of data to the `nrmdna.nrm.se` server is
 to use "`rsync` over `ssh`". A convenience script for this task can be found
