@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: tor feb 20, 2020  03:12
+- Last modified: tor feb 20, 2020  03:22
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: Yes 
@@ -24,12 +24,15 @@ name the output. Otherwise you will get the default (`index.html`). It might
 also be good to inform the receiver which file (file/folder/.gz, etc) to
 expect.
 
-
-#### Install woof (example on Ubuntu Linux)
+#### Install `woof` (example on Ubuntu Linux)
 
     [galaxy]$ sudo apt install woof
 
 #### Share a one-time download link to a file
+
+Here we start `woof` in a [screen](https://www.gnu.org/software/screen/)
+session, which allows us to detach the process easily. In case the 
+receiver is slow in responding...
 
     [computer 1]$ screen -S Woof.file
     [computer 1]$ woof myfile
@@ -51,6 +54,8 @@ expect.
     2020-02-20 13:34:31 (52,9 MB/s) - ‘my.woof’ saved [529/529]
 
 #### Share a two-time download link to compressed directory
+
+Note that `woof` will create the `.gz` file on download.
 
     [computer 1]$ screen -S Woof.dir
     [computer 1]$ woof -c 2 -z mydir
