@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png) ![macOS](img/macos-working.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: Thu Mar 19, 2020  02:02PM
+- Last modified: Thu Mar 19, 2020  02:29PM
 - Sign: JN
 - Tested on: Xubuntu
 - Solved: Yes
@@ -43,9 +43,9 @@ to actively install separate software (see **Note**)!
 
 ### Browse Shared Windows Folders (e.g., "X:" and "Y:") in your Web browser
 
-With the new SSL-VPN Portal, you can now browse folders and download files from
-the shared NRM-Windows partitions (e.g. **X:**, and **Y:**).  See [Shared
-Windows Drives](Shared-Windows-Drives) for more information.
+With the new SSL-VPN Portal, you can now access files on the shared NRM-Windows
+partitions (e.g. **X:**, and **Y:**).  See [Shared Windows
+Drives](Shared-Windows-Drives) for more information.
 
 
 **Note:** Currently I do not know exactly which Linux programs that are

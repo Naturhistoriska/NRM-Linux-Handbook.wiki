@@ -1,6 +1,6 @@
 ![Linux](img/linux-not-working.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: Thu Mar 19, 2020  02:24PM
+- Last modified: Thu Mar 19, 2020  03:34PM
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: **No**
@@ -46,9 +46,10 @@ Source: [http://skype4businessinsider.com/skype-for-business/how-to-access-skype
 
 **Untested Thu 19 Mar 2020 12:09:22 PM CET**
 
-The idea was to open an RDP-connection using the SSL-VPN portal, and then use
-the Skype for Business application. This won't work, however, since
-there is currently no sound devices enabled (can potentially be changed by NRM IT).
+The idea was to open an RDP-connection using the [SSL-VPN portal](VPN), and then use
+the Skype for Business application.
+There seems, however, to be obstacles for allowin video- and audio recording to be transferred
+from the server to the client side. This can possibly(?) be configured by NRM IT?
 
 
 **Description on a working solution is most welcome.**
