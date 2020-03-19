@@ -1,6 +1,6 @@
 ![Linux unknown](img/linux-unknown.png) ![help wanted](img/help-wanted.png)
 
-- Last modified: ons jan 22, 2020  12:43
+- Last modified: Thu Mar 19, 2020  11:28AM
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: ?
@@ -8,11 +8,12 @@
 
 **Note tor 14 nov 2019:**
 
-A new server, `nrmdna01.nrm.se`, is now supposed to be available for storage.
-Until we receive more information from NRM-IT, the information below should be
+A new server, `nrmdna01.nrm.se`, is now available for storage. However, until
+we receive more information from NRM-IT, the information below should be
 considered obsolete. What you still can do is to send an email to
 <support@nrm.se> saying you *"need a user and storage space on
-`nrmdna01.nrm.se`"*.
+`nrmdna01.nrm.se`"*. Please share any information you receive on how to
+use the server.
 
 
 **Old info below:**
