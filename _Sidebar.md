@@ -30,4 +30,4 @@
 
 [VPN](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/VPN) ![](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/img/linux-working.png)
 
-[WiFi](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/WiFi) ![](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/img/linux-hack-available.png)
+[WiFi](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/WiFi) ![](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/img/linux-hack-available.png) ![](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/img/linux-not-working.png)
