@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: ons jan 22, 2020  11:33
+- Last modified: Thu Mar 19, 2020  09:39AM
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: Yes
@@ -21,7 +21,25 @@ The private partition on the Windows server is accessible on
 [smb://nrmsmb01/Users/NRMUSERNAME](smb://nrmsmb01/Users/NRMUSERNAME).
 
 
-#### CLI access using `smbclient`
+### Browse and Download Access through NRM's SSL-VPN portal
+
+The [NRM VPN-solution](VPN) allows direct access to the shared Windows
+partitions using a web browser.
+
+1. Point your browser to [https://vpn.nrm.se/home](https://vpn.nrm.se/home)
+2. Supply your NRMUSERNAME and NRMPASSWORD
+3. Click on "Quick Connection"
+4. Click on "SMB/CIFS"
+5. In the "Folder" field, enter the folder path you wish to access. For
+   example, to access **X:**: `//nrmsmb01/nrm-files/NRM`.
+6. Supply your username as such (with the leading domain and backward-slash):
+   `NRM\NRMUSERNAME`, and then your NRMPASSWORD.
+
+**Note**: You can browse folders by clicking on the link. Any file you click
+on, however, will be downloaded (tested using Chrome v.80.0.3987.149)
+
+
+### CLI access using `smbclient`
 
 Install smbclient
 
@@ -40,10 +58,11 @@ Connect to a resource on the server
 To `cd` into a folder with a white space in the folder name, prepend the folder
 name with a quote (`"`).
 
-#### Mount SMB over SSH
+
+### Mount SMB over SSH
 
 You may mount a smb volume on your local computer by using `cifs` (Common
-Internet File System utilities).  Note that you need root (`sudo`) permissions
+Internet File System utilities). Note that you need root (`sudo`) permissions
 for the mounting syntax used. Note also that the examples given below will
 only work from within the NRM-IT firewall.
 
@@ -64,7 +83,7 @@ And, an example for accessing the BIO-department folder as "Y":
     $ rm ~/Y/BIO_Privat/apa
     $ sudo umount ~/Y
 
-As an alternative of using the command line to mount/umount, one may
+As an alternative of using the command line to mount/unmount, one may
 put relevant entries in the `/etc/fstab` in order to do an automatic
 mount at upstart. In addition, if you are comfortable with storing
 your password in plain text, you may create a "credentials" file
@@ -81,5 +100,4 @@ Example entries to add to your `/etc/fstab`:
 
     //nrmsmb01.nrm.se/nrm-files /home/UNIXUSERNAME/X cifs credentials=/home/UNIXUSERNAME/.nrm-share,iocharset=utf8,uid=NRMUSERNAME 0
     //nrmsmb01.nrm.se/Users/NRMUSERNAME /home/UNIXUSERNAME/NRM-Win cifs credentials=/home/UNIXUSERNAME/.nrm-share,iocharset=utf8,uid=NRMUSERNAME 0
-
 
