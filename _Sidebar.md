@@ -32,4 +32,4 @@
 
 [WiFi:](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/WiFi) ![](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/img/linux-hack-available.png) ![](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/img/linux-not-working.png)
 
-[WiFi:](WiFi) ![](img/linux-unknown.png)
+[WiFi: ![](img/linux-unknown.png)](WiFi) 
