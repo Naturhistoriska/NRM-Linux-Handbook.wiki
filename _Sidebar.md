@@ -1,35 +1,34 @@
-[Home:](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/Home) 
+[Home](Home) 
 
-[Calendar:](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/Calendar) ![](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/img/linux-not-working.png)
+[Calendar: ![](img/linux-not-working.png)](Calendar)
 
-[Docker-and-DNS:](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/Docker-and-DNS)  ![](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/img/linux-hack-available.png)
+[Docker-and-DNS: ![](img/linux-hack-available.png)](Docker-and-DNS)
 
-[Eduroam:](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/Eduroam) ![](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/img/linux-hack-available.png)
+[Eduroam: ![](img/linux-hack-available.png)](Eduroam)
 
-[E-mail:](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/[E-mail) ![](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/img/linux-working.png)
+[E-mail: ![](img/linux-working.png)](E-mail)
 
-[IP-number:](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/IP-number) ![](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/img/linux-working.png)
+[IP-number: ![](img/linux-working.png)](IP-number)
 
-[Long-term-storage:](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/Long-term-storage) ![](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/img/linux-unknown.png)
+[Long-term-storage: ![](img/linux-unknown.png)](Long-term-storage)
 
-[NRM-OwnCloud:](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/NRM-OwnCloud) ![](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/img/linux-working.png)
+[NRM-OwnCloud: ![](img/linux-working.png)](NRM-OwnCloud)
 
-[Parcel-Label-Printing:](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/Parcel-Label-Printing) ![](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/img/linux-not-working.png)
+[Parcel-Label-Printing: ![](img/linux-not-working.png)](Parcel-Label-Printing)
 
-[Passwords:](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/Passwords) ![](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/img/linux-hack-available.png)
+[Passwords: ![](img/linux-hack-available.png)](Passwords)
 
-[Primula:](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/Primula) ![](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/img/linux-working.png)
+[Primula: ![](img/linux-working.png)](Primula)
 
-[Printers:](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/Printers) ![](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/img/linux-working.png)
+[Printers: ![](img/linux-working.png)](Printers)
 
-[Share-files-locally-using-http:](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/Share-files-locally-using-http) ![](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/img/linux-working.png)
+[Share-files-locally-using-http: ![](img/linux-working.png)](Share-files-locally-using-http)
 
-[Shared-Windows-Drives:](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/Shared-Windows-Drives) ![](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/img/linux-working.png)
+[Shared-Windows-Drives: ![](img/linux-working.png)](Shared-Windows-Drives)
 
-[SSH:](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/SSH) ![](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/img/linux-working.png)
+[SSH: ![](img/linux-working.png)](SSH)
 
-[VPN:](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/VPN) ![](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/img/linux-working.png)
+[VPN: ![](img/linux-working.png)](VPN)
 
-[WiFi:](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/WiFi) ![](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/img/linux-hack-available.png) ![](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/img/linux-not-working.png)
+[WiFi: ![](img/linux-hack-available.png) ![](img/linux-not-working.png)](WiFi)
 
-[WiFi: ![](img/linux-unknown.png)](WiFi) 
