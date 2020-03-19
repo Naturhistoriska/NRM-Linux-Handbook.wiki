@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: Thu Mar 19, 2020  09:39AM
+- Last modified: Thu Mar 19, 2020  10:27AM
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: Yes
@@ -27,13 +27,13 @@ The [NRM VPN-solution](VPN) allows direct access to the shared Windows
 partitions using a web browser.
 
 1. Point your browser to [https://vpn.nrm.se/home](https://vpn.nrm.se/home)
-2. Supply your NRMUSERNAME and NRMPASSWORD
+2. Supply your `NRMUSERNAME` and `NRMPASSWORD`
 3. Click on "Quick Connection"
 4. Click on "SMB/CIFS"
 5. In the "Folder" field, enter the folder path you wish to access. For
    example, to access **X:**: `//nrmsmb01/nrm-files/NRM`.
-6. Supply your username as such (with the leading domain and backward-slash):
-   `NRM\NRMUSERNAME`, and then your NRMPASSWORD.
+6. Supply your username as such (with the leading domaini name and
+   backward-slash): `NRM\NRMUSERNAME`, and then your `NRMPASSWORD`.
 
 **Note**: You can browse folders by clicking on the link. Any file you click
 on, however, will be downloaded (tested using Chrome v.80.0.3987.149)

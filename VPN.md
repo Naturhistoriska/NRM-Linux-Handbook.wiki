@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png) ![macOS](img/macos-working.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: Thu Mar 19, 2020  09:34AM
+- Last modified: Thu Mar 19, 2020  10:24AM
 - Sign: JN
 - Tested on: Xubuntu
 - Solved: Yes
@@ -10,8 +10,8 @@ NRM Windows system from outside the NRM. This will allow for safe connection
 and access to files normally accessible from the NRM Windows platform behind
 the NRM firewall.
 
-For MacOS users, NRM IT provides a "Remote Desktop"-solution ("VPN-Light"). In
-order for this to work, you (MacOS users) need to install [Microsoft Remote
+For macOS users, NRM IT provides a "Remote Desktop"-solution ("VPN-Light"). In
+order for this to work, you (macOS users) need to install [Microsoft Remote
 Desktop for
 Mac](https://www.techspot.com/downloads/4698-microsoft-remote-desktop-for-mac.html),
 and after installation point your browser to
@@ -31,10 +31,10 @@ separate software (see **Note**)!
 
 1. Point your web browser to
    [https://vpn.nrm.se/home](https://vpn.nrm.se/home),
-2. Enter your NRMUSER and NRMPASSWORD. Upon successful login, you have now
-   entered the "SSL-VPN Portal".
+2. Enter your `NRMUSERNAME` and `NRMPASSWORD`. Upon successful login, you have
+   now entered the "SSL-VPN Portal".
 3. Click on the "Remote Desktop" bookmark.
-4. Enter your NRMUSER and NRMPASSWORD
+4. Enter your `NRMUSERNAME` and `NRMPASSWORD`
 
 
 ### Browse Shared Windows Folders (e.g., "X:" and "Y:") in your Web browser

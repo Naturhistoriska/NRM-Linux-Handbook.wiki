@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: tor okt 31, 2019  01:02
+- Last modified: Thu Mar 19, 2020  09:48AM
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: Yes
@@ -73,8 +73,8 @@ did to access the drive (requires `sudo` privileges).
 
 ### Notes
 
-When mounting the way described above, you will be prompted for your NRMUSER,
-and your NRM password. You may circumvent the need for manually having to type
+When mounting the way described above, you will be prompted for your `NRMUSERNAME`,
+and your `NRMPASSWORD`. You may circumvent the need for manually having to type
 this, as well as automatically mount the Owncloud partition, by editing your
 `/etc/fstab` as well as saving your credentials in a `~/.davfs2/secrets` file.
 More documentation can be found on
