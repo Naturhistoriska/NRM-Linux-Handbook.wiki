@@ -1,6 +1,6 @@
 ![Linux](img/linux-not-working.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: ons mar 25, 2020  02:35
+- Last modified: ons mar 25, 2020  02:38
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: **No**
@@ -19,9 +19,10 @@ link](http://skype4businessinsider.com/skype-for-business/how-to-access-skype-fo
 There are, however, some suggestions on how Linux users can participate in
 conference calls made by Skype for Business.
 
-**Untested Thu 19 Mar 2020 12:07:16 PM CET**
 
 ### Add Android extensions to the Chrome web browser
+
+**Untested Thu 19 Mar 2020 12:07:16 PM CET**
 
 You can run Skype for business in every linux distro where Chrome or Firefox
 browser has been installed.  Just install an "Android apk" extension to your
