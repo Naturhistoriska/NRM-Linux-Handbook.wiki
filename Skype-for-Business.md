@@ -1,6 +1,6 @@
 ![Linux](img/linux-not-working.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: Thu Mar 19, 2020  03:34PM
+- Last modified: ons mar 25, 2020  02:35
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: **No**
@@ -14,7 +14,7 @@ to click to start the application.
 
 Unfortunately, there is no version of Skype for Business for Linux (see e.g.,
 discussion on [this
-link](http://skype4businessinsider.com/skype-for-business/how-to-access-skype-for-business-and-teams-services-on-linux-computers/).
+link](http://skype4businessinsider.com/skype-for-business/how-to-access-skype-for-business-and-teams-services-on-linux-computers/)).
 
 There are, however, some suggestions on how Linux users can participate in
 conference calls made by Skype for Business.
