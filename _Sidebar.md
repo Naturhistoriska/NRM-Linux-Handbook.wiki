@@ -26,7 +26,7 @@
 
 [Shared-Windows-Drives: ![](img/linux-working.png)](Shared-Windows-Drives)
 
-[Skype-for-Business: ![](img/linux-not-working.png)](Shared-Windows-Drives)
+[Skype-for-Business: ![](img/linux-not-working.png)](Skype-for-Business)
 
 [SSH: ![](img/linux-working.png)](SSH)
 
