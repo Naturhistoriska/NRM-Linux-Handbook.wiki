@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png) ![macOS](img/macos-working.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: tor apr 30, 2020  01:37
+- Last modified: tor apr 30, 2020  01:40
 - Sign: JN
 - Tested on: Xubuntu
 - Solved: Yes
@@ -46,11 +46,9 @@ to actively install separate software (see **Note**)!
 **Update tor 30 Apr 2020:** Unfortunately, NRM-IT decided to prevent users
 from using this functionality described  in the section below.
 
-<del>
-With the new SSL-VPN Portal, you can now access files on the shared NRM-Windows
+~With the new SSL-VPN Portal, you can now access files on the shared NRM-Windows
 partitions (e.g. **X:**, and **Y:**).  See [Shared Windows
-Drives](Shared-Windows-Drives) for more information.
-</del>
+Drives](Shared-Windows-Drives) for more information.~
 
 
 **Note:** Currently I do not know exactly which Linux programs that are
