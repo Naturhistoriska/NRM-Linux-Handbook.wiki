@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png) ![macOS](img/macos-working.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: tor apr 30, 2020  01:33
+- Last modified: tor apr 30, 2020  01:37
 - Sign: JN
 - Tested on: Xubuntu
 - Solved: Yes
@@ -51,6 +51,7 @@ With the new SSL-VPN Portal, you can now access files on the shared NRM-Windows
 partitions (e.g. **X:**, and **Y:**).  See [Shared Windows
 Drives](Shared-Windows-Drives) for more information.
 </del>
+
 
 **Note:** Currently I do not know exactly which Linux programs that are
 necessary for the connection to work. I tried it on two standard machines
