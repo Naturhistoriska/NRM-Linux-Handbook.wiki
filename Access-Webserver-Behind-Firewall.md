@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png) ![macOS](img/macos-unknown.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: tor apr 30, 2020  04:40
+- Last modified: tor apr 30, 2020  04:41
 - Sign: JN
 - Tested on: Xubuntu
 - Solved: Yes
@@ -32,5 +32,5 @@ browser](https://www.google.com/intl/sv/chrome/) on Ubuntu GNU/Linux:
  
 ### References
 
-[1]: <https://superuser.com/questions/408031/differences-between-ssh-l-to-d> "https://superuser.com/questions/408031/differences-between-ssh-l-to-d"
-[2]: <https://www.linuxbabe.com/desktop-linux/configure-proxy-chromium-google-chrome-command-line> "https://www.linuxbabe.com/desktop-linux/configure-proxy-chromium-google-chrome-command-line"
+- [1]: <https://superuser.com/questions/408031/differences-between-ssh-l-to-d> "https://superuser.com/questions/408031/differences-between-ssh-l-to-d"
+- [2]: <https://www.linuxbabe.com/desktop-linux/configure-proxy-chromium-google-chrome-command-line> "https://www.linuxbabe.com/desktop-linux/configure-proxy-chromium-google-chrome-command-line"
