@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png) ![macOS](img/macos-unknown.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: tor apr 30, 2020  04:32
+- Last modified: tor apr 30, 2020  04:40
 - Sign: JN
 - Tested on: Xubuntu
 - Solved: Yes
@@ -9,10 +9,10 @@
 
 If you want to access an URL on a webserver behind the NRM firewall using your
 web browser, you can do this using "dynamic application-level port forwarding"
-[1][1] in ssh.
+([1][1]) in ssh.
 
 What you need is an account on `cc.nrm.se` (see [SSH](SSH)), and a browser
-capable of using a [SOCKS](https://en.wikipedia.org/wiki/SOCKS) proxy [2][2].
+capable of using a [SOCKS](https://en.wikipedia.org/wiki/SOCKS) proxy ([2][2]).
 
 Here is an example using Googles [Chrome
 browser](https://www.google.com/intl/sv/chrome/) on Ubuntu GNU/Linux:
@@ -32,5 +32,5 @@ browser](https://www.google.com/intl/sv/chrome/) on Ubuntu GNU/Linux:
  
 ### References
 
-[1]: <https://superuser.com/questions/408031/differences-between-ssh-l-to-d>
-[2]: <https://www.linuxbabe.com/desktop-linux/configure-proxy-chromium-google-chrome-command-line>
+[1]: <https://superuser.com/questions/408031/differences-between-ssh-l-to-d> "https://superuser.com/questions/408031/differences-between-ssh-l-to-d"
+[2]: <https://www.linuxbabe.com/desktop-linux/configure-proxy-chromium-google-chrome-command-line> "https://www.linuxbabe.com/desktop-linux/configure-proxy-chromium-google-chrome-command-line"
