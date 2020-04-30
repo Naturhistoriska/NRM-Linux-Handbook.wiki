@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: Thu Mar 19, 2020  02:19PM
+- Last modified: tor apr 30, 2020  01:00
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: Yes
@@ -21,11 +21,18 @@ The private partition on the Windows server is accessible on
 [smb://nrmsmb01/Users/NRMUSERNAME](smb://nrmsmb01/Users/NRMUSERNAME).
 
 
-### File Access through NRM's SSL-VPN portal
+**Update tor 30 Apr 2020:** Unfortunately, NRM-IT decided to prevent users
+from using this functionality described  in the section below.
 
+<del>
+### File Access through NRM's SSL-VPN portal
+</del>
+
+<del>
 The [NRM VPN-solution](VPN) allows direct access to the shared Windows
 partitions using a web browser.
-
+</del>
+<del>
 1. Point your browser to [https://vpn.nrm.se/home](https://vpn.nrm.se/home)
 2. Supply your `NRMUSERNAME` and `NRMPASSWORD`
 3. Click on "Quick Connection"
@@ -34,11 +41,13 @@ partitions using a web browser.
    example, to access **X:**: `//nrmsmb01/nrm-files/NRM`.
 6. Supply your username as such (with the leading domain name and
    backward-slash): `NRM\NRMUSERNAME`, and then your `NRMPASSWORD`.
-
+</del>
+<del>
 You can browse folders by clicking on the links. Beware, however, that any file
 you click on will be downloaded without prompting (tested using Chrome
 v.80.0.3987.149). You can also use the graphical user interface to download
 and upload files, create folders, and rename and delete files.
+</del>
 
 
 ### CLI access using `smbclient`
