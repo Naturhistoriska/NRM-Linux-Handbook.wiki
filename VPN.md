@@ -1,17 +1,23 @@
-![Linux](img/linux-working.png) ![macOS](img/macos-working.png) ![Help wanted](img/help-wanted.png)
+![Linux](img/linux-not-working.png) ![macOS](img/macos-not-working.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: tor apr 30, 2020  01:40
+- Last modified: mån maj 04, 2020  05:34
 - Sign: JN
 - Tested on: Xubuntu
-- Solved: Yes
+- Solved: **No**
 
 There is currently a "VPN-solution" for employees at NRM to get access to the
 NRM Windows system from outside the NRM. This will allow for safe connection
 and access to files normally accessible from the NRM Windows platform behind
 the NRM firewall.
 
-For macOS users, NRM IT provides a "Remote Desktop"-solution. In order for this
-to work, you (macOS users) need to install [Microsoft Remote Desktop for
+Unfortunately, the VPN-solution does not include macos or Linux users.
+
+As an alternative, NRM-IT offers a "remote desktop solution", where a user of
+an alternative desktop OS can start a virtual, remote, desktop running 
+MS Windows behind the NRM firewall.
+
+In order for this to work for macos users, they need to install [Microsoft
+Remote Desktop for
 Mac](https://www.techspot.com/downloads/4698-microsoft-remote-desktop-for-mac.html),
 and after installation point your browser to
 
@@ -44,7 +50,7 @@ to actively install separate software (see **Note**)!
 ### Browse Shared Windows Folders (e.g., "X:" and "Y:") in your Web browser
 
 **Update tor 30 Apr 2020:** Unfortunately, NRM-IT decided to prevent users
-from using this functionality described  in the section below.
+from using this functionality described in the section below.
 
 ~With the new SSL-VPN Portal, you can now access files on the shared NRM-Windows
 partitions (e.g. **X:**, and **Y:**).  See [Shared Windows
