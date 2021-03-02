@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: Thu Mar 19, 2020  09:50AM
+- Last modified: tis mar 02, 2021  11:44
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: Yes 
@@ -23,10 +23,9 @@ provider <span id="a1">[[1]](#f1)</span>.
 
 One issue you may encounter is that the link on Vega to Primula,
 [https://nrm.hr.evry.se/](https://nrm.hr.evry.se/), is not accessible from
-outside the NRM's firewall. This can potentially be solved by using a [VPN
-solution](VPN) (currently untested). One working solution is, however, to use
-[SSH-tunneling](SSH), where you simply start a web browser on a computer inside
-the NRM firewall, and forward the display to your local machine.
+outside the NRM's firewall. Currently, the only way of accessing Primula from
+outside is to use a separate computer running MS Windows that is provided
+by the NRM-IT.
 
 
 **Footnote**
