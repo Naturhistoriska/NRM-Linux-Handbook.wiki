@@ -30,7 +30,7 @@
 
 [Skype-for-Business: ![](img/linux-not-working.png)](Skype-for-Business)
 
-[SSH: ![](img/linux-working.png)](SSH)
+[SSH: ![](img/linux-not-working.png)](SSH)
 
 [VPN: ![](img/linux-not-working.png)](VPN)
 
