@@ -1,6 +1,6 @@
 ![Linux working](img/linux-working.png)
 
-- Last modified: fre jun 18, 2021  02:39
+- Last modified: fre jun 18, 2021  02:41
 - Sign: JN
 - Tested on: Xubuntu 20.04
 - Solved: Yes
@@ -23,7 +23,7 @@ NRM firewall -- if you ask for it. Again, ask NRM-IT for details.
 The documentation below are details for transferring data files from
 `rackham.uppmax.uu.se`.
 
-## Transfer data from Uppmax to Backup at NRM - for Windows Dummies
+## Transfer data from Uppmax to Backup at NRM - for NRM Windows users
 
 First, a couple of things you want to learn:
 
