@@ -12,7 +12,7 @@
 
 [IP-number: ![](img/linux-working.png)](IP-number)
 
-[Long-term-storage: ![](img/linux-unknown.png)](Long-term-storage)
+[Long-term-storage: ![](img/linux-working.png)](Long-term-storage)
 
 [NRM-OwnCloud: ![](img/linux-working.png)](NRM-OwnCloud)
 

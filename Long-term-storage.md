@@ -1,6 +1,6 @@
 ![Linux working](img/linux-working.png)
 
-- Last modified: fre jun 18, 2021  02:18
+- Last modified: fre jun 18, 2021  02:23
 - Sign: JN
 - Tested on: Xubuntu 20.04
 - Solved: Yes
@@ -112,41 +112,41 @@ checking several files at once in a file hierarchy:
 If you want to use it, and haven't configured your PATH on `nrmdna01.nrm.se`,
 this is how you do it (one time only):
 
-    - Login to `nrmdna01.nrm.se`
+- Login to `nrmdna01.nrm.se`
 
-            ssh nrmuser@nrmdna01.nrm.se
+        ssh nrmuser@nrmdna01.nrm.se
 
-    - Create your own `bin` folder
+- Create your own `bin` folder
 
-            mkdir -p $HOME/bin
+        mkdir -p $HOME/bin
 
-    - Add your `bin` folder to the `PATH` (so any executable file therein can
-      be found by the shell)
+- Add your `bin` folder to the `PATH` (so any executable file therein can be
+  found by the shell)
 
-            cat << EOF >> $HOME/.profile
-            if [ -d "${HOME}/bin" ] ; then
-            PATH=${HOME}/bin:${PATH}
-            export PATH
-            fi
-            EOF
+        cat << EOF >> $HOME/.profile
+        if [ -d "${HOME}/bin" ] ; then
+        PATH=${HOME}/bin:${PATH}
+        export PATH
+        fi
+        EOF
 
-            source $HOME/.profile
+        source $HOME/.profile
 
-    - Create a folder where to put downloaded software. For example
+- Create a folder where to put downloaded software. For example
 
-            mkdir -p $HOME/src
+        mkdir -p $HOME/src
 
-    - Download (clone) the `Check_MD5SUMS` source
+- Download (clone) the `Check_MD5SUMS` source
 
-            cd $HOME/src
-            git clone https://github.com/nylander/Check_MD5SUMS.git
+        cd $HOME/src
+        git clone https://github.com/nylander/Check_MD5SUMS.git
 
-    - Copy the script `check_md5sums.sh` to your `bin` folder, and make sure it
-      is executable, and finally read the help text
+- Copy the script `check_md5sums.sh` to your `bin` folder, and make sure it is
+  executable, and finally read the help text
 
-            cp $HOME/src/Check_MD5SUMS/check_md5sums.sh $HOME/bin/.
-            chmod +x $HOME/bin/check_md5sums.sh
-            check_md5sums.sh -h
+        cp $HOME/src/Check_MD5SUMS/check_md5sums.sh $HOME/bin/.
+        chmod +x $HOME/bin/check_md5sums.sh
+        check_md5sums.sh -h
 
 Now, we can use the script:
 
