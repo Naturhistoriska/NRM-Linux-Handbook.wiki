@@ -1,6 +1,6 @@
 ![Linux working](img/linux-working.png)
 
-- Last modified: fre jun 18, 2021  02:23
+- Last modified: fre jun 18, 2021  02:39
 - Sign: JN
 - Tested on: Xubuntu 20.04
 - Solved: Yes
@@ -74,7 +74,7 @@ The process involves some steps:
    NRM Windows computer in a text editor (not MS Word), save with UNIX/Linux
    line breaks - unless you know how to edit files on `rackham.uppmax.uu.se`.
    An example script can be found here:
-   [`backup-to-nrm-slurm.txt`](backup-to-nrm-slurm.txt)
+   [`backup-to-nrm-slurm.txt`](assets/backup-to-nrm-slurm.txt)
 
 5. Transfer the "transfer script" to rackham from your MS Windows machine -
    either with "drag and drop" in MobaXterm or with secure copy (in a terminal

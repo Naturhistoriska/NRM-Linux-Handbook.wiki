@@ -25,7 +25,7 @@
 # Monitor by using
 #    jobinfo -u $USER
 #    squeue
-#
+
 
 #SBATCH -J backup-to-nrm
 #SBATCH -A snic2021-12-345
@@ -36,10 +36,11 @@
 
 rsync -rlDvh --progress -e ssh /path/to/SOURCE nrmuser@nrmdna01.nrm.se:/projects/XXX-projects/nrmuser
 
-# Important note on path specifications using rsync: A trailing slash ('/') on
-# the SOURCE folder means "copy the contents of this directory". Without a
-# trailing slash it means "copy the directory".
-
+# Important note on path specifications using rsync:
+#
+# A trailing slash ('/') on the SOURCE folder means "copy the contents of this
+# directory". Without a trailing slash it means "copy the directory".
+#
 # In the example above, the folder SOURCE on rackham will be copied to
 # /projects/XXX-projects/nrmuser/SOURCE on nrmdna01. On the other hand, say that
 # we added a couple of files to /path/to/SOURCE, using
