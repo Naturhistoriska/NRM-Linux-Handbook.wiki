@@ -1,70 +1,72 @@
-![Linux](img/linux-not-working.png) ![macOS](img/macos-not-working.png) ![Help wanted](img/help-wanted.png)
+![Linux](img/linux-working.png) ![macOS](img/macos-unknown.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: mån maj 04, 2020  05:34
+- Last modified: mån jan 09, 2023  05:22
 - Sign: JN
-- Tested on: Xubuntu
-- Solved: **No**
+- Tested on: Xubuntu 22.04
+- Solved: **In progress**
 
-There is currently a "VPN-solution" for employees at NRM to get access to the
-NRM Windows system from outside the NRM. This will allow for safe connection
-and access to files normally accessible from the NRM Windows platform behind
-the NRM firewall.
+To access computers behind the NRM firewall from outside, the museum now (Nov 2022)
+offer VPN-access for Linux users. The requirement is that the user
+uses as special version of the software FortiClient VPN provided by NRM-IT.
+Furthermore, the following setup needs to be performed at NRM.
 
-Unfortunately, the VPN-solution does not include macos or Linux users.
+## Create a certificate
 
-As an alternative, NRM-IT offers a "remote desktop solution", where a user of
-an alternative desktop OS can start a virtual, remote, desktop running 
-MS Windows behind the NRM firewall.
+### Step one
 
-In order for this to work for macos users, they need to install [Microsoft
-Remote Desktop for
-Mac](https://www.techspot.com/downloads/4698-microsoft-remote-desktop-for-mac.html),
-and after installation point your browser to
+(Note: According to NRM-IT instructions, the openssl commands needs to be performed as super user (`sudo`). Unclear why (TODO: test w.o.).)
 
-[https://vpn.nrm.se/home](https://vpn.nrm.se/home)
+    $ sudo openssl req -new -newkey rsa:4096 -nodes -keyout nrm.key -out nrm.csr
 
-where you login using your NRM credentials. This will give you access to a
-remote Windows desktop running the NRM Windows version (Windows Server 2012).
+    Country Name (2 letter code) [AU]: SE
+    State or Province Name (full name) [Some-State]: <Leave empty>
+    Locality Name (eg, city) []: Stockholm
+    Organization Name (eg, company) [Internet Widgits Pty Ltd]: NRM
+    Organizational Unit Name (eg, section) []: <Dept. acronym>
+    Common Name (e.g. server FQDN or YOUR name) []: <Your name>
+    Email Address []: <förnamn.efternamn@nrm.se>
 
-Note that when you run a remote desktop, you cannot, for example, do things
-like using "drag-and-drop" to copy files from and to shared folders on NRM.
-You simply run another computer behind the NRM firewall from home.
+    Please enter the following 'extra' attributes
+    to be sent with your certificate request
+    A challenge password []: <Leave empty>
+    An optional company name []: <Leave empty>
 
-For file transfers across the firewall, you need to use other ways (e.g.
-[SSH](SSH). See also [Shared-Windows-Drives](Shared-Windows-Drives)).
+### Step two
 
+(Note: the NRM web page for generating certificates can only be reached from a computer 
+behind the NRM firewall)
 
-### Connect to NRM Windows using a Remote Desktop in your Web browser
+- Visit <https://nrmcert01.nrm.se/certsrv> (**mån  9 jan 2023 17:08:20**: "Access not allowed with your credentials")
+- Login using your NRM credentials
+- Choose "Request certificate"
+- Choose "Advanced request certificate"
+- Open your file `nrm.csr` with a text editor and cut-and-paste all of the file content in to the empty field
+- For template, choose "User"
+- Save certificate as "DER encoded"
+- Download certificate
+- Rename certificate to your NRM-username (keep suffix `.cer`)
 
-The remote desktop solution seems to work on Linux as well, and without having
-to actively install separate software (see **Note**)!
+### Step three
 
-1. Point your web browser to
-   [https://vpn.nrm.se/home](https://vpn.nrm.se/home),
-2. Enter your `NRMUSERNAME` and `NRMPASSWORD`. Upon successful login, you have
-   now entered the "SSL-VPN Portal".
-3. Click on the "Remote Desktop" bookmark.
-4. Enter your `NRMUSERNAME` and `NRMPASSWORD`
+    $ sudo openssl x509 -in <username>.cer -inform DER -out <username>.pem -outform PEM
+    $ sudo openssl pkcs12 -export -out <username>.p12 -inkey nrm.key -in <username>.pem
 
+Specify an "Export password".
 
-### Browse Shared Windows Folders (e.g., "X:" and "Y:") in your Web browser
+## Install FortiClient VPN Client
 
-**Update tor 30 Apr 2020:** Unfortunately, NRM-IT decided to prevent users
-from using this functionality described in the section below.
+(Note: can only be done on a computer inside the NRM firewall)
 
-~With the new SSL-VPN Portal, you can now access files on the shared NRM-Windows
-partitions (e.g. **X:**, and **Y:**).  See [Shared Windows
-Drives](Shared-Windows-Drives) for more information.~
+The special version for NRM users is available as a `.deb` file from the NRM Windows Network:
 
+`Y:\ITS_Publik\Forticlient VPN Linux forticlient_vpn_6.4.9.1083_amd64.deb`
 
-**Note:** Currently I do not know exactly which Linux programs that are
-necessary for the connection to work. I tried it on two standard machines
-(running Xubuntu 18.04), and with Chrome (v.80.0.3987.149), Chromium
-(v.80.0.3987.87), and Firefox (v.74.0). Notes on the exact setup are still to
-be provided.
+(See [this link](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/Shared-Windows-Drives) 
+on how to access shared files on the local NRM Windows network)
 
-**Note 2:** To be able to work remotely (without the need of a VPN), there is
-already a working [SSH solution](SSH).
+Install the software and create a VPN connection:
 
-**Detailed descriptions on the minimal Linux setup are most welcome.**
+- Remote Gateway: macvpn.nrm.se
+- Client Certificate: <username>.p12
+- Provide the Export password
 
