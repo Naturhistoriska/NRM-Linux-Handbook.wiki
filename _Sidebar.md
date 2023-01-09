@@ -32,7 +32,7 @@
 
 [SSH: ![](img/linux-not-working.png)](SSH)
 
-[VPN: ![](img/linux-not-working.png)](VPN)
+[VPN: ![](img/linux-working.png)](VPN)
 
 [WiFi: ![](img/linux-hack-available.png) ![](img/linux-not-working.png)](WiFi)
 
