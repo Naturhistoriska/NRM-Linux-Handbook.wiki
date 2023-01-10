@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png) ![macOS](img/macos-unknown.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: tis jan 10, 2023  11:52
+- Last modified: tis jan 10, 2023  10:53
 - Sign: JN
 - Tested on: Xubuntu 22.04
 - Solved: **In progress**
@@ -15,7 +15,7 @@ needs to be performed at NRM.
 ### Step one
 
 (Note: According to NRM-IT instructions, the openssl commands needs to be
-performed as super user (`sudo`). Unclear why (TODO: test w.o.).)
+performed as super user (`sudo`). Unclear why (**TODO**: test w.o.).)
 
     $ sudo openssl req -new -newkey rsa:4096 -nodes -keyout nrm.key -out nrm.csr
 
