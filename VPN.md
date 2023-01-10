@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png) ![macOS](img/macos-unknown.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: tis jan 10, 2023  11:47
+- Last modified: tis jan 10, 2023  11:52
 - Sign: JN
 - Tested on: Xubuntu 22.04
 - Solved: **In progress**
@@ -78,7 +78,7 @@ Install the software. E.g.
 
     $ sudo apt install ./forticlient_vpn_6.4.9.1083_amd64.deb
 
-This will install forticlient in `/opt/` and place a link to a executable file
+This will install forticlient in `/opt/` and place a link to an executable file
 in `/usr/bin/forticlient`.
 
 Start the software and create a new VPN connection:
