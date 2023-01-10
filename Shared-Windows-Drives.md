@@ -1,8 +1,8 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: tor apr 30, 2020  01:43
+- Last modified: tis jan 10, 2023  10:54
 - Sign: JN
-- Tested on: Xubuntu 18.04
+- Tested on: Xubuntu 22.04
 - Solved: Yes
 
 Windows users at NRM have access to both private and shared partitions provided
@@ -20,28 +20,6 @@ equivalent to **X:**.
 The private partition on the Windows server is accessible on
 [smb://nrmsmb01/Users/NRMUSERNAME](smb://nrmsmb01/Users/NRMUSERNAME).
 
-### File Access through NRM's SSL-VPN portal
-
-**Update tor 30 Apr 2020:** Unfortunately, NRM-IT decided to prevent users
-from using this functionality described  in this section.
-
-~The [NRM VPN-solution](VPN) allows direct access to the shared Windows
-partitions using a web browser.~
-
-1. ~Point your browser to [https://vpn.nrm.se/home](https://vpn.nrm.se/home)~
-2. ~Supply your `NRMUSERNAME` and `NRMPASSWORD`~
-3. ~Click on "Quick Connection"~
-4. ~Click on "SMB/CIFS"~
-5. ~In the "Folder" field, enter the folder path you wish to access. For
-   example, to access **X:**: `//nrmsmb01/nrm-files/NRM`.~
-6. ~Supply your username as such (with the leading domain name and
-   backward-slash): `NRM\NRMUSERNAME`, and then your `NRMPASSWORD`.~
-
-~You can browse folders by clicking on the links. Beware, however, that any file
-you click on will be downloaded without prompting (tested using Chrome
-v.80.0.3987.149). You can also use the graphical user interface to download
-and upload files, create folders, and rename and delete files.~
-
 
 ### CLI access using `smbclient`
 
@@ -51,12 +29,12 @@ Install smbclient
 
 List available resources on smb server
 
-    $ smbclient -L \\\\nrmsmb01 -U NRMUSERNAME -W NRM -m smb2
+    $ smbclient -L \\\\nrmsmb01 -W NRM -m smb2 -U NRMUSERNAME
 
 Connect to a resource on the server
 
-    $ smbclient \\\\nrmsmb01\\Users -U NRMUSERNAME -W NRM -m smb2
-    $ smbclient \\\\nrmsmb01\\nrm-files\\NRM\\FA\\BIO -U NRMUSERNAME -W NRM -m smb2
+    $ smbclient \\\\nrmsmb01\\Users -W NRM -m smb2 -U NRMUSERNAME
+    $ smbclient \\\\nrmsmb01\\nrm-files\\NRM\\FA\\BIO -W NRM -m smb2 -U NRMUSERNAME
 
 **Note:**
 To `cd` into a folder with a white space in the folder name, prepend the folder
