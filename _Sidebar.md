@@ -22,7 +22,7 @@
 
 [Primula: ![](img/linux-working.png)](Primula)
 
-[Printers: ![](img/linux-working.png)](Printers)
+[Printers: ![](img/linux-not-working.png)](Printers)
 
 [Share-files-locally-using-http: ![](img/linux-working.png)](Share-files-locally-using-http)
 
@@ -30,7 +30,7 @@
 
 [Skype-for-Business: ![](img/linux-not-working.png)](Skype-for-Business)
 
-[SSH: ![](img/linux-not-working.png)](SSH)
+[SSH: ![](img/linux-working.png)](SSH)
 
 [VPN: ![](img/linux-working.png)](VPN)
 

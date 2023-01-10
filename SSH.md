@@ -1,19 +1,17 @@
-![Linux](img/linux-not-working.png)
+![Linux](img/linux-working.png)
 
-- Last modified: tis mar 02, 2021  11:47
+- Last modified: tis jan 10, 2023  10:47
 - Sign: JN
-- Tested on: Xubuntu 20.04
-- Solved: **No**
+- Tested on: Xubuntu 22.04
+- Solved: **Yes**
 
-#### Background
+## Description
 
-**Update Feb 26 2021:**
+To be able to use SSH at NRM, you need to **provide NRM-IT
+with a list of computers** that you are going to communicate between.
 
-Unfortunately, the access for users to the SSH-gateway server has been
-retracted.
+SSH-access from outside of the NRM firewall can be accomplished using VPN (see
+instructions
+[here](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/VPN)).
 
-*"You can get remote access if you use the MS Windows laptop that we provide"* is
-the current policy of the NRM IT-department.
 
-If you have a computer that you need to access remotely, the current
-recommendation is to move it somewhere else (i.e., away from NRM).
