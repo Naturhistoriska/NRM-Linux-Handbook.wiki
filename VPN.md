@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png) ![macOS](img/macos-unknown.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: mån jan 09, 2023  05:22
+- Last modified: tis jan 10, 2023  10:34
 - Sign: JN
 - Tested on: Xubuntu 22.04
 - Solved: **In progress**
@@ -36,13 +36,15 @@ Furthermore, the following setup needs to be performed at NRM.
 (Note: the NRM web page for generating certificates can only be reached from a computer 
 behind the NRM firewall)
 
-- Visit <https://nrmcert01.nrm.se/certsrv> (**mån  9 jan 2023 17:08:20**: "Access not allowed with your credentials")
-- Login using your NRM credentials
+- Visit <https://nrmcert01.nrm.se/certsrv> (and proceed with your browser despite the security warnings).
+- Login using your NRM credentials but add `NRM\` in front of your user name. For example: `NRM\foobar`.
 - Choose "Request certificate"
-- Choose "Advanced request certificate"
-- Open your file `nrm.csr` with a text editor and cut-and-paste all of the file content in to the empty field
-- For template, choose "User"
-- Save certificate as "DER encoded"
+- Choose to "submit an advanced certificate request"
+- Open your file `nrm.csr` with a text editor and cut-and-paste all of the file content in to the empty field for a "Saved Request"
+- For "Certificate Template", choose "User"
+- Leave "Additional Attributes" empty
+- Click "Submit"
+- Choose "DER encoded"
 - Download certificate
 - Rename certificate to your NRM-username (keep suffix `.cer`)
 
