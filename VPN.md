@@ -1,22 +1,22 @@
 ![Linux](img/linux-working.png) ![macOS](img/macos-unknown.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: ons jan 11, 2023  09:14
+- Last modified: ons jan 11, 2023  02:04
 - Sign: JN
 - Tested on: Xubuntu 22.04
-- Solved: **In progress**
+- Solved: Yes
 
 To access computers behind the NRM firewall from outside, the museum now (Nov
 2022) offer VPN-access for Linux users. The requirement is that the software
-FortiClient VPN (provided by NRM-IT) is used.  Furthermore, the following setup
-needs to be performed at NRM.
+FortiClient VPN is used.  Furthermore, the following setup needs to be
+performed at NRM (behind the NRM firewall).
 
 ## Create a certificate
 
-### Step one
+Note: According to NRM-IT instructions, the openssl commands below needs to be
+run as super user (`sudo`). Unclear why. If you experience problems related to
+file permissions, try with `sudo openssl`.
 
-(Note: According to NRM-IT instructions, the openssl commands needs to be
-performed as super user (`sudo`). Unclear why. If you experience problems
-related to file permissions, try with `sudo openssl`.)
+### Step one
 
     $ openssl req -new -newkey rsa:4096 -nodes -keyout nrm.key -out nrm.csr
 
@@ -38,51 +38,48 @@ related to file permissions, try with `sudo openssl`.)
 (Note: the NRM web page for generating certificates can only be reached from a computer 
 behind the NRM firewall)
 
-- Visit <https://nrmcert01.nrm.se/certsrv> (and proceed with your browser
+1. Visit <https://nrmcert01.nrm.se/certsrv> (and proceed with your browser
   despite the security warnings).
-- Login using your NRM credentials but add `NRM\` in front of your user name.
+2. Login using your NRM credentials but add `NRM\` in front of your user name.
   For example: `NRM\foobar`.
-- Choose "Request certificate"
-- Choose to "submit an advanced certificate request"
-- Open your file `nrm.csr` with a text editor and cut-and-paste all of the file
+3. Choose "Request certificate"
+4. Choose to "submit an advanced certificate request"
+5. Open your file `nrm.csr` with a text editor and cut-and-paste all of the file
   content in to the empty field for a "Saved Request"
-- For "Certificate Template", choose "User"
-- Leave "Additional Attributes" empty
-- Click "Submit"
-- Choose "DER encoded"
-- Download certificate
-- Rename certificate to your `NRMUSERNAME` (keep suffix `.cer`)
+6. For "Certificate Template", choose "User"
+7. Leave "Additional Attributes" empty
+8. Click "Submit"
+9. Choose "DER encoded"
+10. Download certificate
+11. Rename certificate to your `NRMUSERNAME` (keep suffix `.cer`)
 
 ### Step three
 
     $ openssl x509 -in NRMUSERNAME.cer -inform DER -out NRMUSERNAME.pem -outform PEM
     $ openssl pkcs12 -export -out NRMUSERNAME.p12 -inkey nrm.key -in NRMUSERNAME.pem
 
-Specify an "Export password".
+Specify an "Export Password".
 
 ## Install FortiClient VPN Client
 
-The version for NRM users is available from the NRM Windows Network (The tested
-version is `forticlient_vpn_6.4.9.1083_amd64.deb`):
-
-`smb://nrmsmb01/nrm-files/NRM/VA/ITS/ITS_Publik/Forticlient_VPN_Linux/`
-
-(See [this
+The VPN client software FortiClient VPN ("The VPN-only version") needs to be
+downloaded and installed. It can be done directly from the company site:
+<https://www.fortinet.com/support/product-downloads>, or from a shared
+Windows folder at NRM
+(`nrmsmb01/nrm-files/NRM/VA/ITS/ITS_Publik/Forticlient_VPN_Linux/`. See [this
 link](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/Shared-Windows-Drives)
-on how to access shared files on the local NRM Windows network)
-
-Alternatively, you may download the "VPN-only version of FortiClient" directly
-from <https://www.fortinet.com/support/product-downloads>. (**Note: untested
-tis 10 jan 2023 11:45:59**)
+on how to access shared files on the local NRM Windows network). Choose one of
+the `.deb` or `.rpm` files, depending on your preferences. Note: tested
+version was `forticlient_vpn_6.4.9.1083_amd64.deb`.
 
 Install the software. E.g.
 
-    $ sudo apt install ./forticlient_vpn_6.4.9.1083_amd64.deb
+    $ sudo apt install ./forticlient_vpn_7.0.7.0246_amd64.deb
 
 This will install forticlient in `/opt/` and place a link to an executable file
 in `/usr/bin/forticlient`.
 
-Start the software and create a new VPN connection:
+Start the software (by typing `forticlient`) and create a new VPN connection:
 
 - Remote Gateway: macvpn.nrm.se
 - Client Certificate: NRMUSERNAME.p12
