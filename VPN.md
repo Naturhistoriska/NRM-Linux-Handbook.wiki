@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png) ![macOS](img/macos-unknown.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: tis jan 10, 2023  10:53
+- Last modified: ons jan 11, 2023  09:14
 - Sign: JN
 - Tested on: Xubuntu 22.04
 - Solved: **In progress**
@@ -15,9 +15,10 @@ needs to be performed at NRM.
 ### Step one
 
 (Note: According to NRM-IT instructions, the openssl commands needs to be
-performed as super user (`sudo`). Unclear why (**TODO**: test w.o.).)
+performed as super user (`sudo`). Unclear why. If you experience problems
+related to file permissions, try with `sudo openssl`.)
 
-    $ sudo openssl req -new -newkey rsa:4096 -nodes -keyout nrm.key -out nrm.csr
+    $ openssl req -new -newkey rsa:4096 -nodes -keyout nrm.key -out nrm.csr
 
     Country Name (2 letter code) [AU]: SE
     State or Province Name (full name) [Some-State]: <Leave empty>
@@ -54,8 +55,8 @@ behind the NRM firewall)
 
 ### Step three
 
-    $ sudo openssl x509 -in NRMUSERNAME.cer -inform DER -out NRMUSERNAME.pem -outform PEM
-    $ sudo openssl pkcs12 -export -out NRMUSERNAME.p12 -inkey nrm.key -in NRMUSERNAME.pem
+    $ openssl x509 -in NRMUSERNAME.cer -inform DER -out NRMUSERNAME.pem -outform PEM
+    $ openssl pkcs12 -export -out NRMUSERNAME.p12 -inkey nrm.key -in NRMUSERNAME.pem
 
 Specify an "Export password".
 
@@ -64,7 +65,7 @@ Specify an "Export password".
 The version for NRM users is available from the NRM Windows Network (The tested
 version is `forticlient_vpn_6.4.9.1083_amd64.deb`):
 
-`smb://nrmsmb01/nrm-files/NRM/VA/ITS/ITS_Publik/Forticlient VPN Linux/`
+`smb://nrmsmb01/nrm-files/NRM/VA/ITS/ITS_Publik/Forticlient_VPN_Linux/`
 
 (See [this
 link](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/Shared-Windows-Drives)
