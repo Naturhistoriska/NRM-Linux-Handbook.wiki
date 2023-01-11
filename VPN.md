@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png) ![macOS](img/macos-unknown.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: ons jan 11, 2023  02:07
+- Last modified: ons jan 11, 2023  02:10
 - Sign: JN
 - Tested on: Xubuntu 22.04
 - Solved: Yes
@@ -57,10 +57,12 @@ behind the NRM firewall)
 
 ### Step three
 
+Run the commands below and provide an "Export Password" when prompted. The
+password will be used later when importing the generated p12-certificate in to
+the VPN-client software.
+
     $ openssl x509 -in NRMUSERNAME.cer -inform DER -out NRMUSERNAME.pem -outform PEM
     $ openssl pkcs12 -export -out NRMUSERNAME.p12 -inkey nrm.key -in NRMUSERNAME.pem
-
-Specify an "Export Password".
 
 ## Install FortiClient VPN Client
 
@@ -85,5 +87,5 @@ Start the software (by typing `forticlient`) and create a new VPN connection:
 
 - Remote Gateway: macvpn.nrm.se
 - Client Certificate: NRMUSERNAME.p12
-- Provide the Export password
+- Provide the Export Password
 
