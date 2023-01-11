@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png) ![macOS](img/macos-unknown.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: ons jan 11, 2023  02:04
+- Last modified: ons jan 11, 2023  02:07
 - Sign: JN
 - Tested on: Xubuntu 22.04
 - Solved: Yes
@@ -17,6 +17,8 @@ run as super user (`sudo`). Unclear why. If you experience problems related to
 file permissions, try with `sudo openssl`.
 
 ### Step one
+
+Run the command below and answer the interactive questions:
 
     $ openssl req -new -newkey rsa:4096 -nodes -keyout nrm.key -out nrm.csr
 
