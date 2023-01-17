@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: tis jan 10, 2023  10:54
+- Last modified: tis jan 17, 2023  10:21
 - Sign: JN
 - Tested on: Xubuntu 22.04
 - Solved: Yes
@@ -20,6 +20,10 @@ equivalent to **X:**.
 The private partition on the Windows server is accessible on
 [smb://nrmsmb01/Users/NRMUSERNAME](smb://nrmsmb01/Users/NRMUSERNAME).
 
+One simple tutorial for using the default file manager in Ubuntu for accessing
+shared Windows folders is given
+[here](https://www.simplified.guide/ubuntu/access-shared-folder). See also
+[here](https://help.ubuntu.com/stable/ubuntu-help/nautilus-connect.html.en).
 
 ### CLI access using `smbclient`
 
