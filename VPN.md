@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png) ![macOS](img/macos-unknown.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: ons jan 11, 2023  02:10
+- Last modified: ons mar 01, 2023  01:49
 - Sign: JN
 - Tested on: Xubuntu 22.04
 - Solved: Yes
@@ -83,9 +83,38 @@ Install the software. E.g.
 This will install forticlient in `/opt/` and place a link to an executable file
 in `/usr/bin/forticlient`.
 
-Start the software (by typing `forticlient`) and create a new VPN connection:
+## Start the VPN client and setup the connection to NRM
+
+Start the software (by typing `forticlient`) and create a new VPN connection
+with the following settings:
 
 - Remote Gateway: macvpn.nrm.se
 - Client Certificate: NRMUSERNAME.p12
 - Provide the Export Password
+
+## Notes on the installation
+
+The forticlient installation also installs a daemon which will start after boot
+up, and continue running in the background. If you only need the VPN-client on
+occasions, having the daemon running may not be desired. If you want to stop
+the daemon, run
+
+    $ sudo systemctl stop forticlient-scheduler
+
+To start again:
+
+    $ sudo systemctl start forticlient-scheduler
+
+To disable starting forticlient after reboot:
+
+1. Comment out the command (edit and add an `#` in front of the line) in file
+   `/opt/forticlient/start-fortitray-launcher.sh`
+2. `sudo systemctl disable forticlient-scheduler`
+
+After step 1 and 2 above, forticlient daemon will not start after reboot. To
+start the VPN client however, you first need to start the daemon, then the
+client:
+
+    $ sudo systemctl start forticlient-scheduler
+    $ forticlient
 
