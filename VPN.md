@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png) ![macOS](img/macos-unknown.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: ons mar 01, 2023  01:49
+- Last modified: ons mar 15, 2023  01:39
 - Sign: JN
 - Tested on: Xubuntu 22.04
 - Solved: Yes
@@ -88,9 +88,31 @@ in `/usr/bin/forticlient`.
 Start the software (by typing `forticlient`) and create a new VPN connection
 with the following settings:
 
+- Connection Name: NRM
 - Remote Gateway: macvpn.nrm.se
-- Client Certificate: NRMUSERNAME.p12
-- Provide the Export Password
+- Client Certificate:
+    - Prompt
+    - +Import Certificate
+    - Path: file:///path/to/NRMUSERNAME.p12
+    - Password: (Provide the Export Password)
+- Authentication: Save login
+- Username: (supply your NRMUSERNAME)
+- Check the box Do not Warn Invalid Server Certificate
+- Save
+
+After creating the profile, choose NRM as VPN Name, then your NRMUSERNAME
+should show up. Provide your NRMPASSWORD  and click Connect to login to NRM's
+network.
+
+## Notes on the FortiClient VPN GUI
+
+- **Important**: after creating a VPN profile, the file NRMUSERNAME.p12 should
+  not be moved! If you move it, you have to edit the VNP-connection and add the
+  certificate again.
+- If you have problems connecting, take a look at the log files: Using the
+  FortiClient VPN GUI, click on the Settings symbol (gear), then Logging,
+  Export logs.  Choose a destination, and save. The GUI will save three log
+  files as one compressed archive (`fct_linux_logs.zip`)
 
 ## Notes on the installation
 
