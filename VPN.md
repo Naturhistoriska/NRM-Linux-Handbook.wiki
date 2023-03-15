@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png) ![macOS](img/macos-unknown.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: ons mar 15, 2023  01:39
+- Last modified: ons mar 15, 2023  04:04
 - Sign: JN
 - Tested on: Xubuntu 22.04
 - Solved: Yes
@@ -139,4 +139,8 @@ client:
 
     $ sudo systemctl start forticlient-scheduler
     $ forticlient
+
+The start/stop functionality could be wrapped in a script.
+See example here:
+[FortiClientVPN](https://gist.github.com/nylander/d58a9d4e1678f6aeb6632040d1d0abb3).
 
