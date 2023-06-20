@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: tis jan 17, 2023  10:21
+- Last modified: tis jun 20, 2023  09:47
 - Sign: JN
 - Tested on: Xubuntu 22.04
 - Solved: Yes
@@ -55,7 +55,7 @@ only work from within the NRM-IT firewall.
     $ sudo apt install cifs-utils
     $ test -e ~/X || mkdir --mode 700 ~/X
     $ sudo mount -t cifs //nrmsmb01/nrm-files/NRM ~/X \
-      -o username=NRMUSERNAME,domain=NRM,noexec,nodfs,noperm
+      -o domain=NRM,noexec,nodfs,noperm,username=NRMUSERNAME
     $ touch ~/X/FA/BIO/BIO_Privat/apa
     $ rm ~/X/FA/BIO/BIO_Privat/apa
     $ sudo umount ~/X
@@ -64,7 +64,7 @@ And, an example for accessing the BIO-department folder as "Y":
 
     $ test -e ~/Y || mkdir --mode 700 ~/Y
     $ sudo mount -t cifs //nrmsmb01/nrm-files/NRM/FA/BIO ~/Y \
-      -o username=NRMUSERNAME,domain=NRM,noexec,nodfs,noperm
+      -o domain=NRM,noexec,nodfs,noperm,username=NRMUSERNAME
     $ touch ~/Y/BIO_Privat/apa
     $ rm ~/Y/BIO_Privat/apa
     $ sudo umount ~/Y
