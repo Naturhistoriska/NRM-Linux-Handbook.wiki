@@ -26,7 +26,9 @@ expect.
 
 #### Install `woof` (example on Ubuntu Linux)
 
-    [galaxy]$ sudo apt install woof
+    [galaxy]$ git clone https://github.com/simon-budig/woof.git
+    [galaxy]$ cp woof/woof ~/bin
+    [galaxy]$ chmod +x ~/bin/woof
 
 #### Share a one-time download link to a file
 
@@ -78,5 +80,6 @@ Note that `woof` will create the `.gz` file on download.
 
 ## See also
 
+- <https://github.com/simon-budig/woof>
 - <https://gist.github.com/willurd/5720255>
 
