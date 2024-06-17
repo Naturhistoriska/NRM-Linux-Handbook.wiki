@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: mån jun 17, 2024  12:58
+- Last modified: mån jun 17, 2024  01:06
 - Sign: JN
 - Tested on: Xubuntu 22.04
 - Solved: Yes
@@ -106,9 +106,9 @@ drive (requires `sudo` privileges).
 
 ### 5. Mount (see Notes below)
 
-   $ sudo mount -t davfs -o noexec,rw,uid=$USER,gid=$USER \
-       https://nrmcloud.nrm.se/remote.php/webdav/ \
-       /home/$USER/Nrmcloud
+    $ sudo mount -t davfs -o noexec,rw,uid=$USER,gid=$USER \
+        https://nrmcloud.nrm.se/remote.php/webdav/ \
+        /home/$USER/Nrmcloud
 
 ### 6. Unmount
 
