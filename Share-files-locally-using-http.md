@@ -1,8 +1,8 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: tor feb 20, 2020  03:22
+- Last modified: June 17 2024
 - Sign: JN
-- Tested on: Xubuntu 18.04
+- Tested on: Xubuntu 22.04
 - Solved: Yes 
 
 
