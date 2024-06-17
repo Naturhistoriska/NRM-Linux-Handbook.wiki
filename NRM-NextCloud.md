@@ -19,7 +19,7 @@ client](https://docs.nextcloud.com/desktop/latest/advancedusage.html#nextcloud-c
 for Linux. This client should not pose any limits for file sizes.
 
 
-## Install command line client
+## Install command line client (for file sync)
 
 For Ubuntu Linux (tested 17 June 2024):
 
