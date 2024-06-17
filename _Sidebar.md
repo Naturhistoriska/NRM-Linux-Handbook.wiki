@@ -14,7 +14,7 @@
 
 [Long-term-storage: ![](img/linux-working.png)](Long-term-storage)
 
-[NRM-OwnCloud: ![](img/linux-working.png)](NRM-OwnCloud)
+[NRM-NextCloud: ![](img/linux-working.png)](NRM-NextCloud)
 
 [Parcel-Label-Printing: ![](img/linux-not-working.png)](Parcel-Label-Printing)
 
