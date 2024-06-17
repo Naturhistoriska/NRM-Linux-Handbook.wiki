@@ -60,8 +60,10 @@ Currently, I recommend using the web-interface for sharing files. See
 instructions here: <https://nextcloud.com/blog/sharing-in-nextcloud/>.
 
 For command-line sharing, `cloud-cli` (<https://lightaffaire.com/code/cloud/cloud-cli>) 
-may be an option. Or perhaps `nec` (<https://github.com/gnojus/nec>). **Tips on other examples
-are welcome!**
+may be an option. Or perhaps `nec` (<https://github.com/gnojus/nec>), or 
+`nc_py_api` (<https://github.com/cloud-py-api/nc_py_api>).
+
+**Tips on other examples are welcome!**
 
 
 ## Download tip
