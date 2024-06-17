@@ -54,11 +54,13 @@ files. One interesting (untested by JN) is
 <https://lightaffaire.com/code/cloud/cloud-cli>
 
 
-## Sharing of files
+## Sharing files
 
 Currently, I recommend using the web-interface for sharing files. See
-instructions here: <https://nextcloud.com/blog/sharing-in-nextcloud/>.  For
-command-line sharing, `cloud-cli` may be an option. **Tips on other examples
+instructions here: <https://nextcloud.com/blog/sharing-in-nextcloud/>.
+
+For command-line sharing, `cloud-cli` (<https://lightaffaire.com/code/cloud/cloud-cli>) 
+may be an option. Or perhaps `nec` (<https://github.com/gnojus/nec>). **Tips on other examples
 are welcome!**
 
 
