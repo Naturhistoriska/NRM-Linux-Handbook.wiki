@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: mån jun 17, 2024  01:06
+- Last modified: fre sep 13, 2024  02:59
 - Sign: JN
 - Tested on: Xubuntu 22.04
 - Solved: Yes
@@ -68,18 +68,17 @@ may be an option. Or perhaps `nec` (<https://github.com/gnojus/nec>), or
 
 ## Download tip
 
-If you managed to upload a file to your user space on nrmcloud.nrm.se, 
-and managed to create a link for sharing, this is one method to easily
-download the desired file to a computer:
+If you managed to upload a file to your user space on nrmcloud.nrm.se,
+and managed to create a link for sharing, below is one method to easily
+download the desired file to a computer.
 
 Assume the file name is `shared.tgz`, and the public link provided by
-NRM-OwnCLoud is `https://nrmcloud.nrm.se/s/HaPin095YZvDIIg`, then to
-download, add the string `download` in the end to get direct access to the
-file. You need, however, make sure you manually name the file to its' original
-name:
+NRM-OwnCLoud is `https://nrmcloud.nrm.se/s/HaPin095YZvDIIg`, then to download,
+add the string `download` in the end to the URL to get direct access to the
+file:
 
-    $ curl -o shared.tgz "https://nrmcloud.nrm.se/s/HaPin095YZvDIIg/download"
-    $ wget -O shared.tgz "https://nrmcloud.nrm.se/s/HaPin095YZvDIIg/download"
+    $ curl -JLO "https://nrmcloud.nrm.se/s/HaPin095YZvDIIg/download"
+    $ wget --content-disposition "https://nrmcloud.nrm.se/s/HaPin095YZvDIIg/download"
 
 
 ## Mount your NrmCloud partition from command line
