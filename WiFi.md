@@ -28,20 +28,20 @@ specific Wi-Fi security settings as displayed by \*buntu's GUI tool
 
 The network provided by `NRM-Wlan` is highly restricted. A much better alternative
 is --- given that you are located in the KÖL building *and* is affiliated with
-Stockholm Univeristy --- to use the `SU` network. Then you can, after signing in
+Stockholm University --- to use the `SU` network. Then you can, after signing in
 the <su.se> web page, use all necessary connections (`ssh`, VPN, etc).
 
 ## Wifi for guests
 
 An alternative WiFi for guests would have been "Naturhistoriska riksmuseet", but this
 network blocks ICMP traffic and port 22 (no `ping`, no `ssh`, etc). But if you don't
-need anything else than webbrowsing, this will work.
+need anything else than web-browsing, this will work.
 
 As an alternative, your guest could potentially use `eduroam`. However at the
 time of writing, Eduroam at NRM is not configured correctly (DNS issues) which
 will hinder free usage of e.g. `ssh` and `ping`, etc.
 
-**Currently, there are no good recommendations for guests (other than fro SU)
+**Currently, there are no good recommendations for guests (other than from SU)
 to get full access to the outside world from behind the NRM firewall**.
 
 We have used mobile devices to get around the firewall issues, which is
