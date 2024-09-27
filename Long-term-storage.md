@@ -74,8 +74,8 @@ its content is transferred!
 
 **Note 3:** If your transferred files are considered as a backup, it's a good idea to
 make one extra step to prevent them from being accidentally removed (either by you
-but also by someone else). Assume you transferred "data123" to your personal folder
-on nrmdna01, then apply this command:
+but also by someone else). Assume you transferred folder "data123" to your personal
+folder on nrmdna01, then apply this command:
 
     $ chmod -R -w data123
 
