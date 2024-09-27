@@ -120,33 +120,33 @@ write access to your files, but for handling link sharing etc, I recommend the
 using the web interface. Below is a description on what I did to access the
 drive (requires `sudo` privileges).
 
-1. Install davfs2
+Install davfs2
 
-        $ sudo apt install davfs2
+    $ sudo apt install davfs2
 
-2. Add your user to group davfs2
+Add your user to group davfs2
 
-        $ sudo usermod -a -G davfs2 "$USER"
-        $ su - $USER # or log out, log in
+    $ sudo usermod -a -G davfs2 "$USER"
+    $ su - $USER # or log out, log in
 
-3. Reconfigure davfs2 mount permissions (to allow mounting by all users)
+Reconfigure davfs2 mount permissions (to allow mounting by all users)
 
-        $ sudo dpkg-reconfigure davfs2
-        # and select Yes
+    $ sudo dpkg-reconfigure davfs2
+    # and select Yes
 
-4. Create local mount point
+Create local mount point
 
-        $ mkdir -p ~/Nrmcloud
+     $ mkdir -p ~/Nrmcloud
 
-5. Mount (see Notes below)
+Mount (see Notes below)
 
-        $ sudo mount -t davfs -o noexec,rw,uid=$USER,gid=$USER \
-            https://nrmcloud.nrm.se/remote.php/webdav/ \
-            /home/$USER/Nrmcloud
+    $ sudo mount -t davfs -o noexec,rw,uid=$USER,gid=$USER \
+        https://nrmcloud.nrm.se/remote.php/webdav/ \
+        /home/$USER/Nrmcloud
 
-6. Unmount
+Unmount
 
-        $ sudo umount ~/Nrmcloud
+    $ sudo umount ~/Nrmcloud
 
 ### Notes
 
