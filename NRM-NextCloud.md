@@ -1,34 +1,32 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: fre sep 13, 2024  02:59
+- Last modified: fre sep 27, 2024  12:57
 - Sign: JN
 - Tested on: Xubuntu 22.04
 - Solved: Yes
 
 NRM have a "cloud" solution for sharing files -
 [https://nrmcloud.nrm.se/](https://nrmcloud.nrm.se/). This is a local instance
-of [NextCloud](https://nextcloud.com/).
+of [Nextcloud](https://nextcloud.com/).
 
 You can easily login and work with the service using a web browser (tested
 using Chrome, Chromium, Firefox). One limitation when using the web interface
 is the maximum file size allowed to upload.  This limit (unknown at the time of
 writing) is set by the web server, and can *potentially be changed by NRM-IT*.
 
-There is also a [NextCloud command line
+There is also a [Nextcloud command line
 client](https://docs.nextcloud.com/desktop/latest/advancedusage.html#nextcloud-command-line-client)
 for Linux. This client should not pose any limits for file sizes.
 
-
-## Install command line client (for file sync)
+## Install Nextcloud desktop and command line client
 
 For Ubuntu Linux (tested 17 June 2024):
 
     $ sudo add-apt-repository ppa:nextcloud-devs/client
     $ sudo apt update
-    $ sudo apt install -y nextcloud-client
+    $ sudo apt install -y nextcloud-client nextcloud-desktop
 
 (See <https://docs.nextcloud.com/desktop/latest/advancedusage.html#nextcloud-command-line-client>)
-
 
 ## Syncing between local and remote
 
@@ -49,10 +47,9 @@ after the command, the file content of the two folders should be identical
 For more examples, see
 <https://docs.nextcloud.com/desktop/latest/advancedusage.html#nextcloud-command-line-client>.
 
-As a note, there are also other software that can communicate with nexcloud
+As a note, there are also other software that can communicate with Nexcloud
 files. One interesting (untested by JN) is
 <https://lightaffaire.com/code/cloud/cloud-cli>
-
 
 ## Sharing files
 
@@ -63,8 +60,42 @@ For command-line sharing, `cloud-cli` (<https://lightaffaire.com/code/cloud/clou
 may be an option. Or perhaps `nec` (<https://github.com/gnojus/nec>), or 
 `nc_py_api` (<https://github.com/cloud-py-api/nc_py_api>).
 
-**Tips on other examples are welcome!**
+### Generate public URL using nec
 
+This example requires "nextcloud-desktop" (`netcloud`) and "nextcloud-client"
+(`nextcloudcmd`) to be installed. I did that through the PPA (above).  I also
+installed nec by downloading a binary from their releases (following
+instructions in <https://github.com/gnojus/nec>).
+
+First, you need to designate a local and a remote folder that are going to be
+synced.
+
+Local:
+
+    $ mkdir ~/nrmcloud
+
+Remote:
+
+    $ nextcloud
+
+This will start a "desktop service". Find the Nextcloud icon and select
+"Settings".  There you can add details on which folder on
+<https://nrmcloud.nrm.se> you wish to sync with your local folder ("Add Folder
+Sync Connection").
+
+Then, assume that you have a folder on your remote Nextcloud server named
+"synced". If you wish to share a file `foo.tgz` with a public read URL, copy
+the file to `~/nrmcloud`, sync, and run nec!
+
+    $ cp foo.tgz ~/nrmcloud
+    $ nec share ~/nrmcloud/foo.tgz
+    https://nrmcloud.nrm.se/s/qqBgWmsdPRy123E
+
+Note: if you keep the Nextcloud desktop service running, folders are synced
+automatically if you add new files. If the service is not running, you can sync
+manually from command line before running nec.  For example
+
+    $ nextcloudcmd --path synced ~/nrmcloud https://NRMUSER@nrmcloud.nrm.se
 
 ## Download tip
 
@@ -73,49 +104,48 @@ and managed to create a link for sharing, below is one method to easily
 download the desired file to a computer.
 
 Assume the file name is `shared.tgz`, and the public link provided by
-NRM-OwnCLoud is `https://nrmcloud.nrm.se/s/HaPin095YZvDIIg`, then to download,
+NRM-Nextcloud is `https://nrmcloud.nrm.se/s/HaPin095YZvDIIg`, then to download,
 add the string `download` in the end to the URL to get direct access to the
 file:
 
     $ curl -JLO "https://nrmcloud.nrm.se/s/HaPin095YZvDIIg/download"
     $ wget --content-disposition "https://nrmcloud.nrm.se/s/HaPin095YZvDIIg/download"
 
-
 ## Mount your NrmCloud partition from command line
 
-You may communicate with your NextCloud partition by means of
+You may communicate with your Nextcloud partition by means of
 [WebDAV](https://en.wikipedia.org/wiki/WebDAV). This will give you read and
 write access to your files, but for handling link sharing etc, I recommend the
 using the web interface. Below is a description on what I did to access the
 drive (requires `sudo` privileges).
 
-### 1. Install davfs2
+1. Install davfs2
 
-    $ sudo apt install davfs2
+        $ sudo apt install davfs2
 
-### 2. Add your user to group davfs2
+2. Add your user to group davfs2
 
-    $ sudo usermod -a -G davfs2 "$USER"
-    $ su - $USER # or log out, log in
+        $ sudo usermod -a -G davfs2 "$USER"
+        $ su - $USER # or log out, log in
 
-### 3. Reconfigure davfs2 mount permissions (to allow mounting by all users)
+3. Reconfigure davfs2 mount permissions (to allow mounting by all users)
 
-    $ sudo dpkg-reconfigure davfs2
-    # and select Yes
+        $ sudo dpkg-reconfigure davfs2
+        # and select Yes
 
-### 4. Create local mount point
+4. Create local mount point
 
-    $ mkdir -p ~/Nrmcloud
+        $ mkdir -p ~/Nrmcloud
 
-### 5. Mount (see Notes below)
+5. Mount (see Notes below)
 
-    $ sudo mount -t davfs -o noexec,rw,uid=$USER,gid=$USER \
-        https://nrmcloud.nrm.se/remote.php/webdav/ \
-        /home/$USER/Nrmcloud
+        $ sudo mount -t davfs -o noexec,rw,uid=$USER,gid=$USER \
+            https://nrmcloud.nrm.se/remote.php/webdav/ \
+            /home/$USER/Nrmcloud
 
-### 6. Unmount
+6. Unmount
 
-    $ sudo umount ~/Nrmcloud
+        $ sudo umount ~/Nrmcloud
 
 ### Notes
 
