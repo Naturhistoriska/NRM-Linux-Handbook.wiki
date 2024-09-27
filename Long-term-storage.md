@@ -82,12 +82,12 @@ the user project folder on nrmdna01.nrm.se (e.g. `/projects/BIO-projects/NRMUSER
 Note that the folder `NRMUSER` (e.g. `johanyla`) needs to be present.
 
     #!/bin/bash -l
-    # File: rsync-to-ndmdna01.slurm.sh
+    # File: rsync-to-nrm.slurm.sh
     # Slurm script example for rsync from dardel to nrmdna01.
     # Test by using
-    #     sbatch --test-only rsync-to-ndmdna01.slurm.sh
+    #     sbatch --test-only rsync-to-nrm.slurm.sh
     # Start by using
-    #     sbatch rsync-to-ndmdna01.slurm.sh
+    #     sbatch rsync-to-nrm.slurm.sh
     # Stop by using
     #     scancel 1234
     #     scancel -i -u $USER
