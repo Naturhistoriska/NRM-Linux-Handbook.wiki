@@ -1,165 +1,106 @@
 ![Linux working](img/linux-working.png)
 
-- Last modified: fre jun 18, 2021  02:41
+- Last modified: fre sep 27, 2024  11:02
 - Sign: JN
-- Tested on: Xubuntu 20.04
+- Tested on: Xubuntu 22.04
 - Solved: Yes
 
-There are two backup servers at NRM where users can store data for "a longer
-term".  Exactly what "longer-term storage" means is probably not decided, but
-if you need to plan ahead, it would be good to ask the head of research (FA) at
-NRM for answers.
+NRM provides a server, `nrmdna01.nrm.se` where users can store data for "a
+longer term".  Primarily, the server is intended for raw sequencing data (such
+as fastq-files).  Exactly what "longer-term storage" means is probably not
+decided, but if you need to plan ahead, it would be good to ask the head of
+research (FA) at NRM for answers.
 
-To gain access to these servers, you need to send an email to NRM-IT
+To gain access to these server, you need to send an email to NRM-IT
 (mailto:support@nrm.se) saying "I need access to the backup server".
 
 Standard SSH access can be made using SSH-keys, and you need to provide your
-public RSA-key to NRM-IT.  Direct access to the servers are, however, not
-currently allowed unless you either use a NRM MS Windows computer with special
-permissions, or if you access directly from `rackham.uppmax.uu.se`. Rumour has
-it that you may also get drag-and-drop access from NRM MS Windows if behind the
-NRM firewall -- if you ask for it. Again, ask NRM-IT for details.
+public ed25519-key to NRM-IT (see also
+[SSH](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/SSH)).  Direct
+access to the servers are, however, not currently allowed unless you either use
+a NRM MS Windows computer with special permissions, or if you access directly
+from `rackham.uppmax.uu.se`, or `dardel.pdc.kth.se`.  Rumour has it that you
+may also get drag-and-drop access from NRM MS Windows if behind the NRM
+firewall -- if you ask for it.  Again, ask NRM-IT for details.
 
-The documentation below are details for transferring data files from
-`rackham.uppmax.uu.se`.
+## Create your user folder on nrmdna01
 
-## Transfer data from Uppmax to Backup at NRM - for NRM Windows users
+Once logged in to nrmdna01.nrm.se, you can now create your own personal folder
+in `/projects/NRMDEPARTMENT-projects/NRMUSER`. For example, for NRMUSER `johanyla`
+working at the `BIO` department:
 
-First, a couple of things you want to learn:
+    $ mkdir /projects/BIO-projects/johanyla
 
-- How to transfer files between computers using secure copy (`scp`)
-- How to both view and edit files remotely on a UNIX/Linux system
-- How to work with a queue system on, e.g.,
-  [UPPMAX](https://uppmax.uu.se/support/user-guides/rackham-user-guide/)
+## Transfer files from compute clusters (Rackham, Dardel) to nrmdna01
 
-### Notes
+When transferring data between computers, you can, from a command-line
+perspective, either "push" or "pull". That is you can copy to ("push") or copy
+from ("pull").  If you want to copy a file from a cluster to nrmddna01.nrm.se,
+you either start the process on the cluster (using a command to the SLURM-queue
+system for long-running tasks), or you start the process on the nrmdna01.nrm.se
+server.
 
-- Throughout, `nrmuser` is the username you have in the NRM Windows environment
-  (Active Directory), and `uppmaxuser` is the user you have on a system on
-  UPPMAX (e.g., on the login node `rackham.uppmax.uu.se`)
-- The address to the backup server at NRM is `nrmdna01.nrm.se`.  Access is
-  forbidden unless you connect from `rackham.uppmax.uu.se`, or from approved
-  computers behind the NRM firewall.  Ask NRM-IT for help to set up an account
-  (mailto:support@nrm.se).
-- One piece of software that is useful for communicating with a UNIX/Linux
-  computer from your NRM Windows computer is
-  [MobaXterm](https://mobaxterm.mobatek.net/download.html).  A recommended
-  alternative is to install Windows Subsystem for Linux
-  ([WSL](https://docs.microsoft.com/en-us/windows/wsl/install-win10)), then you
-  get (almost) a full Linux environment on your NRM Windows computer.  Ask
-  NRM-IT for help (mailto:support@nrm.se).
+In general, I would recommend starting the copying process from the nrmdna01
+server, an "pull" the data from any of the servers.
 
-### Procedure
+Given that you [have access with an SSH-key to the
+server](https://docs.uppmax.uu.se/getting_started/login_dardel/) from
+nrmdna01.nrm.se, here is an example utilizing
+[screen](https://www.gnu.org/software/screen/) and
+[rsync](https://en.wikipedia.org/wiki/Rsync)
 
-Transfer files from `rackham.uppmax.uu.se` to `nrmdna01.nrm.se` is easiest done
-using a command, `rsync`, which we will place inside a "transfer script".  The
-transfer script is send from the login node `rackham.uppmax.uu.se`, to a queue
-system (named SLURM) that is connected to a large number of compute nodes -
-which will execute our `rsync` command.  Any process on that will last a while
-will have to be debited to your account's designated monthly CPU hours.
+    nrmuser@nrmdna01:~$ screen -S name_for_the_session
+    nrmuser@nrmdna01:~$ rsync -avhP usernameOnServer@server.se:/path/to/folder/on/server /path/to/folder/on/nrmdna01
 
-The process involves some steps:
+Then detach from the screen session (Ctrl+A, Ctrl+D). The later you can attach to the session:
 
-1. Find out what "project compute account number" you can use on rackham (e.g,
-   "snic2021-1-234").  If unsure, type the command `groups` (in a terminal
-   connected to `rackham.uppmax.uu.se`) and try one of those.
+    nrmuser@nrmdna01:~$ screen -R name_for_the_session
 
-2. Find out where your sequences are located on rackham.uppmax.uu.se (full
-   path, e.g., `/proj/snic2021-1-234/sequences/`)
+And if all is good, exit the screen session
 
-3. Find out the name of your backup folder on `nrmdna01.nrm.se` (full path,
-   e.g., `/projects/BIO-projects/nrmuser/`)
+    nrmuser@nrmdna01:~$ exit
 
-4. Edit "a transfer script", adding the information above. Edit locally on your
-   NRM Windows computer in a text editor (not MS Word), save with UNIX/Linux
-   line breaks - unless you know how to edit files on `rackham.uppmax.uu.se`.
-   An example script can be found here:
-   [`backup-to-nrm-slurm.txt`](assets/backup-to-nrm-slurm.txt)
+**Note:** For thorough checking of transfer success, you may want to do some
+checks of file integrity. This can be done directly in `rsync` by adding the
+option `-c` or `--checksum` (which may add considerable extra time), or
+utilizing MD5SUMS prior and after transfer (see for example
+[https://github.com/nylander/Check_MD5SUMS](https://github.com/nylander/Check_MD5SUMS)).
 
-5. Transfer the "transfer script" to rackham from your MS Windows machine -
-   either with "drag and drop" in MobaXterm or with secure copy (in a terminal
-   in MobaXterm. Pay attention to all spaces and periods. The period in the end
-   means "right here", and will place the file `backup-to-nrm-slurm.txt` in
-   your home directory on `rackham.uppmax.uu.se`):
+**Note 2:** `rsync` have a *lot* of
+[options](https://en.wikipedia.org/wiki/Rsync). One important detail to keep in mind is the
+trailing forward-slash (`/`) on the source: If you add it after a source
+folder, only the folder content is transferred. If you leave it out, the folder with
+its content is transferred!
 
-        scp /path/on/your/windows/to/backup-to-nrm-slurm.txt username@rackham.uppmax.uu.se:.
+### Using a SLURM-script to "push" from server to nrmdna01
 
-6. Login to `rackham.uppmax.uu.se`
+If, on the other hand, you want to "push" data from the server to nrmdna01.nrm.se, you
+basically reverse the rsync-command above, and wrap it in a slurm script.
 
-        ssh uppmaxuser@rackham.uppmax.uu.se
+Here is an example for transferring the folder "folder" from dardel.pdc.kth.se to
+the user project folder on nrmdna01.nrm.se (e.g. `/projects/BIO-projects/NRMUSER`).
+Note that the folder `NRMUSER` (e.g. `johanyla`) needs to be present.
 
-7. To start the script ("by sending it to the queue in the slurm system"), you
-   simply type
+    #!/bin/bash -l
+    # File: rsync-to-ndmdna01.slurm.sh
+    # Slurm script example for rsync from dardel to nrmdna01.
+    # Test by using
+    #     sbatch --test-only rsync-to-ndmdna01.slurm.sh
+    # Start by using
+    #     sbatch rsync-to-ndmdna01.slurm.sh
+    # Stop by using
+    #     scancel 1234
+    #     scancel -i -u $USER
+    #     scancel --state=pending -u $USER
+    # Monitor by using
+    #    squeue -u $USER
 
-        sbatch /path/on/rackham/to/backup-to-nrm-slurm.txt
+    #SBATCH -J rsync-to-nrm
+    #SBATCH -A snic1234-5-678
+    #SBATCH -t 01:00:00
+    #SBATCH -p shared
+    #SBATCH -c 1
+    #SBATCH --output=rsync-to-nrm.log
 
-If you stand in your home directory (`cd $HOME`), and your script is there, you
-simply type `sbatch backup-to-nrm-slurm.txt`.
-
-The script will send your compute request to a queue, and after some time it
-will locate a compute node and perform the task.  At this time you can close
-down the connection to rackham and wait for an email.  You will receive an
-email when the process is complete, or if something went wrong.  In the same
-folder as where you typed "sbatch", there will be some output from the batch
-system where possible errors are written.
-
-8. After the transfer, login to `nrmdna01.nrm.se` and check if the files where
-   transferred correctly (by "comparing the md5sums").
-
-This can be done in many ways.  Personally I'm using a convenience script for
-checking several files at once in a file hierarchy:
-[https://github.com/nylander/Check_MD5SUMS](https://github.com/nylander/Check_MD5SUMS).
-If you want to use it, and haven't configured your PATH on `nrmdna01.nrm.se`,
-this is how you do it (one time only):
-
-- Login to `nrmdna01.nrm.se`
-
-        ssh nrmuser@nrmdna01.nrm.se
-
-- Create your own `bin` folder
-
-        mkdir -p $HOME/bin
-
-- Add your `bin` folder to the `PATH` (so any executable file therein can be
-  found by the shell)
-
-        cat << EOF >> $HOME/.profile
-        if [ -d "${HOME}/bin" ] ; then
-        PATH=${HOME}/bin:${PATH}
-        export PATH
-        fi
-        EOF
-
-        source $HOME/.profile
-
-- Create a folder where to put downloaded software. For example
-
-        mkdir -p $HOME/src
-
-- Download (clone) the `Check_MD5SUMS` source
-
-        cd $HOME/src
-        git clone https://github.com/nylander/Check_MD5SUMS.git
-
-- Copy the script `check_md5sums.sh` to your `bin` folder, and make sure it is
-  executable, and finally read the help text
-
-        cp $HOME/src/Check_MD5SUMS/check_md5sums.sh $HOME/bin/.
-        chmod +x $HOME/bin/check_md5sums.sh
-        check_md5sums.sh -h
-
-Now, we can use the script:
-
-First, navigate to the place where you transfered your data. For example
-
-    cd /projects/BIO-projects/nrmuser/sequences
-
-And run the script
-
-    check_md5sums.sh
-
-The script will start at the top folder and locate all md5sum files, and
-compare the numbers given in them by the numbers calculated locally.  If there
-is a mismatch (you will be alerted), the transfer wasn't complete.
-Try again!
+    rsync -avhP /cfs/klemming/path/to/folder NRMUSER@nrmdna01.nrm.se:/projects/NRMDEPARTMENT-projects/NRMUSER
 
