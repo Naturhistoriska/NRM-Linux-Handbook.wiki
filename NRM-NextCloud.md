@@ -62,7 +62,7 @@ may be an option. Or perhaps `nec` (<https://github.com/gnojus/nec>), or
 
 ### Generate public URL using nec
 
-This example requires "nextcloud-desktop" (`netcloud`) and "nextcloud-client"
+This example requires "nextcloud-desktop" (`nextcloud`) and "nextcloud-client"
 (`nextcloudcmd`) to be installed. I did that through the PPA (above).  I also
 installed nec by downloading a binary from their releases (following
 instructions in <https://github.com/gnojus/nec>).
@@ -88,8 +88,9 @@ Then, assume that you have a folder on your remote Nextcloud server named
 the file to `~/nrmcloud`, sync, and run nec!
 
     $ cp foo.tgz ~/nrmcloud
+
     $ nec share ~/nrmcloud/foo.tgz
-    https://nrmcloud.nrm.se/s/qqBgWmsdPRy123E
+    https://nrmcloud.nrm.se/s/HaPin095YZvDIIg
 
 Note: if you keep the Nextcloud desktop service running, folders are synced
 automatically if you add new files. If the service is not running, you can sync
