@@ -72,6 +72,16 @@ trailing forward-slash (`/`) on the source: If you add it after a source
 folder, only the folder content is transferred. If you leave it out, the folder with
 its content is transferred!
 
+**Note 3:** If your transferred files are considered as a backup, it's a good idea to
+make one extra step to prevent them from being accidentally removed (either by you
+but also by someone else). Assume you transferred "data123" to your personal folder
+on nrmdna01, then apply this command:
+
+    $ chmod -R -w data123
+
+This will remove write (and delete) permissions on the folder and all files in it.
+To restore permissions, use `chmod -R +w data123`.
+
 ### Using a SLURM-script to "push" from server to nrmdna01
 
 If, on the other hand, you want to "push" data from the server to nrmdna01.nrm.se, you
