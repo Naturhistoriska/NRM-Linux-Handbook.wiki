@@ -1,6 +1,6 @@
 ![Linux](img/linux-hack-available.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: tor feb 06, 2025  12:48
+- Last modified: tor feb 06, 2025  12:53
 - Sign: JN
 - Tested on: Xubuntu 22.04
 - Solved: **No**(/Yes)
@@ -8,8 +8,8 @@
 ## Booking of meeting rooms (and other resources) at NRM
 
 Meeting rooms at NRM are booked by using the Calendar function in MS Outlook.
-That is, each meeting room has its own calendar, and that those calendars needs
-to be added to the users own MS Outlook calendar in order to make the booking.
+That is, each meeting room has its own calendar, and the calendar needs to be
+added to the users own MS Outlook calendar in order to make the booking.
 
 The MS Outlook software is not available for Linux (see also
 [Calendar](Calendar.md), but the bookings can still be done using a web
