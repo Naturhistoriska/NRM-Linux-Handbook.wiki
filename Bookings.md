@@ -12,8 +12,8 @@ That is, each meeting room has its own calendar, and the calendar needs to be
 added to the users own MS Outlook calendar in order to make the booking.
 
 The MS Outlook software is not available for Linux (see also
-[Calendar](Calendar.md), but the bookings can still be done using a web
-browser.
+[Calendar](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/Calendar)),
+but the bookings can still be done using a web browser.
 
 The list of available rooms to book is available on the intranet web site Vega:
 <https://vega.nrm.se/stod-i-arbetet/kopa-bestalla-och-boka/boka-motesrum>.
