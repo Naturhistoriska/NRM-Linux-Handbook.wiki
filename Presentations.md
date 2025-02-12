@@ -1,6 +1,6 @@
 ![Linux](img/linux-not-working.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: ons feb 12, 2025  10:22
+- Last modified: ons feb 12, 2025  10:25
 - Sign: JN
 - Tested on: Xubuntu 22.04
 - Solved: **No**(/Yes)
@@ -9,7 +9,7 @@
 
 NRM have recently equipped the [meeting
 rooms](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/Bookings)
-with large screens. With this addition, also comes a system where computers are
+with large screens. With this addition comes a system where computers are
 to connect to the screens using a wireless "dongle". In order to use this
 device, the user needs to install "an app": [Barco ClickShare
 Launcher](https://www.barco.com/en/support/knowledge-base/4156-clickshare-launcher).
