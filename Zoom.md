@@ -24,6 +24,8 @@ To benefit from the elevated user plan, **you need to login using SSO, with the
 
 ![Login using SSH onad "nrm-se"](img/zoom-login.png)
 
+Note that in step 2 you do not enter any credentials but head straight for the SSO button.
+
 First time you login you will most probably also authenticate yourself with the
 NRM server (fs.nrm.se(?)) and also reply on an authentication e-mail send to
 your NRM-email address.
