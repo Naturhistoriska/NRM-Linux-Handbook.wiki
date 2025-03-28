@@ -39,3 +39,5 @@
 [VPN: ![](img/linux-working.png)](VPN)
 
 [WiFi: ![](img/linux-hack-available.png) ![](img/linux-not-working.png)](WiFi)
+
+[Zoom: ![](img/linux-working.png)](Zoom)
