@@ -14,7 +14,7 @@ support på
 museet"](https://vega.nrm.se/stod-i-arbetet/it-stod/digitala-moten-skype-och-zoom)).
 
 To benefit from the elevated user plan, **you need to login using SSO, with the
-"company domain" set to the string `NRM-Se`**.
+"company domain" set to the string `nrm-se`**.
 
 ## Install Zoom for Linux
 
