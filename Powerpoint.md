@@ -1,6 +1,6 @@
 ![Linux](img/linux-hack-available.png)
 
-- Last modified: tis maj 20, 2025  12:12
+- Last modified: tis maj 20, 2025  12:17
 - Sign: JN
 - Tested on: Xubuntu 24.04
 - Solved: **No**(/Yes)
@@ -20,9 +20,9 @@ Templates (created by importing the MS PowerPoint files into
 [LibreOffice](https://en.wikipedia.org/wiki/LibreOffice), and then saved as
 .otp).
 
-| Narrow | File | Wide | File |
+| File | Narrow | File | Wide |
 |--------|------|------|------|
-|![](assets/nrm-powerpoint-templates/nrm-blue.png)|[nrm-blue](assets/nrm-powerpoint-templates/nrm-blue.otp) |![](assets/nrm-powerpoint-templates/nrm-wide-blue.png)|[nrm-wide-blue](assets/nrm-powerpoint-templates/nrm-wide-blue.otp)|
-|![](assets/nrm-powerpoint-templates/nrm-green.png)|[nrm-green](assets/nrm-powerpoint-templates/nrm-green.otp)|![](assets/nrm-powerpoint-templates/nrm-wide-green.png)|[nrm-wide-green](assets/nrm-powerpoint-templates/nrm-wide-green.otp)|
-|![](assets/nrm-powerpoint-templates/nrm-red.png)|[nrm-red](assets/nrm-powerpoint-templates/nrm-red.otp)|![](assets/nrm-powerpoint-templates/nrm-wide-red.png)|[nrm-wide-red](assets/nrm-powerpoint-templates/nrm-wide-red.otp)|
+|[nrm-blue](assets/nrm-powerpoint-templates/nrm-blue.otp)|![](assets/nrm-powerpoint-templates/nrm-blue.png)|[nrm-wide-blue](assets/nrm-powerpoint-templates/nrm-wide-blue.otp)|![](assets/nrm-powerpoint-templates/nrm-wide-blue.png)|
+|[nrm-green](assets/nrm-powerpoint-templates/nrm-green.otp)|![](assets/nrm-powerpoint-templates/nrm-green.png)|[nrm-wide-green](assets/nrm-powerpoint-templates/nrm-wide-green.otp)|![](assets/nrm-powerpoint-templates/nrm-wide-green.png)|
+|[nrm-red](assets/nrm-powerpoint-templates/nrm-red.otp)|![](assets/nrm-powerpoint-templates/nrm-red.png)|[nrm-wide-red](assets/nrm-powerpoint-templates/nrm-wide-red.otp)|![](assets/nrm-powerpoint-templates/nrm-wide-red.png)|
 
