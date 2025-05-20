@@ -1,6 +1,6 @@
 ![Linux](img/linux-hack-available.png)
 
-- Last modified: tis maj 20, 2025  12:05
+- Last modified: tis maj 20, 2025  12:09
 - Sign: JN
 - Tested on: Xubuntu 24.04
 - Solved: **No**(/Yes)
@@ -19,6 +19,14 @@ Below are these templates as
 Templates (created by importing the MS PowerPoint files into
 [LibreOffice](https://en.wikipedia.org/wiki/LibreOffice), and then saved as
 .otp).
+
+
+| Narrow | Wide |
+|--------|------|
+|![](assets/nrm-powerpoint-templates/nrm-blue.png)|![](assets/nrm-powerpoint-templates/nrm-wide-blue.png)|
+|![](assets/nrm-powerpoint-templates/nrm-green.png)|![](assets/nrm-powerpoint-templates/nrm-wide-green.png)|
+|![](assets/nrm-powerpoint-templates/nrm-red.png)|![](assets/nrm-powerpoint-templates/nrm-wide-red.png)|
+
 
 
 ![](assets/nrm-powerpoint-templates/nrm-blue.png)
