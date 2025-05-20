@@ -22,6 +22,8 @@
 
 [Passwords: ![](img/linux-hack-available.png)](Passwords)
 
+[Powerpoint: ![](img/linux-hack-available.png)](Powerpoint)
+
 [Presentations: ![](img/linux-not-working.png)](Presentations)
 
 [Primula: ![](img/linux-working.png)](Primula)
