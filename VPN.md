@@ -1,13 +1,13 @@
 ![Linux](img/linux-working.png) ![macOS](img/macos-unknown.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: tor maj 02, 2024  02:51
+- Last modified: mån jun 02, 2025  03:25
 - Sign: JN
 - Tested on: Xubuntu 22.04
 - Solved: Yes
 
 To access computers behind the NRM firewall from outside, the museum now (Nov
 2022) offer VPN-access for Linux users. The requirement is that the software
-FortiClient VPN is used.
+FortiClient VPN (v7.2.8) is used.
 
 ## Install FortiClient
 
@@ -15,6 +15,12 @@ FortiClient VPN is used.
 a service. I have not (yet) managed to set this up to easily start and stop
 the service whenever the VPN application is needed (i.e., not having FortiClient
 running all the time). Any help is most appreciated.
+
+**UPDATE** The installation procedure described below will *not* install the
+version NRM have purchased a license for (hence, it will only work for a trial
+period!). You need version 7.2.8, which you will get from NRM-IT.
+
+0. Read the **UPDATE** above.
 
 1. Install the gpg key:
 
