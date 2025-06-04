@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png) ![macOS](img/macos-unknown.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: mån jun 02, 2025  03:25
+- Last modified: ons jun 04, 2025  10:51
 - Sign: JN
 - Tested on: Xubuntu 22.04
 - Solved: Yes
@@ -19,6 +19,11 @@ running all the time). Any help is most appreciated.
 **UPDATE** The installation procedure described below will *not* install the
 version NRM have purchased a license for (hence, it will only work for a trial
 period!). You need version 7.2.8, which you will get from NRM-IT.
+
+For the .deb file you get from NRM-IT, you can install it using
+
+    $ sudo apt remove --purge forticlient
+    $ sudo apt install ./forticlient_7.2.8.0926_amd64.deb
 
 0. Read the **UPDATE** above.
 
@@ -41,6 +46,15 @@ period!). You need version 7.2.8, which you will get from NRM-IT.
         $ sudo apt install forticlient
 
 ## Configure the NRM connection
+
+After successful installation, I recommend opening the forticlient desktop
+widget. If you can't locate it, try starting it (as non root) using
+`/opt/forticlient/start-fortitray-launcher.sh`.
+
+Under the tab "ZERO TRUST TELEMETRY", put in `nrmfortinetems.nrm.se` (as IP)
+and then click `Connect`.
+
+There after, visit the tab "REMOTE ACCESS", and configure a new connection:
 
 The name of the NRM VPN is `NRM VPN 2023` with the following fortinet vpn
 client  configuration:
