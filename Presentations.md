@@ -1,6 +1,6 @@
 ![Linux](img/linux-not-working.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: ons feb 12, 2025  10:25
+- Last modified: ons jun 04, 2025  10:33
 - Sign: JN
 - Tested on: Xubuntu 22.04
 - Solved: **No**(/Yes)
@@ -26,11 +26,11 @@ See also discussion regarding the Barco ClickShare for linux here:
 
 ## Rooms with HDMI
 
-For some of the meeting rooms, there might still be a possibility to connect a
-HDMI-cable to the screen (**untested in most rooms Feb 2025**).
-Good tip is to check the room beforehand, and bring a HDMI-cable.
+For some of the meeting rooms, there might still be possibel to connect a
+HDMI-cable to the screen (**untested in most rooms June 2025**).
+Good tip is to check the room beforehand, and bring a HDMI-cable!
 
-Meeting rooms
+Meeting rooms with HDMI
 
 - [ ] [Akvariet](https://vega.nrm.se/stod-i-arbetet/kopa-bestalla-och-boka/boka-motesrum#h-Akvariet) ?
 - [ ] [Ocean](https://vega.nrm.se/stod-i-arbetet/kopa-bestalla-och-boka/boka-motesrum#h-Ocean) ?
@@ -41,11 +41,11 @@ Meeting rooms
 - [X] [Wickmanrummet](https://vega.nrm.se/stod-i-arbetet/kopa-bestalla-och-boka/boka-motesrum#h-Wickmanrummet) HDMI cable to both screen and beamer. Feb 2025.
 - [ ] [Zoolsidan](https://vega.nrm.se/stod-i-arbetet/kopa-bestalla-och-boka/boka-motesrum#h-Zoolsidan) ?
 
-Conference rooms
+Conference rooms with HDMI
 
 - [ ] [Stora hörsalen](https://vega.nrm.se/stod-i-arbetet/kopa-bestalla-och-boka/boka-konferenslokaler#h-Storahorsalen) ?
 - [ ] [Lilla hörsalen](https://vega.nrm.se/stod-i-arbetet/kopa-bestalla-och-boka/boka-konferenslokaler#h-Lillahorsalen) ?
-- [ ] [Andromeda](https://vega.nrm.se/stod-i-arbetet/kopa-bestalla-och-boka/boka-konferenslokaler#h-Andromeda) ?
+- [X] [Andromeda](https://vega.nrm.se/stod-i-arbetet/kopa-bestalla-och-boka/boka-konferenslokaler#h-Andromeda) ?
 - [ ] [Vintergatan](https://vega.nrm.se/stod-i-arbetet/kopa-bestalla-och-boka/boka-konferenslokaler#h-Vintergatan) ?
 - [ ] [Bellatrix](https://vega.nrm.se/stod-i-arbetet/kopa-bestalla-och-boka/boka-konferenslokaler#h-Bellatrix) ?
 - [ ] [Sirius](https://vega.nrm.se/stod-i-arbetet/kopa-bestalla-och-boka/boka-konferenslokaler#h-Sirius) ?
