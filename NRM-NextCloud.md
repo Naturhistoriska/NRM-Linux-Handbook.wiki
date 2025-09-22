@@ -1,8 +1,8 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: fre sep 27, 2024  12:57
+- Last modified: mån sep 22, 2025  05:28
 - Sign: JN
-- Tested on: Xubuntu 22.04
+- Tested on: Ubuntu 24.04.3
 - Solved: Yes
 
 NRM have a "cloud" solution for sharing files -
@@ -11,12 +11,15 @@ of [Nextcloud](https://nextcloud.com/).
 
 You can easily login and work with the service using a web browser (tested
 using Chrome, Chromium, Firefox). One limitation when using the web interface
-is the maximum file size allowed to upload.  This limit (unknown at the time of
-writing) is set by the web server, and can *potentially be changed by NRM-IT*.
+is the maximum file size allowed to upload. This limit (see [Notes](#notes)
+below) is set by the web server, and can *potentially be changed by NRM-IT*.
 
 There is also a [Nextcloud command line
 client](https://docs.nextcloud.com/desktop/latest/advancedusage.html#nextcloud-command-line-client)
 for Linux. This client should not pose any limits for file sizes.
+
+In addition, there are also a number of code libraries avaliable for
+programmatic access (e.g.  , <https://github.com/owncloud/pyocclient>).
 
 ## Install Nextcloud desktop and command line client
 
@@ -150,10 +153,20 @@ Unmount
 
 ### Notes
 
-When mounting the way described above, you will be prompted for your `NRMUSERNAME`,
+- When mounting the way described above, you will be prompted for your `NRMUSERNAME`,
 and your `NRMPASSWORD`. You may circumvent the need for manually having to type
 this, as well as automatically mount the NextCloud partition, by editing your
 `/etc/fstab` as well as saving your credentials in a `~/.davfs2/secrets` file.
 More documentation can be found on
 <https://docs.nextcloud.com/server/20/user_manual/en/files/access_webdav.html>.
 
+
+- Current settings (PHP) for the webserver (updated Sept 2025)
+
+| Variable | Setting |
+| --- | --- |
+| `upload_max_filesize` | 16G |
+| `post_max_size` | 16G |
+| `memory_limit` | 2048M |
+| `max_execution_time` | 3600 sec |
+| `max_input_time` | 60 sec |
