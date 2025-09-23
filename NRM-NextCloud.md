@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: mån sep 22, 2025  05:28
+- Last modified: tis sep 23, 2025  01:25
 - Sign: JN
 - Tested on: Ubuntu 24.04.3
 - Solved: Yes
@@ -19,7 +19,7 @@ client](https://docs.nextcloud.com/desktop/latest/advancedusage.html#nextcloud-c
 for Linux. This client should not pose any limits for file sizes.
 
 In addition, there are also a number of code libraries avaliable for
-programmatic access (e.g.  , <https://github.com/owncloud/pyocclient>).
+programmatic access (e.g., <https://github.com/owncloud/pyocclient>).
 
 ## Install Nextcloud desktop and command line client
 
@@ -100,6 +100,27 @@ automatically if you add new files. If the service is not running, you can sync
 manually from command line before running nec.  For example
 
     $ nextcloudcmd --path synced ~/nrmcloud https://NRMUSER@nrmcloud.nrm.se
+
+## Create a "file drop" folder for others to access
+
+You may create a folder where others can upload files given that they have
+access to the shared link. For example:
+
+1. Use the webinterface to create a folder ("+ New" > "Create new" > "New
+   folder")
+2. Click on the "Show sharing options" icon to the right of the folder name
+3. Click on the "+" next to "Create public link"
+4. Change the "Share link" from "View only" to "File request"
+5. Finally, click on the "Copy public link of "Share link" to clipboard" icon
+   to get the link (e.g. `https://nrmcloud.nrm.se/s/9FLn5fkxdk9FdKw`)
+
+User can then access the link using a web browser, or programmatically using,
+e.g.
+
+    $ curl -T testfile.txt \
+        -u "9FLn5fkxdk9FdKw:" \
+        -H 'X-Requested-With: XMLHttpRequest' \
+        https://nrmcloud.nrm.se/public.php/webdav/testfile.txt
 
 ## Download tip
 
