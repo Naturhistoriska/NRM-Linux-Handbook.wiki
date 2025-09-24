@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: tis sep 23, 2025  01:25
+- Last modified: ons sep 24, 2025  04:19
 - Sign: JN
 - Tested on: Ubuntu 24.04.3
 - Solved: Yes
@@ -18,7 +18,7 @@ There is also a [Nextcloud command line
 client](https://docs.nextcloud.com/desktop/latest/advancedusage.html#nextcloud-command-line-client)
 for Linux. This client should not pose any limits for file sizes.
 
-In addition, there are also a number of code libraries avaliable for
+In addition, there are also a number of code libraries available for
 programmatic access (e.g., <https://github.com/owncloud/pyocclient>).
 
 ## Install Nextcloud desktop and command line client
@@ -50,7 +50,7 @@ after the command, the file content of the two folders should be identical
 For more examples, see
 <https://docs.nextcloud.com/desktop/latest/advancedusage.html#nextcloud-command-line-client>.
 
-As a note, there are also other software that can communicate with Nexcloud
+As a note, there are also other software that can communicate with Nextcloud
 files. One interesting (untested by JN) is
 <https://lightaffaire.com/code/cloud/cloud-cli>
 
@@ -106,7 +106,7 @@ manually from command line before running nec.  For example
 You may create a folder where others can upload files given that they have
 access to the shared link. For example:
 
-1. Use the webinterface to create a folder ("+ New" > "Create new" > "New
+1. Use the web interface to create a folder ("+ New" > "Create new" > "New
    folder")
 2. Click on the "Show sharing options" icon to the right of the folder name
 3. Click on the "+" next to "Create public link"
@@ -122,6 +122,25 @@ e.g.
         -H 'X-Requested-With: XMLHttpRequest' \
         https://nrmcloud.nrm.se/public.php/webdav/testfile.txt
 
+or (python)
+
+    import requests
+    headers = {'X-Requested-With': 'XMLHttpRequest'}
+    file_list = ['file1.gz', 'file2.gz', 'file3.gz'] # adjust input here
+    for myfile in file_list:
+        with open(myfile, 'rb') as f:
+            data = f.read()
+        response = requests.put(
+            f'https://nrmcloud.nrm.se/public.php/webdav/{myfile}',
+            headers=headers,
+            data=data,
+            auth=('9FLn5fkxdk9FdKw', ''),
+        )
+        print(f'{myfile}: {response.status_code}')
+
+When someone writes to your file-drop folder, you will receive an email from
+nrmcloud@nrm.se saying "Activity at NRM Cloud".
+
 ## Download tip
 
 If you managed to upload a file to your user space on nrmcloud.nrm.se,
@@ -129,12 +148,12 @@ and managed to create a link for sharing, below is one method to easily
 download the desired file to a computer.
 
 Assume the file name is `shared.tgz`, and the public link provided by
-NRM-Nextcloud is `https://nrmcloud.nrm.se/s/HaPin095YZvDIIg`, then to download,
+NRM-Nextcloud is `https://nrmcloud.nrm.se/s/9FLn5fkxdk9FdKw`, then to download,
 add the string `download` in the end to the URL to get direct access to the
 file:
 
-    $ curl -JLO "https://nrmcloud.nrm.se/s/HaPin095YZvDIIg/download"
-    $ wget --content-disposition "https://nrmcloud.nrm.se/s/HaPin095YZvDIIg/download"
+    $ curl -JLO "https://nrmcloud.nrm.se/s/9FLn5fkxdk9FdKw/download"
+    $ wget --content-disposition "https://nrmcloud.nrm.se/s/9FLn5fkxdk9FdKw/download"
 
 ## Mount your NrmCloud partition from command line
 
@@ -174,15 +193,16 @@ Unmount
 
 ### Notes
 
-- When mounting the way described above, you will be prompted for your `NRMUSERNAME`,
-and your `NRMPASSWORD`. You may circumvent the need for manually having to type
-this, as well as automatically mount the NextCloud partition, by editing your
-`/etc/fstab` as well as saving your credentials in a `~/.davfs2/secrets` file.
-More documentation can be found on
-<https://docs.nextcloud.com/server/20/user_manual/en/files/access_webdav.html>.
-
-
-- Current settings (PHP) for the webserver (updated Sept 2025)
+- When mounting the way described above, you will be prompted for your
+  `NRMUSERNAME`, and your `NRMPASSWORD`. You may circumvent the need for
+  manually having to type this, as well as automatically mount the Nextcloud
+  partition, by editing your `/etc/fstab` as well as saving your credentials in
+  a `~/.davfs2/secrets` file.  More documentation can be found on
+  <https://docs.nextcloud.com/server/20/user_manual/en/files/access_webdav.html>.
+- If logged in to the nrmcloud web page, click on the "Files settings" link in
+  the lower left corner, then scroll down to the WebDAV section. There you see
+  your personal URL to be used if utilizing the WebDAV protocol for access.
+- Current settings (PHP) for the web server (updated Sept 2025):
 
 | Variable | Setting |
 | --- | --- |
