@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: tis sep 30, 2025  08:57
+- Last modified: tis sep 30, 2025  04:20
 - Sign: JN
 - Tested on: Ubuntu 24.04.3
 - Solved: Yes
@@ -19,7 +19,7 @@ client](https://docs.nextcloud.com/desktop/latest/advancedusage.html#nextcloud-c
 for Linux. This client should not pose any limits for file sizes.
 
 In addition, there are also a number of code libraries available for
-programmatic access (e.g., <https://pypi.org/project/nc-py-api/>).
+programmatic access (e.g., <https://pypi.org/project/nc-py-api/>, and see example below).
 
 ## Install Nextcloud desktop and command line client
 
@@ -54,7 +54,7 @@ As a note, there are also other software that can communicate with Nextcloud
 files. One interesting (untested by JN) is
 <https://lightaffaire.com/code/cloud/cloud-cli>
 
-## Sharing files
+## Sharing files and folders
 
 Currently, I recommend using the web-interface for sharing files. See
 instructions here: <https://nextcloud.com/blog/sharing-in-nextcloud/>.
@@ -101,7 +101,7 @@ manually from command line before running nec.  For example
 
     $ nextcloudcmd --path synced ~/nrmcloud https://NRMUSER@nrmcloud.nrm.se
 
-## Create a "file drop" folder for others to access
+### Create a "file drop" folder for others to access
 
 You may create a folder where others can upload files given that they have
 access to the shared link. For example:
@@ -140,6 +140,86 @@ or (python)
 
 When someone writes to your file-drop folder, you will receive an email from
 nrmcloud@nrm.se saying "Activity at NRM Cloud".
+
+### Download files programmatically
+
+Here is an example using the python library [webdavclient3](https://pypi.org/project/webdavclient3/)
+
+First: log in to the nrmcloud web page, click on the "Files settings" link in
+the lower left corner, then scroll down to the WebDAV section. There you see
+your personal URL to be used if utilizing the WebDAV protocol for access.  The
+string may look something like this:
+`https://nrmcloud.nrm.se/remote.php/dav/files/44B0DAF4-D44D-4824-BBB4-C5D4B2CA4A44`,
+and points to your personal Nextcloud root folder.
+
+The following code downloads all files in the remote folder `remote`, and
+places them in the local folder `local`. You need to provide your
+`NRM_USERNAME`, and then your NRM password (interactively).
+
+```python
+import getpass
+import time
+from webdav3.client import Client
+from webdav3.exceptions import WebDavException
+
+NRM_USERNAME = "johndoe"
+NRM_WEBDAV_HOSTNAME = "https://nrmcloud.nrm.se/remote.php/dav/files/44B0DAF4-D44D-4824-BBB4-C5D4B2CA4A44"
+REMOTE_FOLDER = "remote"  # Path relative to your Nextcloud root
+LOCAL_FOLDER = "/home/johndoe/path/to/local"
+
+MAX_RETRIES = 3
+RETRY_DELAY = 5  # seconds
+
+nrm_password = getpass.getpass('Enter your NRM password: ')
+
+options = {
+    'webdav_hostname': NRM_WEBDAV_HOSTNAME,
+    'webdav_login': NRM_USERNAME,
+    'webdav_password': nrm_password,
+    'verbose': True,
+    'webdav_verify': False,
+    'timeout': 60,
+}
+
+client = Client(options)
+
+def my_callback(current=None, total=None):
+    '''
+    Callback message. Currently no args seems to
+    be passed internally.
+    Used a return 0 as a temp fix.
+    '''
+    if current is not None and total is not None:
+        percent = (current / total) * 100 if total else 0
+        print(f"Downloaded {current} of {total} bytes ({percent:.2f}%)")
+    else:
+        print("Transfer command completed (but Callback called without arguments)")
+        return 0
+
+def download_with_retries(remote_path, local_path, callback=None, max_retries=MAX_RETRIES):
+    '''
+    Try download with attempts
+    '''
+    for attempt in range(1, max_retries + 1):
+        try:
+            print(f"Starting download attempt {attempt}...")
+            client.download_sync(remote_path=remote_path, local_path=local_path, callback=callback)
+            print("Download completed successfully.")
+            return
+        except WebDavException as e:
+            print(f"WebDav error on attempt {attempt}: {e}")
+        except Exception as e:
+            print(f"General error on attempt {attempt}: {e}")
+        if attempt < max_retries:
+            print(f"Retrying in {RETRY_DELAY} seconds...")
+            time.sleep(RETRY_DELAY)
+        else:
+            print("Max retries reached. Download failed.")
+
+# This will download the *content* in remote and place them in folder local
+download_with_retries(REMOTE_FOLDER, LOCAL_FOLDER, callback=my_callback)
+
+```
 
 ## Download tip
 
