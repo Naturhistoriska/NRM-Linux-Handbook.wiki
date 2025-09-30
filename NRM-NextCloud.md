@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: ons sep 24, 2025  04:19
+- Last modified: tis sep 30, 2025  08:57
 - Sign: JN
 - Tested on: Ubuntu 24.04.3
 - Solved: Yes
@@ -19,7 +19,7 @@ client](https://docs.nextcloud.com/desktop/latest/advancedusage.html#nextcloud-c
 for Linux. This client should not pose any limits for file sizes.
 
 In addition, there are also a number of code libraries available for
-programmatic access (e.g., <https://github.com/owncloud/pyocclient>).
+programmatic access (e.g., <https://pypi.org/project/nc-py-api/>).
 
 ## Install Nextcloud desktop and command line client
 
