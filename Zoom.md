@@ -1,20 +1,28 @@
 ![Linux](img/linux-working.png) ![macOS](img/macos-unknown.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: fre mar 28, 2025  03:15
+- Last modified: ons okt 08, 2025  10:05
 - Sign: JN
-- Tested on: Xubuntu 22.04
+- Tested on: Xubuntu 24.04.3
 - Solved: Yes
 
 The software [Zoom](https://www.zoom.com/) can be used on NRM computers and NRM
 have purchased licenses ("on-prem" users) from
 [SUNET](https://www.sunet.se/services/samarbete/emote).
 
-However, there is officially no support for Zoom (["För Zoom finns ingen
-support på
-museet"](https://vega.nrm.se/stod-i-arbetet/it-stod/digitala-moten-skype-och-zoom)).
+There is officially no support for Zoom on NRM (["För Zoom finns ingen support
+på
+museet"](https://vega.nrm.se/stod-i-arbetet/it-stod/digitala-moten-och-chatt-med-hjalp-av-zoom)).
+However, NRM provides a [web
+page](https://vega.nrm.se/stod-i-arbetet/it-stod/digitala-moten-och-chatt-med-hjalp-av-zoom)
+and number of [instruction
+movies](https://vega.nrm.se/stod-i-arbetet/it-stod/anvanda-zoom) (in Swedish)
+on general tips on using Zoom, but if you need more help you are re-directed to
+other sources.
+
+## Key information
 
 To benefit from the elevated user plan, **you need to login using SSO, with the
-"company domain" set to the string `nrm-se`**.
+"company domain" set to the string `nrm-se`**!
 
 ## Install Zoom for Linux
 
