@@ -1,49 +1,69 @@
 ![Linux](img/linux-working.png) ![macOS](img/macos-unknown.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: ons jun 04, 2025  10:51
+- Last modified: tis okt 28, 2025  11:50
 - Sign: JN
-- Tested on: Xubuntu 22.04
+- Tested on: Xubuntu 24.04.3
 - Solved: Yes
 
-To access computers behind the NRM firewall from outside, the museum now (Nov
-2022) offer VPN-access for Linux users. The requirement is that the software
-FortiClient VPN (v7.2.8) is used.
+To access computers behind the NRM firewall from outside, the museum (since Nov
+2022) offer VPN-access for Linux users. The requirement is that a specific
+version of the software FortiClient VPN is used.
 
-## Install FortiClient
+Authentication for the VPN connection is made by using the software [FortiToken
+Mobile](https://www.fortinet.com/products/identity-access-management/fortitoken).
 
-**Note:** The current installation of FortiNet installs the software as
-a service. I have not (yet) managed to set this up to easily start and stop
-the service whenever the VPN application is needed (i.e., not having FortiClient
-running all the time). Any help is most appreciated.
+Here we describe the [installation](#install-fortitoken-mobile) and
+[configuration](#configure-fortitoken-mobile) of the multi-factor software
+FortiToken Mobile, and the [installation](#install-forticlient-vpn),
+[configuration](#configure-the-nrm-connection), and [use](#connect-to-nrm-vpn)
+of the FortiClient VPN software to connect to NRM.
 
-**UPDATE** The installation procedure described below will *not* install the
-version NRM have purchased a license for (hence, it will only work for a trial
-period!). You need version 7.2.8, which you will get from NRM-IT.
+## Install FortiToken Mobile
 
-For the .deb file you get from NRM-IT, you can install it using
+The software FortiToken Mobile is already installed on mobile devices provided
+by NRM-IT. It can also be installed as a mobile app from, for example, [Google
+Play](https://play.google.com/store/apps/details?id=com.fortinet.android.ftm)
+or [App Store](https://apps.apple.com/us/app/fortitoken-mobile/id500007723).
+
+## Configure FortiToken Mobile
+
+You need a personal setup for the configuration. This is done by asking NRM-IT
+for a QR-code provided to you by e-mail.  Once you receive the QR code, scan it
+using the mobile app (you probably need to say OK for the app to use the camera
+etc). This would complete the set up with NRM.
+
+## Using FortiToken Mobile
+
+After successful installation and configuration of FortiToken Mobile --- and
+after the installation of FortiClient VPN (see below) --- the software will be
+used to provide "the second" authentication for the VPN connection. In
+practice, when you login with FortiClient VPN, the FortiToken app automatically
+opens up with the option to **Approve** the connection. Once you approve, the
+VPN connection proceeds.
+
+## Install FortiClient VPN
+
+**Note:** The connection to NRM requires a specific version of the FortiClient
+software -- which you will get from NRM-IT. Hence, the free version from
+fortinet.com can **not** be used.
+
+*Current (Okt 2025) version: `7.2.8.0926`*
+
+Ask NRM-IT for the install file (.deb), place it in your `/tmp` folder and
 
     $ sudo apt remove --purge forticlient
-    $ sudo apt install ./forticlient_7.2.8.0926_amd64.deb
+    $ sudo apt install /tmp/forticlient_7.2.8.0926_amd64.deb
 
-0. Read the **UPDATE** above.
+### Notes on the installation
 
-1. Install the gpg key:
+The forticlient installation also installs a daemon which will start after boot
+up, and continue running in the background. If you only need the VPN-client on
+occasions, having the daemon running may not be desirable.
 
-        $ wget -O - https://repo.fortinet.com/repo/forticlient/7.2/debian/DEB-GPG-KEY | \
-              gpg --dearmor | \
-              sudo tee /usr/share/keyrings/repo.fortinet.com.gpg
-
-2. Create /etc/apt/sources.list.d/repo.fortinet.com.list with the following content:
-
-        deb [arch=amd64 signed-by=/usr/share/keyrings/repo.fortinet.com.gpg] https://repo.fortinet.com/repo/forticlient/7.2/debian/ stable non-free
-
-3. Update package lists:
-
-        $ sudo apt update
-
-4. Install FortiClient:
-
-        $ sudo apt install forticlient
+For previous versions, I did manage to create a start/stop script that also
+shut down the deamon. For the current version (7.2.8) in combination with
+Ubuntu 24.04, this is yet to be accomplished. **Help in this matter is highly
+appreciated.**
 
 ## Configure the NRM connection
 
@@ -57,7 +77,7 @@ and then click `Connect`.
 There after, visit the tab "REMOTE ACCESS", and configure a new connection:
 
 The name of the NRM VPN is `NRM VPN 2023` with the following fortinet vpn
-client  configuration:
+client configuration:
 
     VPN: NRM VPN 2023
       Remote Gateway: vpn.nrm.se:443/itstest
@@ -68,64 +88,43 @@ client  configuration:
       Always Up: Disabled
       Save Password: Disabled
 
-To start the configuration (interactive):
+Alternatively, one can start the (interactive) configuration from command line:
 
     $ forticlient vpn edit 'NRM VPN 2023'
 
-## Connect to "NRM NPN 2023"
+## Connect to NRM VPN
 
-Connection to the "NRM NPN 2023" service can now be done
-with your NRMUSER and NRMPASSWORD.
+Provided that you installed and configure both FortiToken Mobile and
+FortiClient VPN, a connection to the "NRM NPN 2023" service can now be done
+with your NRMUSER and NRMPASSWORD, followed by authentication from your mobile
+device.
 
 To connect from command line:
 
-    $ forticlient vpn connect 'NRM NPN 2023' -u NRMUSER
+    $ forticlient vpn connect 'NRM VPN 2023' -u NRMUSER
 
-Provide your NRMPASSWORD and answer 'y' to accept connection to an untrusted server.
+Provide your NRMPASSWORD (and answer 'y' if asked to accept connection to an
+untrusted server).
+
+The FortiToken Mobile app will now open up and ask you to **Approve** the
+connection.  You should not need to manually enter the numerical string
+provided by the mobile app --- just wait a few moments and you will be logged
+in.
 
 To disconnect:
 
     $ forticlient vpn disconnect
 
-The start/stop functionality could be wrapped in a script.
+Note, after disconnection, you will see a (non-harmful) message saying
+`Notification: Error: Can not connect to VPN server`.
+
+**The start/stop functionality could be wrapped in a script.**
 See example here:
-[FortiClientVPN](https://gist.github.com/nylander/d58a9d4e1678f6aeb6632040d1d0abb3).
-
-## Notes on the installation
-
-**Update Jan 2024**: For my current installation (forticlient 7.2.4.0809),
-I have not been able to easily stop and start the daemon as described below.
-Help solving this is highly appreciated.
-
-(*Old info below*)
-
-The forticlient installation also installs a daemon which will start after boot
-up, and continue running in the background. If you only need the VPN-client on
-occasions, having the daemon running may not be desired. If you want to stop
-the daemon, run
-
-    $ sudo systemctl stop forticlient-scheduler
-
-To start again:
-
-    $ sudo systemctl start forticlient-scheduler
-
-To disable starting forticlient after reboot:
-
-1. Comment out the command (edit and add an `#` in front of the line) in file
-   `/opt/forticlient/start-fortitray-launcher.sh`
-2. `sudo systemctl disable forticlient-scheduler`
-
-After step 1 and 2 above, forticlient daemon will not start after reboot. To
-start the VPN client however, you first need to start the daemon, then the
-client:
-
-    $ sudo systemctl start forticlient-scheduler
-    $ forticlient
+[https://gist.github.com/nylander/d58a9d4e1678f6aeb6632040d1d0abb3](https://gist.github.com/nylander/d58a9d4e1678f6aeb6632040d1d0abb3).
 
 ## Links
 
-- <https://docs.fortinet.com/document/forticlient/7.2.4/linux-release-notes/213138/install-forticlient-linux-from-repo-fortinet-com>
+- <https://docs.fortinet.com/document/forticlient/7.2.4/linux-release-notes/912707/installing-forticlient-linux>
 - <https://repo.fortinet.com/>
 
 ## Files
