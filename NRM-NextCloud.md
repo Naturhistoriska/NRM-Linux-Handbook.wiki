@@ -1,9 +1,11 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: tis sep 30, 2025  04:20
+- Last modified: tis okt 28, 2025  02:02
 - Sign: JN
-- Tested on: Ubuntu 24.04.3
+- Tested on: Ubuntu 24.04
 - Solved: Yes
+
+## Store and share files on the (NRM) cloud
 
 NRM have a "cloud" solution for sharing files -
 [https://nrmcloud.nrm.se/](https://nrmcloud.nrm.se/). This is a local instance
@@ -12,7 +14,7 @@ of [Nextcloud](https://nextcloud.com/).
 You can easily login and work with the service using a web browser (tested
 using Chrome, Chromium, Firefox). One limitation when using the web interface
 is the maximum file size allowed to upload. This limit (see [Notes](#notes)
-below) is set by the web server, and can *potentially be changed by NRM-IT*.
+below) is set by the web server, and can *potentially be changed by `NRM-IT`*.
 
 There is also a [Nextcloud command line
 client](https://docs.nextcloud.com/desktop/latest/advancedusage.html#nextcloud-command-line-client)
@@ -41,7 +43,7 @@ after the command, the file content of the two folders should be identical
 (both sending and downloading as required).
 
     $ nextcloudcmd \
-          --user NRMUSER  \
+          --user NRMUSERNMAE  \
           --password NRMPASSWORD  \
           --path /tmp \
           $HOME/nrmcloud
@@ -66,7 +68,7 @@ may be an option. Or perhaps `nec` (<https://github.com/gnojus/nec>), or
 ### Generate public URL using nec
 
 This example requires "nextcloud-desktop" (`nextcloud`) and "nextcloud-client"
-(`nextcloudcmd`) to be installed. I did that through the PPA (above).  I also
+(`nextcloudcmd`) to be installed. I did that through the PPA (above). I also
 installed nec by downloading a binary from their releases (following
 instructions in <https://github.com/gnojus/nec>).
 
@@ -97,9 +99,9 @@ the file to `~/nrmcloud`, sync, and run nec!
 
 Note: if you keep the Nextcloud desktop service running, folders are synced
 automatically if you add new files. If the service is not running, you can sync
-manually from command line before running nec.  For example
+manually from command line before running nec. For example
 
-    $ nextcloudcmd --path synced ~/nrmcloud https://NRMUSER@nrmcloud.nrm.se
+    $ nextcloudcmd --path synced ~/nrmcloud https://NRMUSERNAME@nrmcloud.nrm.se
 
 ### Create a "file drop" folder for others to access
 
@@ -143,7 +145,8 @@ nrmcloud@nrm.se saying "Activity at NRM Cloud".
 
 ### Download files programmatically
 
-Here is an example using the python library [webdavclient3](https://pypi.org/project/webdavclient3/)
+Here is an example using the python library
+[webdavclient3](https://pypi.org/project/webdavclient3/)
 
 First: log in to the nrmcloud web page, click on the "Files settings" link in
 the lower left corner, then scroll down to the WebDAV section. There you see
@@ -154,7 +157,7 @@ and points to your personal Nextcloud root folder.
 
 The following code downloads all files in the remote folder `remote`, and
 places them in the local folder `local`. You need to provide your
-`NRM_USERNAME`, and then your NRM password (interactively).
+`NRMUSERNAME`, and then your `NRMPASSWORD` (interactively).
 
 ```python
 import getpass
@@ -162,10 +165,10 @@ import time
 from webdav3.client import Client
 from webdav3.exceptions import WebDavException
 
-NRM_USERNAME = "johndoe"
+NRM_USERNAME = "joebro"
 NRM_WEBDAV_HOSTNAME = "https://nrmcloud.nrm.se/remote.php/dav/files/44B0DAF4-D44D-4824-BBB4-C5D4B2CA4A44"
 REMOTE_FOLDER = "remote"  # Path relative to your Nextcloud root
-LOCAL_FOLDER = "/home/johndoe/path/to/local"
+LOCAL_FOLDER = "/home/joebro/path/to/local"
 
 MAX_RETRIES = 3
 RETRY_DELAY = 5  # seconds
@@ -271,7 +274,7 @@ Unmount
 
     $ sudo umount ~/Nrmcloud
 
-### Notes
+## Notes
 
 - When mounting the way described above, you will be prompted for your
   `NRMUSERNAME`, and your `NRMPASSWORD`. You may circumvent the need for

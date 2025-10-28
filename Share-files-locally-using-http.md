@@ -1,10 +1,9 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: June 17 2024
+- Last modified: tis okt 28, 2025  02:09
 - Sign: JN
 - Tested on: Xubuntu 22.04
 - Solved: Yes 
-
 
 ## Share a file on local network using http
 
@@ -24,13 +23,13 @@ name the output. Otherwise you will get the default (`index.html`). It might
 also be good to inform the receiver which file (file/folder/.gz, etc) to
 expect.
 
-#### Install `woof` (example on Ubuntu Linux)
+### Install `woof` (example on Ubuntu Linux)
 
     [galaxy]$ git clone https://github.com/simon-budig/woof.git
     [galaxy]$ cp woof/woof ~/bin
     [galaxy]$ chmod +x ~/bin/woof
 
-#### Share a one-time download link to a file
+### Share a one-time download link to a file
 
 Here we start `woof` in a [screen](https://www.gnu.org/software/screen/)
 session, which allows us to detach the process easily. In case the 
@@ -51,11 +50,11 @@ receiver is slow in responding...
     Length: 529 [application/octet-stream]
     Saving to: ‘my.woof’
 
-    my.woof                  100%[==================================>]     529  --.-KB/s    in 0s      
+    my.woof 100%[==================================>] 529 --.-KB/s in 0s
 
     2020-02-20 13:34:31 (52,9 MB/s) - ‘my.woof’ saved [529/529]
 
-#### Share a two-time download link to compressed directory
+### Share a two-time download link to compressed directory
 
 Note that `woof` will create the `.gz` file on download.
 
@@ -73,10 +72,9 @@ Note that `woof` will create the `.gz` file on download.
     Length: unspecified [application/octet-stream]
     Saving to: ‘my.woof.gz’
 
-    my.woof.gz                   [ <=>                               ]     144  --.-KB/s    in 0s      
+    my.woof.gz  [ <=>                               ] 144 --.-KB/s  in 0s
 
     2020-02-20 13:40:56 (335 KB/s) - ‘my.woof.gz’ saved [144]
-
 
 ## See also
 

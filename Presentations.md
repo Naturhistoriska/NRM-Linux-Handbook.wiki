@@ -1,11 +1,11 @@
 ![Linux](img/linux-not-working.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: ons jun 04, 2025  10:33
+- Last modified: tis okt 28, 2025  02:05
 - Sign: JN
 - Tested on: Xubuntu 22.04
 - Solved: **No**(/Yes)
 
-## Presentations in NRM meeting- and conference rooms
+## Connect to projectors for presentations in NRM meeting- and conference rooms
 
 NRM have recently equipped the [meeting
 rooms](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/Bookings)
@@ -20,13 +20,13 @@ in this setup.
 
 However, the Barco company states that one might be able to share content from
 a Linux device using "the Google Cast extension within the Google Chrome
-browser" (**untested mån 10 feb 2025 12:45:56**).
+browser" (**untested 10 feb 2025**).
 See also discussion regarding the Barco ClickShare for linux here:
 <https://gist.github.com/barentsen/bacd4360fb31e7456d659d07b014e834>
 
 ## Rooms with HDMI
 
-For some of the meeting rooms, there might still be possibel to connect a
+For some of the meeting rooms, there might still be possible to connect a
 HDMI-cable to the screen (**untested in most rooms June 2025**).
 Good tip is to check the room beforehand, and bring a HDMI-cable!
 

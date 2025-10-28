@@ -1,35 +1,37 @@
 ![Linux working](img/linux-working.png)
 
-- Last modified: fre sep 27, 2024  11:02
+- Last modified: tis okt 28, 2025  02:00
 - Sign: JN
 - Tested on: Xubuntu 22.04
 - Solved: Yes
 
-NRM provides a server, `nrmdna01.nrm.se` where users can store data for "a
+## Server primarily for storage of raw sequencing data
+
+`NRM-IT` provides a server, `nrmdna01.nrm.se` where users can store data for "a
 longer term".  Primarily, the server is intended for raw sequencing data (such
 as fastq-files).  Exactly what "longer-term storage" means is probably not
 decided, but if you need to plan ahead, it would be good to ask the head of
 research (FA) at NRM for answers.
 
-To gain access to these server, you need to send an email to NRM-IT
+To gain access to these server, you need to send an email to `NRM-IT`
 (mailto:support@nrm.se) saying "I need access to the backup server".
 
 Standard SSH access can be made using SSH-keys, and you need to provide your
-public ed25519-key to NRM-IT (see also
+public ed25519-key to `NRM-IT` (see also
 [SSH](https://github.com/Naturhistoriska/NRM-Linux-Handbook/wiki/SSH)).  Direct
 access to the servers are, however, not currently allowed unless you either use
 a NRM MS Windows computer with special permissions, or if you access directly
 from `rackham.uppmax.uu.se`, or `dardel.pdc.kth.se`.  Rumour has it that you
 may also get drag-and-drop access from NRM MS Windows if behind the NRM
-firewall -- if you ask for it.  Again, ask NRM-IT for details.
+firewall --- if you ask for it.  Again, ask `NRM-IT` for details.
 
 ## Create your user folder on nrmdna01
 
 Once logged in to nrmdna01.nrm.se, you can now create your own personal folder
-in `/projects/NRMDEPARTMENT-projects/NRMUSER`. For example, for NRMUSER `johanyla`
-working at the `BIO` department:
+in `/projects/NRMDEPARTMENT-projects/NRMUSERNAME`. For example, for
+`NRMUSERNAME` `joebro` working at the `BIO` department:
 
-    $ mkdir /projects/BIO-projects/johanyla
+    $ mkdir /projects/BIO-projects/joebro
 
 ## Transfer files from compute clusters (Rackham, Dardel) to nrmdna01
 
@@ -49,16 +51,16 @@ nrmdna01.nrm.se, here is an example utilizing
 [screen](https://www.gnu.org/software/screen/) and
 [rsync](https://en.wikipedia.org/wiki/Rsync)
 
-    nrmuser@nrmdna01:~$ screen -S name_for_the_session
-    nrmuser@nrmdna01:~$ rsync -avhP usernameOnServer@server.se:/path/to/folder/on/server /path/to/folder/on/nrmdna01
+    NRMUSERNAME@nrmdna01:~$ screen -S name_for_the_session
+    NRMUSERNAME@nrmdna01:~$ rsync -avhP USERNAMEONSERVER@server.se:/path/to/folder/on/server /path/to/folder/on/nrmdna01
 
-Then detach from the screen session (Ctrl+A, Ctrl+D). The later you can attach to the session:
+Then detach from the screen session (`Ctrl+A`, `Ctrl+D`). The later you can attach to the session:
 
-    nrmuser@nrmdna01:~$ screen -R name_for_the_session
+    NRMUSERNAME@nrmdna01:~$ screen -R name_for_the_session
 
 And if all is good, exit the screen session
 
-    nrmuser@nrmdna01:~$ exit
+    NRMUSERNAME@nrmdna01:~$ exit
 
 **Note:** For thorough checking of transfer success, you may want to do some
 checks of file integrity. This can be done directly in `rsync` by adding the
@@ -88,8 +90,8 @@ If, on the other hand, you want to "push" data from the server to nrmdna01.nrm.s
 basically reverse the rsync-command above, and wrap it in a slurm script.
 
 Here is an example for transferring the folder "folder" from dardel.pdc.kth.se to
-the user project folder on nrmdna01.nrm.se (e.g. `/projects/BIO-projects/NRMUSER`).
-Note that the folder `NRMUSER` (e.g. `johanyla`) needs to be present.
+the user project folder on nrmdna01.nrm.se (e.g. `/projects/BIO-projects/NRMUSERNAME`).
+Note that the folder `NRMUSERNAME` (e.g. `joebro`) needs to be present.
 
     #!/bin/bash -l
     # File: rsync-to-nrm.slurm.sh
@@ -105,12 +107,12 @@ Note that the folder `NRMUSER` (e.g. `johanyla`) needs to be present.
     # Monitor by using
     #    squeue -u $USER
 
-    #SBATCH -J rsync-to-nrm
+    #SBATCH -J rsync-to-nrmdnam01
     #SBATCH -A snic1234-5-678
     #SBATCH -t 01:00:00
     #SBATCH -p shared
     #SBATCH -c 1
-    #SBATCH --output=rsync-to-nrm.log
+    #SBATCH --output=rsync-to-nrmdna01.log
 
-    rsync -avhP /cfs/klemming/path/to/folder NRMUSER@nrmdna01.nrm.se:/projects/NRMDEPARTMENT-projects/NRMUSER
+    rsync -avhP /cfs/klemming/path/to/folder NRMUSERNAME@nrmdna01.nrm.se:/projects/NRMDEPARTMENT-projects/NRMUSERNAME
 

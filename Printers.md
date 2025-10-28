@@ -1,16 +1,17 @@
 ![Linux](img/linux-not-working.png)  ![Help wanted](img/help-wanted.png)
 
-- Last modified: tis jan 10, 2023  10:51
+- Last modified: tis okt 28, 2025  02:07
 - Sign: JN
-- Tested on: Xubuntu 18.04
+- Tested on: Xubuntu 24.04
 - Solved: **No**
 
-#### Update Dec 2022
-
-After a printer update by NRM-IT in 2022, I can no longer access the printers
-on NRM.
+**Update Dec 2022:** After a printer update by `NRM-IT` in 2022, I can no
+longer access the printers on NRM. **Advice on a viable solution is most
+welcomed!**
 
 ---
+
+## Access printers at NRM
 
 There are several alternative ways of adding printers to a Linux computer.
 Most desktop managers will have GUI-software for adding printers which work

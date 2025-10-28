@@ -1,9 +1,11 @@
 ![Linux](img/linux-not-working.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: tor okt 17, 2019  12:11
+- Last modified: tis okt 28, 2025  02:03
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: **No**
+
+## Printing labels for parcels is not working from Linux
 
 For sending parcels "the normal way" (not DHL, Schenker, etc), you need to
 print a special parcel-label. The only way to print this label is to:

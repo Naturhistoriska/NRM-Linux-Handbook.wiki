@@ -1,8 +1,8 @@
 ![Linux](img/linux-working.png) ![macOS](img/macos-unknown.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: ons okt 08, 2025  10:05
+- Last modified: tis okt 28, 2025  01:49
 - Sign: JN
-- Tested on: Xubuntu 24.04.3
+- Tested on: Xubuntu 24.04
 - Solved: Yes
 
 The software [Zoom](https://www.zoom.com/) can be used on NRM computers and NRM

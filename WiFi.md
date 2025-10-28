@@ -1,6 +1,6 @@
 ![Linux](img/linux-hack-available.png) ![Linux](img/linux-not-working.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: mån okt 18, 2021  10:14
+- Last modified: tis okt 28, 2025  01:40
 - Sign: JN
 - Tested on: Xubuntu 20.04
 - Solved: Yes/**No**
@@ -12,7 +12,7 @@ Use your favourite tool to configure your wireless connection. Below are the
 specific Wi-Fi security settings as displayed by \*buntu's GUI tool
 `nm-connection-editor`.
 
-#### Wi-Fi Security tab:
+### Wi-Fi Security tab:
 
 - Security: WPA & WPA2 Enterprise
 - Authentication: Protected EAP (PEAP)
@@ -24,12 +24,13 @@ specific Wi-Fi security settings as displayed by \*buntu's GUI tool
 - Username: NRMUSERNAME
 - Password:
 
-### Alternatives
+## Alternatives
 
-The network provided by `NRM-Wlan` is highly restricted. A much better alternative
-is --- given that you are located in the KÖL building *and* is affiliated with
-Stockholm University --- to use the `SU` network. Then you can, after signing in
-the <su.se> web page, use all necessary connections (`ssh`, VPN, etc).
+The network provided by `NRM-Wlan` is highly restricted. A better alternative
+--- given that you are located in the KÖL building *and* is affiliated with
+Stockholm University --- is to use the `SU` network. Then you can, after
+signing in the <su.se> web page, use all necessary connections (`ssh`, VPN,
+etc).
 
 ## Wifi for guests
 

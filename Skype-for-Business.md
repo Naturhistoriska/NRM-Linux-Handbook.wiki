@@ -1,6 +1,6 @@
 ![Linux](img/linux-not-working.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: ons mar 25, 2020  02:38
+- Last modified: tis okt 28, 2025  01:47
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: **No**
@@ -18,7 +18,6 @@ link](http://skype4businessinsider.com/skype-for-business/how-to-access-skype-fo
 
 There are, however, some suggestions on how Linux users can participate in
 conference calls made by Skype for Business.
-
 
 ### Add Android extensions to the Chrome web browser
 
@@ -42,7 +41,6 @@ For Chrome:
 
 Source: [http://skype4businessinsider.com/skype-for-business/how-to-access-skype-for-business-and-teams-services-on-linux-computers/](http://skype4businessinsider.com/skype-for-business/how-to-access-skype-for-business-and-teams-services-on-linux-computers/)
 
-
 ### Use the NRM Remote Desktop Client
 
 **Untested Thu 19 Mar 2020 12:09:22 PM CET**
@@ -50,7 +48,6 @@ Source: [http://skype4businessinsider.com/skype-for-business/how-to-access-skype
 The idea was to open an RDP-connection using the [SSL-VPN portal](VPN), and then use
 the Skype for Business application.
 There seems, however, to be obstacles for allowin video- and audio recording to be transferred
-from the server to the client side. This can possibly(?) be configured by NRM IT?
-
+from the server to the client side. This can possibly(?) be configured by `NRM-IT`?
 
 **Description on a working solution is most welcome.**

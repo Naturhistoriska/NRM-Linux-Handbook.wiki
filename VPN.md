@@ -1,8 +1,8 @@
 ![Linux](img/linux-working.png) ![macOS](img/macos-unknown.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: tis okt 28, 2025  11:50
+- Last modified: tis okt 28, 2025  01:34
 - Sign: JN
-- Tested on: Xubuntu 24.04.3
+- Tested on: Xubuntu 24.04
 - Solved: Yes
 
 To access computers behind the NRM firewall from outside, the museum (since Nov
@@ -21,16 +21,16 @@ of the FortiClient VPN software to connect to NRM.
 ## Install FortiToken Mobile
 
 The software FortiToken Mobile is already installed on mobile devices provided
-by NRM-IT. It can also be installed as a mobile app from, for example, [Google
+by `NRM-IT`. It can also be installed as a mobile app from, for example, [Google
 Play](https://play.google.com/store/apps/details?id=com.fortinet.android.ftm)
 or [App Store](https://apps.apple.com/us/app/fortitoken-mobile/id500007723).
 
 ## Configure FortiToken Mobile
 
-You need a personal setup for the configuration. This is done by asking NRM-IT
-for a QR-code provided to you by e-mail.  Once you receive the QR code, scan it
-using the mobile app (you probably need to say OK for the app to use the camera
-etc). This would complete the set up with NRM.
+You need a personal setup for the configuration. This is done by asking
+`NRM-IT` for a QR-code provided to you by e-mail.  Once you receive the QR
+code, scan it using the mobile app (you probably need to say OK for the app to
+use the camera etc). This would complete the set up with NRM.
 
 ## Using FortiToken Mobile
 
@@ -44,12 +44,12 @@ VPN connection proceeds.
 ## Install FortiClient VPN
 
 **Note:** The connection to NRM requires a specific version of the FortiClient
-software -- which you will get from NRM-IT. Hence, the free version from
+software -- which you will get from `NRM-IT`. Hence, the free version from
 fortinet.com can **not** be used.
 
 *Current (Okt 2025) version: `7.2.8.0926`*
 
-Ask NRM-IT for the install file (.deb), place it in your `/tmp` folder and
+Ask `NRM-IT` for the install file (.deb), place it in your `/tmp` folder and
 
     $ sudo apt remove --purge forticlient
     $ sudo apt install /tmp/forticlient_7.2.8.0926_amd64.deb
@@ -76,7 +76,7 @@ and then click `Connect`.
 
 There after, visit the tab "REMOTE ACCESS", and configure a new connection:
 
-The name of the NRM VPN is `NRM VPN 2023` with the following fortinet vpn
+The name of the NRM VPN is "NRM VPN 2023" with the following fortinet vpn
 client configuration:
 
     VPN: NRM VPN 2023
@@ -96,14 +96,14 @@ Alternatively, one can start the (interactive) configuration from command line:
 
 Provided that you installed and configure both FortiToken Mobile and
 FortiClient VPN, a connection to the "NRM NPN 2023" service can now be done
-with your NRMUSER and NRMPASSWORD, followed by authentication from your mobile
-device.
+with your `NRMUSERNAME` and `NRMPASSWORD`, followed by authentication from your
+mobile device.
 
 To connect from command line:
 
-    $ forticlient vpn connect 'NRM VPN 2023' -u NRMUSER
+    $ forticlient vpn connect 'NRM VPN 2023' -u NRMUSERNAME
 
-Provide your NRMPASSWORD (and answer 'y' if asked to accept connection to an
+Provide your `NRMPASSWORD` (and answer 'y' if asked to accept connection to an
 untrusted server).
 
 The FortiToken Mobile app will now open up and ask you to **Approve** the

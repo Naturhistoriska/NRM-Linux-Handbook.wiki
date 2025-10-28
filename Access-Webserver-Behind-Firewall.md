@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png) ![macOS](img/macos-unknown.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: tor apr 30, 2020  04:47
+- Last modified: tis okt 28, 2025  01:10
 - Sign: JN
 - Tested on: Xubuntu
 - Solved: Yes
@@ -29,7 +29,7 @@ browser](https://www.google.com/intl/sv/chrome/) on Ubuntu GNU/Linux:
 3. Point your browser to a URL only accessible for computers beind the firewall!
 
 4. After quitting the chrome-browser, don't forget to close the SSH connection!
- 
+
 ### References
 
 1. [https://superuser.com/questions/408031/differences-between-ssh-l-to-d](https://superuser.com/questions/408031/differences-between-ssh-l-to-d)

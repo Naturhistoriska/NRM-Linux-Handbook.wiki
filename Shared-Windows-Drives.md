@@ -1,9 +1,11 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: tis jun 20, 2023  09:47
+- Last modified: tis okt 28, 2025  02:09
 - Sign: JN
 - Tested on: Xubuntu 22.04
 - Solved: Yes
+
+## Accessing "shared Windows folders" at NRM
 
 Windows users at NRM have access to both private and shared partitions provided
 by the server systems. The common partitions are labeled **X:** and **Y:**,
@@ -25,7 +27,7 @@ shared Windows folders is given
 [here](https://www.simplified.guide/ubuntu/access-shared-folder). See also
 [here](https://help.ubuntu.com/stable/ubuntu-help/nautilus-connect.html.en).
 
-### CLI access using `smbclient`
+## CLI access using `smbclient`
 
 Install smbclient
 
@@ -44,18 +46,17 @@ Connect to a resource on the server
 To `cd` into a folder with a white space in the folder name, prepend the folder
 name with a quote (`"`).
 
-
-### Mount SMB over SSH
+## Mount SMB over SSH
 
 You may mount a smb volume on your local computer by using `cifs` (Common
 Internet File System utilities). Note that you need root (`sudo`) permissions
 for the mounting syntax used. Note also that the examples given below will
-only work from within the NRM-IT firewall.
+only work from within the `NRM-IT` firewall.
 
     $ sudo apt install cifs-utils
     $ test -e ~/X || mkdir --mode 700 ~/X
     $ sudo mount -t cifs //nrmsmb01/nrm-files/NRM ~/X \
-      -o domain=NRM,noexec,nodfs,noperm,username=NRMUSERNAME
+        -o domain=NRM,noexec,nodfs,noperm,username=NRMUSERNAME
     $ touch ~/X/FA/BIO/BIO_Privat/apa
     $ rm ~/X/FA/BIO/BIO_Privat/apa
     $ sudo umount ~/X
@@ -64,7 +65,7 @@ And, an example for accessing the BIO-department folder as "Y":
 
     $ test -e ~/Y || mkdir --mode 700 ~/Y
     $ sudo mount -t cifs //nrmsmb01/nrm-files/NRM/FA/BIO ~/Y \
-      -o domain=NRM,noexec,nodfs,noperm,username=NRMUSERNAME
+        -o domain=NRM,noexec,nodfs,noperm,username=NRMUSERNAME
     $ touch ~/Y/BIO_Privat/apa
     $ rm ~/Y/BIO_Privat/apa
     $ sudo umount ~/Y

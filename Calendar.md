@@ -1,9 +1,11 @@
 ![Linux](img/linux-not-working.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: tor okt 17, 2019  12:07
+- Last modified: tis okt 28, 2025  01:52
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: **No**
+
+## Sending and receiving Calendar invites from MS Outlook
 
 Much of the NRM planning and activities (most notably: meeting invites) are
 handled through MS Outlook Calendar. For users not having MS Outlook, this

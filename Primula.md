@@ -1,9 +1,11 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: tis mar 02, 2021  11:44
+- Last modified: tis okt 28, 2025  02:06
 - Sign: JN
-- Tested on: Xubuntu 18.04
-- Solved: Yes 
+- Tested on: Xubuntu 24.04
+- Solved: Yes
+
+## Access Primula --- the economy system at NRM
 
 NRM is using a system called [Primula]() to handle information about salary,
 vacations, travel expenses etc. As an employee at NRM you reach the Primula
@@ -18,15 +20,13 @@ The system is provided by [Statens servicecenter](https://www.statenssc.se/)
 and all issues related to the system should be directed directly to the
 provider <span id="a1">[[1]](#f1)</span>.
 
-
-#### Access to Primula from outside NRM
+## Access to Primula from outside NRM
 
 One issue you may encounter is that the link on Vega to Primula,
 [https://nrm.hr.evry.se/](https://nrm.hr.evry.se/), is not accessible from
 outside the NRM's firewall. Currently, the only way of accessing Primula from
 outside is to use a separate computer running MS Windows that is provided
-by the NRM-IT.
-
+by the `NRM-IT`.
 
 **Footnote**
 

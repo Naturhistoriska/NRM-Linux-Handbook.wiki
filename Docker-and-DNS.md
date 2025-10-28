@@ -1,21 +1,20 @@
 ![Linux](img/linux-hack-available.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: tis okt 22, 2019  02:29
+- Last modified: tis okt 28, 2025  01:53
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: Yes
 
-#### Symptom
+## Symptom
 
 Can't access internet from within a docker container started on a computer
 behind the NRM firewall.
 
-#### Workaround
+## Workaround
 
 Specify an address to a NRM DNS server at run time.
 
-
-#### Description
+## Description
 
 Basically, the file `/etc/resolv.conf` is copied in to the docker container
 when started, and if the settings there doesn't work, your container can't
@@ -34,7 +33,7 @@ For example:
 The DNS address(es) currently in use can be found by running, e.g.,
 `systemd-resolve --status`, or `nmcli device show eth0 |
 grep IP4.DNS` (you might have to change `eth0` to the name of your active
-network device -- which can be found by, e.g., `nmcli dev status`.)
+network device -- which can be found by, e.g., `nmcli dev status`).
 
 There are potentially other ways of making sure docker sees the NRM DNS
 addresses (see
@@ -43,7 +42,6 @@ but I haven't settled with a long-term, stable, solution.
 
 For detailed information on this issue, see the Docker documentation on
 [https://docs.docker.com/v17.09/engine/installation/linux/linux-postinstall/#ip-forwarding-problems](https://docs.docker.com/v17.09/engine/installation/linux/linux-postinstall/#ip-forwarding-problems)
-
 
 **Description on a working solution is most welcome.**
 
