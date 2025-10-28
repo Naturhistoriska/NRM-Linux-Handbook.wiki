@@ -1,9 +1,11 @@
 ![Linux](img/linux-working.png) ![macOS](img/macos-unknown.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: tis okt 28, 2025  01:34
+- Last modified: tis okt 28, 2025  02:17
 - Sign: JN
 - Tested on: Xubuntu 24.04
 - Solved: Yes
+
+## Use VPN with 2-factor authentication to access NRM from outside
 
 To access computers behind the NRM firewall from outside, the museum (since Nov
 2022) offer VPN-access for Linux users. The requirement is that a specific
