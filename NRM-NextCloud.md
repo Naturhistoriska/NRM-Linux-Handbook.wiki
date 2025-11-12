@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: tis okt 28, 2025  02:02
+- Last modified: 2025-11-12 15:32:56
 - Sign: JN
 - Tested on: Ubuntu 24.04
 - Solved: Yes
@@ -126,19 +126,75 @@ e.g.
 
 or (python)
 
-    import requests
-    headers = {'X-Requested-With': 'XMLHttpRequest'}
-    file_list = ['file1.gz', 'file2.gz', 'file3.gz'] # adjust input here
-    for myfile in file_list:
+```python
+#!/usr/bin/env python3
+
+"""
+Name:    upload_file_to_nrmcloud.py
+Usage:   upload_file_to_nrmcloud.py -a authstring filename(s)
+         authstring is given after sharing a folder manually
+         on nrmcloud.nrm.se (example: '9FLn5fkxdk9FdKw')
+Version: 2025-11-06 15:50:00
+Sign:    Johan Nylander
+"""
+
+import argparse
+import requests
+
+URL='https://nrmcloud.nrm.se/public.php/webdav'
+headers = {'X-Requested-With': 'XMLHttpRequest'}
+
+def main():
+    """ main """
+    parser = argparse.ArgumentParser(
+        description="Script that uploads file to shared nextcloud folder."
+    )
+    parser.add_argument("-a", "--auth-string",
+        required=True,
+        help="The auth string given from sharing a folder. Example: '9FLn5fkxdk9FdKw'"
+    )
+    parser.add_argument("-u", "--url",
+        required=False,
+        default = URL,
+        help="The base url. Example: https://nrmcloud.nrm.se/public.php/webdav"
+    )
+    parser.add_argument('-v', '--version',
+        action='version',
+        version='%(prog)s v0.1',
+        help="Show program's version number and exit."
+    )
+    parser.add_argument("files",
+        nargs="+",
+        help="One or more files to upload"
+    )
+
+    args = parser.parse_args()
+    auth = args.auth_string
+
+    if args.url:
+        url = args.url
+    else:
+        url = URL
+
+    for myfile in args.files:
+        print(f"Trying to upload {myfile} to\n  {url}/{auth}")
+
         with open(myfile, 'rb') as f:
             data = f.read()
-        response = requests.put(
-            f'https://nrmcloud.nrm.se/public.php/webdav/{myfile}',
+
+        r = requests.put(
+            f'{url}/{myfile}',
             headers=headers,
             data=data,
-            auth=('9FLn5fkxdk9FdKw', ''),
-        )
-        print(f'{myfile}: {response.status_code}')
+            auth=(auth, ''),
+            )
+
+        print(f'  response code {r.status_code} (201 means \"Created\")')
+
+if __name__ == "__main__":
+    main()
+
+```
 
 When someone writes to your file-drop folder, you will receive an email from
 nrmcloud@nrm.se saying "Activity at NRM Cloud".
