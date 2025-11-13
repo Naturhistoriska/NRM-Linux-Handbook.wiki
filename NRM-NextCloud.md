@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: 2025-11-12 15:32:56
+- Last modified: 2025-11-13 16:57:56
 - Sign: JN
 - Tested on: Ubuntu 24.04
 - Solved: Yes
@@ -16,12 +16,91 @@ using Chrome, Chromium, Firefox). One limitation when using the web interface
 is the maximum file size allowed to upload. This limit (see [Notes](#notes)
 below) is set by the web server, and can *potentially be changed by `NRM-IT`*.
 
-There is also a [Nextcloud command line
+Nextcloud also provides a [Nextcloud command line
 client](https://docs.nextcloud.com/desktop/latest/advancedusage.html#nextcloud-command-line-client)
 for Linux. This client should not pose any limits for file sizes.
 
-In addition, there are also a number of code libraries available for
-programmatic access (e.g., <https://pypi.org/project/nc-py-api/>, and see example below).
+There are also a number of code libraries available for
+programmatic access (see examples below).
+
+## Rclone
+
+> Rclone - "One tool to rule them all!"
+
+This tool ([rclone](https://rclone.org/)) seems to be able to accomplish
+(almost) everything that you want to do. At least for copying files back and
+forth from a Nextcloud server.
+
+### Install rclone
+
+There is an extensive collection of install instructions
+(<https://rclone.org/install/>), which are easy to follow.
+
+### Configure rclone connection for nrmcloud.nrm.se
+
+For configuration, I did this (tested Nov 2025, rclone v1.71.2 on ubuntu 24.04)
+
+1. Find your "WebDAV URL" by logging in to the web interface
+   (<https://nrmcloud.nrm.se>), then click on the "Files settings" link in the
+   lower left corner, then scroll down to the WebDAV section. There you see
+   your personal URL to be used if utilizing the WebDAV protocol for access.
+   The string may look something like this:
+   `https://nrmcloud.nrm.se/remote.php/dav/files/44B0DAF4-D44D-4824-BBB4-C5D4B2CA4A44`,
+   and points to your personal Nextcloud root folder.
+
+2. Start the interactive configuration by running `rclone config`, and follow these prompts:
+    - `New remote n/s/q> n       (make a new remote)`
+    - `name> nrmcloud            (name)`
+    - `Storage> 58               (WebDAV)`
+    - `url> https://nrmcloud.nrm.se/remote.php/dav/files/44B0DAF4-D44D-4824-BBB4-C5D4B2CA4A44`
+    - `vendor> 2                 (Nextcloud)`
+    - `user> NRMUSERNAME         (use your NRMUSERNAME)`
+    - `password y/g/n> y         (type in my password)`
+    - `password:`
+    - `confirm password:`
+    - `bearer_token>             (leave blank)`
+    - `advanced config y/n> n`
+    - `Keep this "nrmcloud" remote? y/e/d> y`
+    - `e/n/d/r/c/s/q> q          (quit config)`
+
+The configuration file is typically stored in `$HOME/.config/rclone/rclone.conf`.
+
+**Note**: One alternative to providing your (securely kept and by rclone
+encrypted password is to create an "App password". This is currently untested
+by me (JN).
+
+
+### Test rclone with the nrmcloud remote connection
+
+List directories in top level
+
+    $ rclone lsd nrmcloud: -v -v
+
+List all files in your nrmcloud
+
+    $ rclone ls nrmcloud:
+
+List files in a specific directory
+
+    $ rclone ls nrmcloud:NRM/NRM-templates
+    $ rclone lsf nrmcloud:NRM/NRM-templates
+
+Download ([copy](https://rclone.org/commands/rclone_copy/)) a file from
+nrmcloud
+
+    $ rclone copy nrmcloud:NRM/NRM-templates/Presentation2.pptx .
+
+Upload ([copy](https://rclone.org/commands/rclone_copy/)) a file to nrmcloud
+
+    $ rclone copy Presentation2.pptx nrmcloud:NRM/tmp/
+
+[Copy](https://rclone.org/commands/rclone_copy/) the content of a local
+directory `Bkp` to a directory called `backup` on nrmcloud. The `backup`
+directory will be created if it's not already present.
+
+    $ rclone copy Bkp nrmcloud:NRM/tmp/backup
+
+See the output of `rclone copy --help` and `rclone --help` for much more.
 
 ## Install Nextcloud desktop and command line client
 
@@ -33,7 +112,7 @@ For Ubuntu Linux (tested 17 June 2024):
 
 (See <https://docs.nextcloud.com/desktop/latest/advancedusage.html#nextcloud-command-line-client>)
 
-## Syncing between local and remote
+## Syncing between local and remote using nextcloudcmd
 
 One example of syncing files between a local folder (`$HOME/nrmcloud/`) and a
 folder on the NRM cloud (`/tmp`).  Note that in this example, the cloud-folder
@@ -52,20 +131,17 @@ after the command, the file content of the two folders should be identical
 For more examples, see
 <https://docs.nextcloud.com/desktop/latest/advancedusage.html#nextcloud-command-line-client>.
 
-As a note, there are also other software that can communicate with Nextcloud
-files. One interesting (untested by JN) is
-<https://lightaffaire.com/code/cloud/cloud-cli>
-
 ## Sharing files and folders
 
 Currently, I recommend using the web-interface for sharing files. See
 instructions here: <https://nextcloud.com/blog/sharing-in-nextcloud/>.
 
-For command-line sharing, `cloud-cli` (<https://lightaffaire.com/code/cloud/cloud-cli>) 
-may be an option. Or perhaps `nec` (<https://github.com/gnojus/nec>), or 
-`nc_py_api` (<https://github.com/cloud-py-api/nc_py_api>).
+For command-line sharing, `cloud-cli`
+(<https://lightaffaire.com/code/cloud/cloud-cli>) may be an option. Or perhaps
+`nec` (<https://github.com/gnojus/nec>), or even `nc_py_api`
+(<https://github.com/cloud-py-api/nc_py_api>).
 
-### Generate public URL using nec
+### Generate public URL from command line using nec
 
 This example requires "nextcloud-desktop" (`nextcloud`) and "nextcloud-client"
 (`nextcloudcmd`) to be installed. I did that through the PPA (above). I also
@@ -300,7 +376,8 @@ You may communicate with your Nextcloud partition by means of
 [WebDAV](https://en.wikipedia.org/wiki/WebDAV). This will give you read and
 write access to your files, but for handling link sharing etc, I recommend the
 using the web interface. Below is a description on what I did to access the
-drive (requires `sudo` privileges).
+drive (requires `sudo` privileges).  See also `rclone mount` if using
+[rclone](#rclone) for alternatives.
 
 Install davfs2
 
