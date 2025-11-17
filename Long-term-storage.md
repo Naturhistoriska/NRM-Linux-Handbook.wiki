@@ -1,6 +1,6 @@
 ![Linux working](img/linux-working.png)
 
-- Last modified: tis okt 28, 2025  02:00
+- Last modified: 2025-11-17 11:02:04
 - Sign: JN
 - Tested on: Xubuntu 22.04
 - Solved: Yes
@@ -69,29 +69,31 @@ utilizing MD5SUMS prior and after transfer (see for example
 [https://github.com/nylander/Check_MD5SUMS](https://github.com/nylander/Check_MD5SUMS)).
 
 **Note 2:** `rsync` have a *lot* of
-[options](https://en.wikipedia.org/wiki/Rsync). One important detail to keep in mind is the
-trailing forward-slash (`/`) on the source: If you add it after a source
-folder, only the folder content is transferred. If you leave it out, the folder with
-its content is transferred!
+[options](https://en.wikipedia.org/wiki/Rsync). One important detail to keep in
+mind is the trailing forward-slash (`/`) on the source: If you add it after a
+source folder, only the folder content is transferred. If you leave it out, the
+folder with its content is transferred!
 
-**Note 3:** If your transferred files are considered as a backup, it's a good idea to
-make one extra step to prevent them from being accidentally removed (either by you
-but also by someone else). Assume you transferred folder "data123" to your personal
-folder on nrmdna01, then apply this command:
+**Note 3:** If your transferred files are considered as a backup, it's a good
+idea to make one extra step to prevent them from being accidentally removed
+(either by you but also by someone else). Assume you transferred folder
+"data123" to your personal folder on nrmdna01, then apply this command:
 
     $ chmod -R -w data123
 
-This will remove write (and delete) permissions on the folder and all files in it.
-To restore permissions, use `chmod -R +w data123`.
+This will remove write (and delete) permissions on the folder and all files in
+it.  To restore permissions, use `chmod -R +w data123`.
 
 ### Using a SLURM-script to "push" from server to nrmdna01
 
-If, on the other hand, you want to "push" data from the server to nrmdna01.nrm.se, you
-basically reverse the rsync-command above, and wrap it in a slurm script.
+If, on the other hand, you want to "push" data from the server to
+nrmdna01.nrm.se, you basically reverse the rsync-command above, and wrap it in
+a slurm script.
 
-Here is an example for transferring the folder "folder" from dardel.pdc.kth.se to
-the user project folder on nrmdna01.nrm.se (e.g. `/projects/BIO-projects/NRMUSERNAME`).
-Note that the folder `NRMUSERNAME` (e.g. `joebro`) needs to be present.
+Here is an example for transferring the folder "folder" from dardel.pdc.kth.se
+to the user project folder on nrmdna01.nrm.se (e.g.
+`/projects/BIO-projects/NRMUSERNAME`).  Note that the folder `NRMUSERNAME`
+(e.g. `joebro`) needs to be present.
 
     #!/bin/bash -l
     # File: rsync-to-nrm.slurm.sh
