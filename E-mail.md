@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: 2025-12-12 09:10:38
+- Last modified: 2025-12-12 10:07:07
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: Yes
@@ -37,7 +37,7 @@ Download and install:
     - Download platform independent package [`davmail-version.zip`](http://sourceforge.net/projects/davmail/files/)
     - and follow instructions at [DavMail Setup on linux](http://davmail.sourceforge.net/linuxsetup.html)
 
-Configuration of davmail (in the davmail GUI):
+### Configuration of davmail (in the davmail GUI)
 
 Under `Settings...`, in the `Main` tab, these are the settings I (JN) use at the moment:
 
@@ -49,11 +49,15 @@ Under `Settings...`, in the `Main` tab, these are the settings I (JN) use at the
     - Caldav HTTP port: 1080
     - Local LDAP port: 1389
 
-Configuration of Thunderbird:
+### Configuration of Thunderbird
 
-- Incoming/outcoming server:
+- Incoming server:
     - Server Type: IMAP Mail Server
     - Server Name: localhost
     - Port: 1143
-    - User name: `NRMUSER`
+    - User Name: `NRMUSER`
 
+- Outgoing Server (SMTP):
+    - Server Name: localhost
+    - Port: 1025
+    - User Name: NRM\`NRMUSER`
