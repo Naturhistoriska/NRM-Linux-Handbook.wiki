@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: tis okt 28, 2025  01:55
+- Last modified: 2025-12-12 09:10:38
 - Sign: JN
 - Tested on: Xubuntu 18.04
 - Solved: Yes
@@ -24,8 +24,8 @@ configuration of the web server at `NRM-IT`.
 
 This is one viable solution which uses a local gateway server
 ([davmail](http://davmail.sourceforge.net/)) in order to remap the MS Exchange
-ports to the ports used by IMAP. You can then connect with any e-mail client -
-indirectly via the gateway server - to the NRM Exchange server.
+ports to the ports used by IMAP. You can then connect with any e-mail client ---
+indirectly via the gateway server --- to the NRM Exchange server.
 
 Download and install:
 
@@ -51,8 +51,9 @@ Under `Settings...`, in the `Main` tab, these are the settings I (JN) use at the
 
 Configuration of Thunderbird:
 
-- Server Settings
+- Incoming/outcoming server:
     - Server Type: IMAP Mail Server
     - Server Name: localhost
     - Port: 1143
+    - User name: `NRMUSER`
 
