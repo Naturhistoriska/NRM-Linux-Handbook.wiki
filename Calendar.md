@@ -1,28 +1,41 @@
-![Linux](img/linux-not-working.png) ![Help wanted](img/help-wanted.png)
+![Linux](img/linux-working.png) ![macOS](img/macos-unknown.png) ![Help wanted](img/help-wanted.png)
 
-- Last modified: tis okt 28, 2025  01:52
+- Last modified: 2025-12-15 13:46:56
 - Sign: JN
-- Tested on: Xubuntu 18.04
-- Solved: **No**
+- Tested on: Xubuntu 24.04.3
+- Solved: **Yes**
 
-## Sending and receiving Calendar invites from MS Outlook
+## MS Outlook Calendars
 
 Much of the NRM planning and activities (most notably: meeting invites) are
 handled through MS Outlook Calendar. For users not having MS Outlook, this
-poses a problem. I (JN) have not yet solved the integration with MS Exchange
-Calendar into Thunderbird. What happens now is when a colleague invites you to
-an event using MS Exchange Calendar, you will receive an e-mail with an empty
-body. I have now learned to recognize these e-mails and always replies with a
-plea of adding date and time in the e-mail header. A Sisyphus task, indeed.
+poses a challenge.
 
-There are plugins to Thunderbird
-([Lightning](https://addons.thunderbird.net/en-US/thunderbird/addon/lightning/))
-that are made for talking with MS Exchange Calendar, but last time I looked,
-they did not receive high ratings, so I didn't took the time to try them out.
+For the e-mail client [Thunderbird](https://www.thunderbird.net), there are
+plugins that are supposed to work with MS outlook calendar communications, but
+I have not managed to have them authenticate my user on the NRM system (tested
+[TbSync](https://github.com/jobisoft/TbSync/wiki/How-to-get-started).
 
-There are also instructions on how to use
-[Davmail](http://davmail.sourceforge.net) for communicating with MS Outlook
-Calendar, but I have not yet tried them:
-[http://davmail.sourceforge.net/thunderbirdcalendarsetup.html](http://davmail.sourceforge.net/thunderbirdcalendarsetup.html)
+Instead, I have used the [DavMail](https://davmail.sourceforge.net) server that
+can be used for e-mails (see [E-mail](E-mail.md)).  All calendar-functionality
+is, however, not yet fully tested as of writing (Dec 2025).
 
-**Description on a working solution is most welcome.**
+Provided that you have DavMail installed (see [E-mail](E-mail.md)) you can set
+up your NRM-calendar with Thunderbird as follows (See also
+<https://davmail.sourceforge.net/thunderbirdcalendarsetup.html>):
+
+1. In the calendar view in Thunderbird, click the `New Calendar...` link in the
+   lower-left corner.
+2. Choose `On the Network`
+3. Specify your `NRMUSERNAME` as Username
+4. Specify `https://localhost:1080` as Location.
+5. Click `Find Calendars`
+6. Provide your `NRMPASSWORD` and `OK` (May see an error message? Seems to work
+   despite this.)
+7. Select `Kalender` and click on `Properties`
+8. Use a suitable `Calendar Name`, `Color` and make sure your `Email` address
+   is correct, then `OK`.
+9. Click on `Subscribe`
+10. Back in the Calendar view in Thunderbird, you may have to manually change
+    then name from "Home" to something more suitable.
+

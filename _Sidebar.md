@@ -4,7 +4,7 @@
 
 [Bookings: ![](img/linux-hack-available.png)](Bookings)
 
-[Calendar: ![](img/linux-not-working.png)](Calendar)
+[Calendar: ![](img/linux-working.png)](Calendar)
 
 [Docker-and-DNS: ![](img/linux-hack-available.png)](Docker-and-DNS)
 
