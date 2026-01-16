@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: 2026-01-16 09:24:45
+- Last modified: 2026-01-16 13:14:10
 - Sign: JN
 - Tested on: Ubuntu 24.04
 - Solved: Yes
@@ -38,7 +38,7 @@ There is an extensive collection of install instructions
 
 ### Configure rclone connection for nrmcloud.nrm.se
 
-For configuration, I did this (tested Nov 2025, rclone v1.71.2 on ubuntu 24.04)
+For configuration, I did this (tested Jan 2026, rclone v1.71.1 on ubuntu 24.04)
 
 1. Find your "WebDAV URL" by logging in to the web interface
    (<https://nrmcloud.nrm.se>), then click on the "Files settings" link in the
@@ -51,13 +51,13 @@ For configuration, I did this (tested Nov 2025, rclone v1.71.2 on ubuntu 24.04)
 2. Start the interactive configuration by running `rclone config`, and follow these prompts:
     - `New remote n/s/q> n       (make a new remote)`
     - `name> nrmcloud            (name)`
-    - `Storage> 58               (WebDAV)`
+    - `Storage> 59               (WebDAV)`
     - `url> https://nrmcloud.nrm.se/remote.php/dav/files/44B0DAF4-D44D-4824-BBB4-C5D4B2CA4A44`
     - `vendor> 2                 (Nextcloud)`
     - `user> NRMUSERNAME         (use your NRMUSERNAME)`
-    - `password y/g/n> y         (type in my password)`
-    - `password:`
-    - `confirm password:`
+    - `password y/g/n> y`
+    - `password: NRMPASSWORD     (use your NRMPASSWORD)`
+    - `confirm password: NRMPASSWORD`
     - `bearer_token>             (leave blank)`
     - `advanced config y/n> n`
     - `Keep this "nrmcloud" remote? y/e/d> y`
@@ -68,7 +68,6 @@ The configuration file is typically stored in `$HOME/.config/rclone/rclone.conf`
 **Note**: One alternative to providing your (securely kept and by rclone
 encrypted password is to create an "App password". This is currently untested
 by me (JN).
-
 
 ### Test rclone with the nrmcloud remote connection
 
