@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: 2025-11-13 16:57:56
+- Last modified: 2026-01-16 09:24:45
 - Sign: JN
 - Tested on: Ubuntu 24.04
 - Solved: Yes
@@ -14,7 +14,7 @@ of [Nextcloud](https://nextcloud.com/).
 You can easily login and work with the service using a web browser (tested
 using Chrome, Chromium, Firefox). One limitation when using the web interface
 is the maximum file size allowed to upload. This limit (see [Notes](#notes)
-below) is set by the web server, and can *potentially be changed by `NRM-IT`*.
+below) is set by the web server, and can potentially be changed by `NRM-IT`.
 
 Nextcloud also provides a [Nextcloud command line
 client](https://docs.nextcloud.com/desktop/latest/advancedusage.html#nextcloud-command-line-client)
@@ -206,8 +206,8 @@ or (python)
 #!/usr/bin/env python3
 
 """
-Name:    upload_file_to_nrmcloud.py
-Usage:   upload_file_to_nrmcloud.py -a authstring filename(s)
+Name:    upload_to_nrmcloud.py
+Usage:   upload_to_nrmcloud.py -a authstring filename(s)
          authstring is given after sharing a folder manually
          on nrmcloud.nrm.se (example: '9FLn5fkxdk9FdKw')
 Version: 2025-11-06 15:50:00
