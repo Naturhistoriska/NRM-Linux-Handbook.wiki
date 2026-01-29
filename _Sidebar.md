@@ -36,8 +36,6 @@
 
 [Shared-Windows-Drives: ![](img/linux-working.png)](Shared-Windows-Drives)
 
-[Skype-for-Business: ![](img/linux-not-working.png)](Skype-for-Business)
-
 [VPN: ![](img/linux-working.png)](VPN)
 
 [WiFi: ![](img/linux-hack-available.png) ![](img/linux-not-working.png)](WiFi)
