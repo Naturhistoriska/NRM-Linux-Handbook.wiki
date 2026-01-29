@@ -1,6 +1,6 @@
-![Linux](img/linux--working.png)  ![macOS](img/macos-unknown.png)
+![Linux](img/linux-working.png)  ![macOS](img/macos-unknown.png)
 
-- Last modified: 2026-01-29 11:15:06
+- Last modified: 2026-01-29 14:46:40
 - Sign: JN
 - Tested on: Xubuntu 24.04
 - Solved: **Yes*
