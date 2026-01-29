@@ -1,15 +1,9 @@
-![Linux](img/linux-not-working.png)  ![Help wanted](img/help-wanted.png)
+![Linux](img/linux--working.png)  ![macOS](img/macos-unknown.png)
 
-- Last modified: tis okt 28, 2025  02:07
+- Last modified: 2026-01-29 11:15:06
 - Sign: JN
 - Tested on: Xubuntu 24.04
-- Solved: **No**
-
-**Update Dec 2022:** After a printer update by `NRM-IT` in 2022, I can no
-longer access the printers on NRM. **Advice on a viable solution is most
-welcomed!**
-
----
+- Solved: **Yes*
 
 ## Access printers at NRM
 
@@ -18,27 +12,34 @@ Most desktop managers will have GUI-software for adding printers which work
 pretty well. Other alternatives is to use cups (via a web browser), or to use
 command line (`lp*`, etc).
 
-#### Example: Adding a printer in KÖL building using a GUI-tool
+Computers that are connected to the NRM Active Directory (most notably
+NRM-Windows computers) already have access to a central printer queue (look for
+`\\nrmprint01\NRM-PRINT` if needed). As a user, you submit your print job, and
+then visit any printer at NRM where you login using your key card to "release"
+your job.
+
+I (JN) have not managed to get this procedure to work on Linux (as of 2023).
+On the other hand, you can access printers given that you know their IP number.
+
+### Example: Adding a printer given an IP number
 
 1. Start the GUI app for adding printers. I (JN) have the Gnome Print Manager
    App installed:
 
         $ system-config-printer
 
-2. "Add" -> "Network Printer"
-3. Select a printer near you. In the GUI, you will basically only see the
-   brand, model, and IP.  Unfortunately, there are often several printers with
-   the same description (apart from the IP).  So ask a colleague, or do trial
-   and error (you can print test pages).  For this example, I chose "TOSHIBA
-   e-STUDIO5005AC (172.16.36.111)", and port number defaults to `9100`. This
-   printer has only the "AppSocket/HP JetDirect" protocol as choice for
-   "Connection".
+2. "Add" -> "Network Printer" -> "LPD/LPR Host or Printer"
 
-4. Then click "Forward" to select a driver in the next step. For the chosen
-   printer, I did "Select printer form database", and selected the
-   "recommended" driver.
+3. Add the IP number as "Host", select "LPD/LPR queue 'lpd'" as "Connection",
+   then click "Forward"
 
-5. Click "Forward", and give the printer a suitable name.
+4. The config-app will then search for suitable drivers. I chose the
+   "recommended" version that came up under "Select printer from database".
+   Then click "Forward". In the second panel ("Choose Driver"), you may see a
+   selected driver.  For me, the pre-selected one did only print in BW, so I
+   tried again with another alternative.
+
+5. Click "Forward", and give the printer a suitable name, and finally "Apply".
 
 6. Print a test page and you are hopefully done!
 
@@ -52,10 +53,13 @@ in `/etc/cups/printers.conf`.
 **Protip:** *If you managed to find the IP of the printer near you, please put
 a note/sticker with the IP (and date) on the actual printer.*
 
-#### Some useful commands:
+### Some useful commands:
 
     $ /usr/lib/cups/backend/snmp | less -S
     $ avahi-browse -a | grep Printer
     $ lpinfo -v | grep -P '://'
     $ lpstat -s
 
+## Links
+
+- <https://www.cups.org/doc/network.html>

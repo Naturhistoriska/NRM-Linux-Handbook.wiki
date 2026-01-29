@@ -28,7 +28,7 @@
 
 [Primula: ![](img/linux-working.png)](Primula)
 
-[Printers: ![](img/linux-not-working.png)](Printers)
+[Printers: ![](img/linux-working.png)](Printers)
 
 [SSH: ![](img/linux-working.png)](SSH)
 
