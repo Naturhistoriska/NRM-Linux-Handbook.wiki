@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: 2026-01-16 13:14:10
+- Last modified: 2026-04-27 14:00:49
 - Sign: JN
 - Tested on: Ubuntu 24.04
 - Solved: Yes
@@ -191,15 +191,15 @@ access to the shared link. For example:
 5. Finally, click on the "Copy public link of "Share link" to clipboard" icon
    to get the link (e.g. `https://nrmcloud.nrm.se/s/9FLn5fkxdk9FdKw`)
 
-User can then access the link using a web browser, or programmatically using,
+User can then access the link using a web browser, or programmatically using (a
+modified link, see [here](https://github.com/nextcloud/server/issues/57021)),
 e.g.
 
-    $ curl -T testfile.txt \
-        -u "9FLn5fkxdk9FdKw:" \
-        -H 'X-Requested-With: XMLHttpRequest' \
-        https://nrmcloud.nrm.se/public.php/webdav/testfile.txt
+    $ curl -T text.txt \
+        --header "X-Requested-With: XMLHttpRequest" \
+        "https://nrmcloud.nrm.se/public.php/dav/files/9FLn5fkxdk9FdKw/text.txt"
 
-or (python)
+or ([python](assets/upload_to_nrmcloud.py)):
 
 ```python
 #!/usr/bin/env python3
@@ -209,14 +209,15 @@ Name:    upload_to_nrmcloud.py
 Usage:   upload_to_nrmcloud.py -a authstring filename(s)
          authstring is given after sharing a folder manually
          on nrmcloud.nrm.se (example: '9FLn5fkxdk9FdKw')
-Version: 2025-11-06 15:50:00
+Version: 2026-04-27
 Sign:    Johan Nylander
 """
 
 import argparse
 import requests
 
-URL='https://nrmcloud.nrm.se/public.php/webdav'
+URL='https://nrmcloud.nrm.se/public.php/dav/files'
+
 headers = {'X-Requested-With': 'XMLHttpRequest'}
 
 def main():
@@ -231,11 +232,11 @@ def main():
     parser.add_argument("-u", "--url",
         required=False,
         default = URL,
-        help="The base url. Example: https://nrmcloud.nrm.se/public.php/webdav"
+        help="The base url. Example: https://nrmcloud.nrm.se/public.php/dav/files"
     )
     parser.add_argument('-v', '--version',
         action='version',
-        version='%(prog)s v0.1',
+        version='%(prog)s v0.2',
         help="Show program's version number and exit."
     )
     parser.add_argument("files",
@@ -258,7 +259,7 @@ def main():
             data = f.read()
 
         r = requests.put(
-            f'{url}/{myfile}',
+            f'{url}/{auth}/{myfile}',
             headers=headers,
             data=data,
             auth=(auth, ''),
