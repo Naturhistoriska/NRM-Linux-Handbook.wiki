@@ -2,7 +2,7 @@
 
 """
 Name:    upload_to_nrmcloud.py
-Usage:   upload_to_nrmcloud.py -a authstring filename(s)
+Usage:   upload_to_nrmcloud.py [options] -a authstring filename(s)
          authstring is given after sharing a folder manually
          on nrmcloud.nrm.se (example: '9FLn5fkxdk9FdKw')
 Version: 2026-04-27
@@ -15,6 +15,9 @@ import requests
 URL='https://nrmcloud.nrm.se/public.php/dav/files'
 
 headers = {'X-Requested-With': 'XMLHttpRequest'}
+
+passwd = 'LczZtQ5v7x'
+
 
 def main():
     """ main """
@@ -29,6 +32,11 @@ def main():
         required=False,
         default = URL,
         help="The base url. Example: https://nrmcloud.nrm.se/public.php/dav/files"
+    )
+    parser.add_argument("-p", "--password",
+        required=False,
+        default = '',
+        help="The password (if required)."
     )
     parser.add_argument('-v', '--version',
         action='version',
@@ -58,7 +66,7 @@ def main():
             f'{url}/{auth}/{myfile}',
             headers=headers,
             data=data,
-            auth=(auth, ''),
+            auth=(auth, passwd),
             )
 
         print(f'  response code {r.status_code} (201 means \"Created\")')
