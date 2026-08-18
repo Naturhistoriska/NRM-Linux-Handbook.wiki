@@ -1,6 +1,6 @@
 ![Linux](img/linux-hack-available.png)
 
-- Last modified: tis maj 20, 2025  12:18
+- Last modified: 2026-08-18 16:35:55
 - Sign: JN
 - Tested on: Xubuntu 24.04
 - Solved: **No**(/Yes)
@@ -25,4 +25,8 @@ Templates (created by importing the MS PowerPoint files into
 |[nrm-blue](assets/nrm-powerpoint-templates/nrm-blue.otp)|![](assets/nrm-powerpoint-templates/nrm-blue.png)|[nrm-wide-blue](assets/nrm-powerpoint-templates/nrm-wide-blue.otp)|![](assets/nrm-powerpoint-templates/nrm-wide-blue.png)|
 |[nrm-green](assets/nrm-powerpoint-templates/nrm-green.otp)|![](assets/nrm-powerpoint-templates/nrm-green.png)|[nrm-wide-green](assets/nrm-powerpoint-templates/nrm-wide-green.otp)|![](assets/nrm-powerpoint-templates/nrm-wide-green.png)|
 |[nrm-red](assets/nrm-powerpoint-templates/nrm-red.otp)|![](assets/nrm-powerpoint-templates/nrm-red.png)|[nrm-wide-red](assets/nrm-powerpoint-templates/nrm-wide-red.otp)|![](assets/nrm-powerpoint-templates/nrm-wide-red.png)|
+
+---
+
+NRM research poster template (OpenDocument format, size A0): [nrm-poster-a0.otp](assets/nrm-powerpoint-templates/nrm-poster-a0.otp)
 
