@@ -1,8 +1,8 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: tis okt 28, 2025  02:09
+- Last modified: 2026-08-27 11:10:48
 - Sign: JN
-- Tested on: Xubuntu 22.04
+- Tested on: Xubuntu 24.04
 - Solved: Yes
 
 ## Accessing "shared Windows folders" at NRM
@@ -26,6 +26,13 @@ One simple tutorial for using the default file manager in Ubuntu for accessing
 shared Windows folders is given
 [here](https://www.simplified.guide/ubuntu/access-shared-folder). See also
 [here](https://help.ubuntu.com/stable/ubuntu-help/nautilus-connect.html.en).
+
+Minor note: Currently (2026-08-27 11:02:33), when accessing the NRM domain
+using smb, there is a file, "Beskrivning av struktur.pptx" (a description of
+the intended folder structure, written in Swedish), that is present as a link
+to another data partition. This partition is not available, and therefore the
+file content can be accessed [here instead (as a
+png)](assets/Beskrivning_av_struktur.png)
 
 ## CLI access using `smbclient`
 
