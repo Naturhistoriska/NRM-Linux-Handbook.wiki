@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: 2026-08-27 11:10:48
+- Last modified: 2026-08-27 11:23:05
 - Sign: JN
 - Tested on: Xubuntu 24.04
 - Solved: Yes
@@ -13,6 +13,8 @@ where the **X:** partition points at a file area that is common to all NRM
 users. The **Y:** partition is a direct link to the users department folder,
 which is one part of what you find on **X:**.
 
+## Access using a file explorer
+
 Shared Windows partitions are available for non-Windows users via the
 [samba](https://en.wikipedia.org/wiki/Samba_(software)) protocol on
 [smb://nrmsmb01/nrm-files/NRM](smb://nrmsmb01/nrm-files/NRM), using your
@@ -21,6 +23,10 @@ equivalent to **X:**.
 
 The private partition on the Windows server is accessible on
 [smb://nrmsmb01/Users/NRMUSERNAME](smb://nrmsmb01/Users/NRMUSERNAME).
+
+Here is an example using the [thunar]() file explorer
+
+![Access NRM files using the samba protocol in Thunar (will ask for login credentials at first connect).](assets/thunar_smb.png)
 
 One simple tutorial for using the default file manager in Ubuntu for accessing
 shared Windows folders is given
