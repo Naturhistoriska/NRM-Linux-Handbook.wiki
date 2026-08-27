@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: 2026-08-27 11:23:05
+- Last modified: 2026-08-27 11:25:38
 - Sign: JN
 - Tested on: Xubuntu 24.04
 - Solved: Yes
@@ -24,9 +24,11 @@ equivalent to **X:**.
 The private partition on the Windows server is accessible on
 [smb://nrmsmb01/Users/NRMUSERNAME](smb://nrmsmb01/Users/NRMUSERNAME).
 
-Here is an example using the [thunar]() file explorer
+Here is an example using the [thunar](https://en.wikipedia.org/wiki/Thunar)
+file manager:
 
-![Access NRM files using the samba protocol in Thunar (will ask for login credentials at first connect).](assets/thunar_smb.png)
+![Access NRM files using the samba protocol in Thunar (will ask for login
+credentials at first connect).](assets/thunar_smb.png)
 
 One simple tutorial for using the default file manager in Ubuntu for accessing
 shared Windows folders is given
