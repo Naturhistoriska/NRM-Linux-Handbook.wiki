@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)  ![macOS](img/macos-unknown.png)
 
-- Last modified: 2026-01-29 14:47:52
+- Last modified: 2026-10-06 08:53:25
 - Sign: JN
 - Tested on: Xubuntu 24.04
 - Solved: **Yes**
@@ -19,29 +19,44 @@ then visit any printer at NRM where you login using your key card to "release"
 your job.
 
 I (JN) have not managed to get this procedure to work on Linux (as of 2023).
-On the other hand, you can access printers given that you know their IP number.
+On the other hand, *you can access printers given that you know their IP
+number*.
 
 ### Example: Adding a printer given an IP number
+
+**Update 2026-10-06**: Suddenly one day there was a new printer in our corridor
+(a "HP-Color-MFP-E877-40-50-60-70"). The LPD-approach described earlier did no
+longer work. Try this instead:
 
 1. Start the GUI app for adding printers. I (JN) have the Gnome Print Manager
    App installed:
 
         $ system-config-printer
 
-2. "Add" -> "Network Printer" -> "LPD/LPR Host or Printer"
+2. "Add" -> "Network Printer" -> "AppSocket/HP JetDirect"
 
-3. Add the IP number as "Host", select "LPD/LPR queue 'lpd'" as "Connection",
+3. Add the IP number as "Host", "Port number" set to "9100",
    then click "Forward"
 
-4. The config-app will then search for suitable drivers. I chose the
+4. A pop-up window momentarily appeared saying "Searching for drivers", then
+   the next panel said "Installable Options". Here I clicked "Forward".
+
+5. Give the printer a suitable name, and finally "Apply".
+
+6. Print a test page and you are hopefully done!
+
+(*Older description below*)
+
+- "Add" -> "Network Printer" -> "LPD/LPR Host or Printer"
+- Add the IP number as "Host", select "LPD/LPR queue" 'lpd' as "Connection",
+   then click "Forward"
+- The config-app will then search for suitable drivers. I chose the
    "recommended" version that came up under "Select printer from database".
    Then click "Forward". In the second panel ("Choose Driver"), you may see a
    selected driver.  For me, the pre-selected one did only print in BW, so I
    tried again with another alternative.
-
-5. Click "Forward", and give the printer a suitable name, and finally "Apply".
-
-6. Print a test page and you are hopefully done!
+- Click "Forward", and give the printer a suitable name, and finally "Apply".
+- Print a test page and you are hopefully done!
 
 **Notes:**
 
