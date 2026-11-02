@@ -1,6 +1,6 @@
 ![Linux](img/linux-working.png)
 
-- Last modified: 2026-10-19 16:01:58
+- Last modified: 2026-11-02 12:05:29
 - Sign: JN
 - Tested on: Ubuntu 24.04
 - Solved: Yes
@@ -30,8 +30,6 @@ programmatic access (see examples below).
 This tool ([rclone](https://rclone.org/)) seems to be able to accomplish
 (almost) everything that you want to do. At least for copying files back and
 forth from a Nextcloud server.
-
-### Install rclone
 
 There is an extensive collection of install instructions
 (<https://rclone.org/install/>), which are easy to follow.
@@ -179,7 +177,11 @@ manually from command line before running nec. For example
 
     $ nextcloudcmd --path synced ~/nrmcloud https://NRMUSERNAME@nrmcloud.nrm.se
 
-### Create a "file drop" folder for others to access
+I you have many files to download, or more importantly, too many large files
+for download in to one single compressed file, you may want to try to download
+files programmatically (see [below](#download-files-programmatically)).
+
+### Create a "file drop" (upload) folder for others to access
 
 You may create a folder where others can upload files given that they have
 access to the shared link. For example:
@@ -200,164 +202,31 @@ e.g.
         --header "X-Requested-With: XMLHttpRequest" \
         "https://nrmcloud.nrm.se/public.php/dav/files/9FLn5fkxdk9FdKw/text.txt"
 
-or ([python](assets/upload_to_nrmcloud.py)):
-
-```python
-#!/usr/bin/env python3
-
-"""
-Name:    upload_to_nrmcloud.py
-Usage:   upload_to_nrmcloud.py -a authstring filename(s)
-         authstring is given after sharing a folder manually
-         on nrmcloud.nrm.se (example: '9FLn5fkxdk9FdKw')
-Version: 2026-04-27
-Sign:    Johan Nylander
-"""
-
-import argparse
-import requests
-
-URL='https://nrmcloud.nrm.se/public.php/dav/files'
-
-headers = {'X-Requested-With': 'XMLHttpRequest'}
-
-def main():
-    """ main """
-    parser = argparse.ArgumentParser(
-        description="Script that uploads file to shared nextcloud folder."
-    )
-    parser.add_argument("-a", "--auth-string",
-        required=True,
-        help="The auth string given from sharing a folder. Example: '9FLn5fkxdk9FdKw'"
-    )
-    parser.add_argument("-u", "--url",
-        required=False,
-        default = URL,
-        help="The base url. Example: https://nrmcloud.nrm.se/public.php/dav/files"
-    )
-    parser.add_argument('-v', '--version',
-        action='version',
-        version='%(prog)s v0.2',
-        help="Show program's version number and exit."
-    )
-    parser.add_argument("files",
-        nargs="+",
-        help="One or more files to upload"
-    )
-
-    args = parser.parse_args()
-    auth = args.auth_string
-
-    if args.url:
-        url = args.url
-    else:
-        url = URL
-
-    for myfile in args.files:
-        print(f"Trying to upload {myfile} to\n  {url}/{auth}")
-
-        with open(myfile, 'rb') as f:
-            data = f.read()
-
-        r = requests.put(
-            f'{url}/{auth}/{myfile}',
-            headers=headers,
-            data=data,
-            auth=(auth, ''),
-            )
-
-        print(f'  response code {r.status_code} (201 means \"Created\")')
-
-if __name__ == "__main__":
-    main()
-
-```
+or ([python](assets/upload_to_nrmcloud.py)).
 
 When someone writes to your file-drop folder, you will receive an email from
 nrmcloud@nrm.se saying "Activity at NRM Cloud".
 
 ### Download files programmatically
 
-Here is an example using the python library
-[webdavclient3](https://pypi.org/project/webdavclient3/)
+To access *your private* files, you first need to find your personal access
+information:
 
-First: log in to the nrmcloud web page, click on the "Files settings" link in
+Log in to the nrmcloud web page, click on the "Files settings" link in
 the lower left corner, then scroll down to the WebDAV section. There you see
 your personal URL to be used if utilizing the WebDAV protocol for access.  The
 string may look something like this:
 `https://nrmcloud.nrm.se/remote.php/dav/files/44B0DAF4-D44D-4824-BBB4-C5D4B2CA4A44`,
 and points to your personal Nextcloud root folder.
 
-The following code downloads all files in the remote folder `remote`, and
-places them in the local folder `local`. You need to provide your
-`NRMUSERNAME`, and then your `NRMPASSWORD` (interactively).
+Here is an example in python using this information for downloading your
+private files:
+[`download_private_files_from_nextcloud.py`](assets/download_private_files_from_nextcloud.py)
 
-```python
-import getpass
-import time
-from webdav3.client import Client
-from webdav3.exceptions import WebDavException
+To recursively download files from a *shared public URL*, you may try this
+script: [`download_from_nextloud_URL.py`](assets/download_from_nextloud_URL.py)
 
-NRM_USERNAME = "joebro"
-NRM_WEBDAV_HOSTNAME = "https://nrmcloud.nrm.se/remote.php/dav/files/44B0DAF4-D44D-4824-BBB4-C5D4B2CA4A44"
-REMOTE_FOLDER = "remote"  # Path relative to your Nextcloud root
-LOCAL_FOLDER = "/home/joebro/path/to/local"
-
-MAX_RETRIES = 3
-RETRY_DELAY = 5  # seconds
-
-nrm_password = getpass.getpass('Enter your NRM password: ')
-
-options = {
-    'webdav_hostname': NRM_WEBDAV_HOSTNAME,
-    'webdav_login': NRM_USERNAME,
-    'webdav_password': nrm_password,
-    'verbose': True,
-    'webdav_verify': False,
-    'timeout': 60,
-}
-
-client = Client(options)
-
-def my_callback(current=None, total=None):
-    '''
-    Callback message. Currently no args seems to
-    be passed internally.
-    Used a return 0 as a temp fix.
-    '''
-    if current is not None and total is not None:
-        percent = (current / total) * 100 if total else 0
-        print(f"Downloaded {current} of {total} bytes ({percent:.2f}%)")
-    else:
-        print("Transfer command completed (but Callback called without arguments)")
-        return 0
-
-def download_with_retries(remote_path, local_path, callback=None, max_retries=MAX_RETRIES):
-    '''
-    Try download with attempts
-    '''
-    for attempt in range(1, max_retries + 1):
-        try:
-            print(f"Starting download attempt {attempt}...")
-            client.download_sync(remote_path=remote_path, local_path=local_path, callback=callback)
-            print("Download completed successfully.")
-            return
-        except WebDavException as e:
-            print(f"WebDav error on attempt {attempt}: {e}")
-        except Exception as e:
-            print(f"General error on attempt {attempt}: {e}")
-        if attempt < max_retries:
-            print(f"Retrying in {RETRY_DELAY} seconds...")
-            time.sleep(RETRY_DELAY)
-        else:
-            print("Max retries reached. Download failed.")
-
-# This will download the *content* in remote and place them in folder local
-download_with_retries(REMOTE_FOLDER, LOCAL_FOLDER, callback=my_callback)
-
-```
-
-## Download tip
+### Download tip
 
 If you managed to upload a file to your user space on nrmcloud.nrm.se,
 and managed to create a link for sharing, below is one method to easily
